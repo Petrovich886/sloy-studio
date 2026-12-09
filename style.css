@@ -840,3 +840,7 @@ dialog img {
 .project:not([hidden]):only-of-type {
   margin-top: 0;
 }
+
+/* Photographic assets: keep the panoramic cafe composition intact. */
+.project[data-category="commercial"] .project-image img { aspect-ratio: 2.8; }
+#dialog-image[data-project="cafe"] { aspect-ratio: 2.8; }
