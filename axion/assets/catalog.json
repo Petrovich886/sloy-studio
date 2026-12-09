@@ -1,0 +1,122 @@
+[
+  {
+    "id": 0,
+    "code": "AX–01",
+    "name": "Обсидиан",
+    "type": "Ручной завод",
+    "diameter": "38,0 мм",
+    "jewels": "17 камней",
+    "reserve": "48 ч",
+    "price": 2800,
+    "model": 0,
+    "image": "assets/gallery/calibres-01.webp"
+  },
+  {
+    "id": 1,
+    "code": "AX–02",
+    "name": "Орбита",
+    "type": "Автоматический",
+    "diameter": "39,0 мм",
+    "jewels": "25 камней",
+    "reserve": "56 ч",
+    "price": 3650,
+    "model": 1,
+    "image": "assets/gallery/calibres-02.webp"
+  },
+  {
+    "id": 2,
+    "code": "AX–03",
+    "name": "Вектор",
+    "type": "Ручной завод",
+    "diameter": "40,0 мм",
+    "jewels": "21 камень",
+    "reserve": "60 ч",
+    "price": 4200,
+    "model": 0,
+    "image": "assets/gallery/calibres-03.webp"
+  },
+  {
+    "id": 3,
+    "code": "AX–04",
+    "name": "Атлас",
+    "type": "Ручной завод",
+    "diameter": "38,0 мм",
+    "jewels": "19 камней",
+    "reserve": "52 ч",
+    "price": 3150,
+    "model": 2,
+    "image": "assets/gallery/calibres-04.webp"
+  },
+  {
+    "id": 4,
+    "code": "AX–05",
+    "name": "Меридиан",
+    "type": "Автоматический",
+    "diameter": "41,0 мм",
+    "jewels": "27 камней",
+    "reserve": "60 ч",
+    "price": 4800,
+    "model": 1,
+    "image": "assets/gallery/calibres-05.webp"
+  },
+  {
+    "id": 5,
+    "code": "AX–06",
+    "name": "Эхо",
+    "type": "Ручной завод",
+    "diameter": "37,0 мм",
+    "jewels": "17 камней",
+    "reserve": "42 ч",
+    "price": 2650,
+    "model": 2,
+    "image": "assets/gallery/calibres-06.webp"
+  },
+  {
+    "id": 6,
+    "code": "AX–07",
+    "name": "Ноктюрн",
+    "type": "Ручной завод",
+    "diameter": "39,0 мм",
+    "jewels": "21 камень",
+    "reserve": "55 ч",
+    "price": 3900,
+    "model": 0,
+    "image": "assets/gallery/calibres-07.webp"
+  },
+  {
+    "id": 7,
+    "code": "AX–08",
+    "name": "Астра",
+    "type": "Автоматический",
+    "diameter": "40,0 мм",
+    "jewels": "25 камней",
+    "reserve": "54 ч",
+    "price": 4450,
+    "model": 1,
+    "image": "assets/gallery/calibres-08.webp"
+  },
+  {
+    "id": 8,
+    "code": "AX–09",
+    "name": "Полночь",
+    "type": "Ручной завод",
+    "diameter": "38,5 мм",
+    "jewels": "19 камней",
+    "reserve": "50 ч",
+    "price": 3400,
+    "model": 0,
+    "image": "assets/gallery/calibres-09.webp"
+  },
+  {
+    "id": 9,
+    "code": "AX–10",
+    "name": "Сатурн",
+    "type": "Автоматический",
+    "diameter": "41,0 мм",
+    "jewels": "27 камней",
+    "reserve": "64 ч",
+    "price": 5250,
+    "model": 1,
+    "image": "assets/gallery/calibres-10.webp"
+  }
+]

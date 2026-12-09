@@ -1,0 +1,1002 @@
+[
+  {
+    "id": 1,
+    "file": "assets/gallery/calibres-01.webp",
+    "category": "calibres",
+    "categoryName": "Калибры",
+    "title": "Обсидиан",
+    "width": 960,
+    "height": 640,
+    "sha256": "bc7c5a69a15524256351d8b9cfac51f1d837a41c1e254095bac94fe5da115b08"
+  },
+  {
+    "id": 2,
+    "file": "assets/gallery/calibres-02.webp",
+    "category": "calibres",
+    "categoryName": "Калибры",
+    "title": "Орбита",
+    "width": 960,
+    "height": 640,
+    "sha256": "612da5eb4c8f4d42df7ac692b54079498fafdd90cad8f3d4cbe4f4dabbaa51b4"
+  },
+  {
+    "id": 3,
+    "file": "assets/gallery/calibres-03.webp",
+    "category": "calibres",
+    "categoryName": "Калибры",
+    "title": "Вектор",
+    "width": 960,
+    "height": 640,
+    "sha256": "1ad380c536c51215be3835b6f5d47c077a54b25f28985e3e885e1773a22a9db9"
+  },
+  {
+    "id": 4,
+    "file": "assets/gallery/calibres-04.webp",
+    "category": "calibres",
+    "categoryName": "Калибры",
+    "title": "Атлас",
+    "width": 960,
+    "height": 640,
+    "sha256": "8ffcfedab23640a0eda050fe52ea147c2e3055fcdd43aafc7cf1e6fdb948ab90"
+  },
+  {
+    "id": 5,
+    "file": "assets/gallery/calibres-05.webp",
+    "category": "calibres",
+    "categoryName": "Калибры",
+    "title": "Меридиан",
+    "width": 960,
+    "height": 640,
+    "sha256": "6d641d399642693e44e013f7f54aa4824cd1c9f7698b66f2396a6d50c81cf048"
+  },
+  {
+    "id": 6,
+    "file": "assets/gallery/calibres-06.webp",
+    "category": "calibres",
+    "categoryName": "Калибры",
+    "title": "Эхо",
+    "width": 960,
+    "height": 640,
+    "sha256": "10f06fc9bc34fc1aa72d5f2fbb36792860b5bf52df6c83937761991b41fce99b"
+  },
+  {
+    "id": 7,
+    "file": "assets/gallery/calibres-07.webp",
+    "category": "calibres",
+    "categoryName": "Калибры",
+    "title": "Ноктюрн",
+    "width": 960,
+    "height": 640,
+    "sha256": "4b4aec8aee1b42dcf66900c14b4e475f2b4696700cca408e4fc4319f8b7d941f"
+  },
+  {
+    "id": 8,
+    "file": "assets/gallery/calibres-08.webp",
+    "category": "calibres",
+    "categoryName": "Калибры",
+    "title": "Астра",
+    "width": 960,
+    "height": 640,
+    "sha256": "35c47ebfe604277e54972ca26e0c1b47b4ac95e63c8bb18e8e244d503461ca65"
+  },
+  {
+    "id": 9,
+    "file": "assets/gallery/calibres-09.webp",
+    "category": "calibres",
+    "categoryName": "Калибры",
+    "title": "Полночь",
+    "width": 960,
+    "height": 640,
+    "sha256": "cdfb257673fd029473f7c551bcf34e4a2e2e5eac03da14495ecea12f24090199"
+  },
+  {
+    "id": 10,
+    "file": "assets/gallery/calibres-10.webp",
+    "category": "calibres",
+    "categoryName": "Калибры",
+    "title": "Сатурн",
+    "width": 960,
+    "height": 640,
+    "sha256": "675376a22cf948a441af21bf50c39f826344c1b35591d7350af9fbb6d282c285"
+  },
+  {
+    "id": 11,
+    "file": "assets/gallery/gears-01.webp",
+    "category": "gears",
+    "categoryName": "Зубчатые колёса",
+    "title": "Тонкий венец",
+    "width": 960,
+    "height": 640,
+    "sha256": "f5599bed83c117e221c92db52414faaed5dfd4711943da9dc127e1f8eda1adc7"
+  },
+  {
+    "id": 12,
+    "file": "assets/gallery/gears-02.webp",
+    "category": "gears",
+    "categoryName": "Зубчатые колёса",
+    "title": "Косые спицы",
+    "width": 960,
+    "height": 640,
+    "sha256": "69d7a0517d0b39b04602045a05cd0ca3f7523cbfd62b78ad8c849d71dff35024"
+  },
+  {
+    "id": 13,
+    "file": "assets/gallery/gears-03.webp",
+    "category": "gears",
+    "categoryName": "Зубчатые колёса",
+    "title": "Золотая пара",
+    "width": 960,
+    "height": 640,
+    "sha256": "3e5f41045620aec93d40062d5714bc62f55a79f3f9d9bb68f8e17a89884b58ed"
+  },
+  {
+    "id": 14,
+    "file": "assets/gallery/gears-04.webp",
+    "category": "gears",
+    "categoryName": "Зубчатые колёса",
+    "title": "Малое колесо",
+    "width": 960,
+    "height": 640,
+    "sha256": "b850917ed88a8ad6760d8fb3fbec08ec3cc9efb9f32b1e4fe44879dff3ab5908"
+  },
+  {
+    "id": 15,
+    "file": "assets/gallery/gears-05.webp",
+    "category": "gears",
+    "categoryName": "Зубчатые колёса",
+    "title": "Триб",
+    "width": 960,
+    "height": 640,
+    "sha256": "4e5903983eb4a688c5587f846e1ca9a9562d7a8511ea62dbd430ccc6a5162dae"
+  },
+  {
+    "id": 16,
+    "file": "assets/gallery/gears-06.webp",
+    "category": "gears",
+    "categoryName": "Зубчатые колёса",
+    "title": "Сатинированный венец",
+    "width": 960,
+    "height": 640,
+    "sha256": "748b1dec531947a5124b8c0a5de2d1f6138642e3144f96b47e88f77b54c4770d"
+  },
+  {
+    "id": 17,
+    "file": "assets/gallery/gears-07.webp",
+    "category": "gears",
+    "categoryName": "Зубчатые колёса",
+    "title": "Радиальная пара",
+    "width": 960,
+    "height": 640,
+    "sha256": "9bc522c87869191460c80063ccad355f02bd0b4699368fdb87ca6bb87c4e3eae"
+  },
+  {
+    "id": 18,
+    "file": "assets/gallery/gears-08.webp",
+    "category": "gears",
+    "categoryName": "Зубчатые колёса",
+    "title": "Большое колесо",
+    "width": 960,
+    "height": 640,
+    "sha256": "3812b491815d4e8456f8c04e78ad96227e728181e7c0da3d07859756be3b2111"
+  },
+  {
+    "id": 19,
+    "file": "assets/gallery/gears-09.webp",
+    "category": "gears",
+    "categoryName": "Зубчатые колёса",
+    "title": "Открытый центр",
+    "width": 960,
+    "height": 640,
+    "sha256": "15c1cb47e57b7b0260a40f3d1b86fd9bf96119d5714ac45e8a7371d6c6de4368"
+  },
+  {
+    "id": 20,
+    "file": "assets/gallery/gears-10.webp",
+    "category": "gears",
+    "categoryName": "Зубчатые колёса",
+    "title": "Три колеса",
+    "width": 960,
+    "height": 640,
+    "sha256": "15739320a288e1b3be483da0c11c3ed8265d0f9332f4c18209f35a23c10e15de"
+  },
+  {
+    "id": 21,
+    "file": "assets/gallery/jewels-01.webp",
+    "category": "jewels",
+    "categoryName": "Рубины",
+    "title": "Опора баланса",
+    "width": 960,
+    "height": 640,
+    "sha256": "d6022eb2d0c672f4f48ff37d3e32315bf6d9b6d41d79a1a906cc4f99d3b5f813"
+  },
+  {
+    "id": 22,
+    "file": "assets/gallery/jewels-02.webp",
+    "category": "jewels",
+    "categoryName": "Рубины",
+    "title": "Камень в шатоне",
+    "width": 960,
+    "height": 640,
+    "sha256": "83cb3a0f5221dc2dee421929dd2c8c9d6900139976d6635421113849ca48c289"
+  },
+  {
+    "id": 23,
+    "file": "assets/gallery/jewels-03.webp",
+    "category": "jewels",
+    "categoryName": "Рубины",
+    "title": "Рубиновая пара",
+    "width": 960,
+    "height": 640,
+    "sha256": "42a03fb3c4576dedfb85778416fb9aea8039879211f10ebae619b0d626ec2266"
+  },
+  {
+    "id": 24,
+    "file": "assets/gallery/jewels-04.webp",
+    "category": "jewels",
+    "categoryName": "Рубины",
+    "title": "Полированный шатон",
+    "width": 960,
+    "height": 640,
+    "sha256": "b0564623f8728d7053c496342d4487f9881a64db3b8b5838e3e78acf8d58e63f"
+  },
+  {
+    "id": 25,
+    "file": "assets/gallery/jewels-05.webp",
+    "category": "jewels",
+    "categoryName": "Рубины",
+    "title": "Опора моста",
+    "width": 960,
+    "height": 640,
+    "sha256": "9556cbb7bc7cd5ecb7b68f5c529f3fcdcd34b9f87830960d19763626d87645f3"
+  },
+  {
+    "id": 26,
+    "file": "assets/gallery/jewels-06.webp",
+    "category": "jewels",
+    "categoryName": "Рубины",
+    "title": "Двойная опора",
+    "width": 960,
+    "height": 640,
+    "sha256": "e7b6f7ceca2dfe0133760ab575410589d84091cbc17df4a7a3c8a123f281851b"
+  },
+  {
+    "id": 27,
+    "file": "assets/gallery/jewels-07.webp",
+    "category": "jewels",
+    "categoryName": "Рубины",
+    "title": "Камень колеса",
+    "width": 960,
+    "height": 640,
+    "sha256": "3b893b0a7f0b5db736f52932ef3ac0c014a89358ded45f0fbacd9f15199db4b9"
+  },
+  {
+    "id": 28,
+    "file": "assets/gallery/jewels-08.webp",
+    "category": "jewels",
+    "categoryName": "Рубины",
+    "title": "Три рубина",
+    "width": 960,
+    "height": 640,
+    "sha256": "2e1c1c5d945e8574ca2cf4100e8d9df3b05b1145b4b143b098e1ab4fb389bd71"
+  },
+  {
+    "id": 29,
+    "file": "assets/gallery/jewels-09.webp",
+    "category": "jewels",
+    "categoryName": "Рубины",
+    "title": "Грань камня",
+    "width": 960,
+    "height": 640,
+    "sha256": "f7e443c8b5129db68c836049912c33eb1cb851a1192d5b99e5e88b867c56d7e7"
+  },
+  {
+    "id": 30,
+    "file": "assets/gallery/jewels-10.webp",
+    "category": "jewels",
+    "categoryName": "Рубины",
+    "title": "Рубиновый акцент",
+    "width": 960,
+    "height": 640,
+    "sha256": "d36f34f6a5ce96238b1ac3ddb513effe773df6a5f8bc4a883214c59c38d7a5d9"
+  },
+  {
+    "id": 31,
+    "file": "assets/gallery/bridges-01.webp",
+    "category": "bridges",
+    "categoryName": "Мосты",
+    "title": "Диагональ",
+    "width": 960,
+    "height": 640,
+    "sha256": "5d8e8dab831a6d95f27bd83c1c18617e4ad5bad7165007b72c5bb3c1587b1e2f"
+  },
+  {
+    "id": 32,
+    "file": "assets/gallery/bridges-02.webp",
+    "category": "bridges",
+    "categoryName": "Мосты",
+    "title": "Титановый мост",
+    "width": 960,
+    "height": 640,
+    "sha256": "10b2450a15b15982edda1da7811f31b8bd3aefa1ddfc24316c71c206e435eb10"
+  },
+  {
+    "id": 33,
+    "file": "assets/gallery/bridges-03.webp",
+    "category": "bridges",
+    "categoryName": "Мосты",
+    "title": "Светлая фаска",
+    "width": 960,
+    "height": 640,
+    "sha256": "6a0332012b125964c064a2ae5aaa28a54034c6ffcad93dd7ca64a89ca130e351"
+  },
+  {
+    "id": 34,
+    "file": "assets/gallery/bridges-04.webp",
+    "category": "bridges",
+    "categoryName": "Мосты",
+    "title": "Золотой мост",
+    "width": 960,
+    "height": 640,
+    "sha256": "6c70923d0a4657cc97bf753610874e7ec6859d70b4da94c28284e87130b04707"
+  },
+  {
+    "id": 35,
+    "file": "assets/gallery/bridges-05.webp",
+    "category": "bridges",
+    "categoryName": "Мосты",
+    "title": "Двойной мост",
+    "width": 960,
+    "height": 640,
+    "sha256": "75b7ffef72575deac4b72fca524fb4dbd6f2c9ef628c5972d3a54bbd6ec77b49"
+  },
+  {
+    "id": 36,
+    "file": "assets/gallery/bridges-06.webp",
+    "category": "bridges",
+    "categoryName": "Мосты",
+    "title": "Открытый профиль",
+    "width": 960,
+    "height": 640,
+    "sha256": "455d282e04254e1a14cb2db4e4446aa145470a7928dfdc90e1122bcfcb5f738c"
+  },
+  {
+    "id": 37,
+    "file": "assets/gallery/bridges-07.webp",
+    "category": "bridges",
+    "categoryName": "Мосты",
+    "title": "Графитовый мост",
+    "width": 960,
+    "height": 640,
+    "sha256": "f417db80e6cff7e5e5ac412301609032b4b80fd877311e4586d22f7fe9116ba6"
+  },
+  {
+    "id": 38,
+    "file": "assets/gallery/bridges-08.webp",
+    "category": "bridges",
+    "categoryName": "Мосты",
+    "title": "Опора анкерного узла",
+    "width": 960,
+    "height": 640,
+    "sha256": "0bea638c05ab6a9b7804b80f9c8c668cfdae40682d1c4870bdf0eab516a04629"
+  },
+  {
+    "id": 39,
+    "file": "assets/gallery/bridges-09.webp",
+    "category": "bridges",
+    "categoryName": "Мосты",
+    "title": "Фрезерованный мост",
+    "width": 960,
+    "height": 640,
+    "sha256": "dcf4d6271b79deb0be592b4cf5abf950dde90f27198b807387303c68ab89a24c"
+  },
+  {
+    "id": 40,
+    "file": "assets/gallery/bridges-10.webp",
+    "category": "bridges",
+    "categoryName": "Мосты",
+    "title": "Сборка мостов",
+    "width": 960,
+    "height": 640,
+    "sha256": "243e081f2da4b0b0dd6fb24101e776e22fb2730126a4b91b364f7cb8e2e8efec"
+  },
+  {
+    "id": 41,
+    "file": "assets/gallery/balance-01.webp",
+    "category": "balance",
+    "categoryName": "Баланс",
+    "title": "Балансир",
+    "width": 960,
+    "height": 640,
+    "sha256": "543ea3256b825a4f6d2a74ef3cb26ba0fb2363929551693487cbfb23888a17e8"
+  },
+  {
+    "id": 42,
+    "file": "assets/gallery/balance-02.webp",
+    "category": "balance",
+    "categoryName": "Баланс",
+    "title": "Синяя спираль",
+    "width": 960,
+    "height": 640,
+    "sha256": "64b3d76c67b090ad91313156030fe006d21eb7065eaac02cd39048dbb0e19afe"
+  },
+  {
+    "id": 43,
+    "file": "assets/gallery/balance-03.webp",
+    "category": "balance",
+    "categoryName": "Баланс",
+    "title": "Кольцо баланса",
+    "width": 960,
+    "height": 640,
+    "sha256": "5882e92e4d9f7cda673daf4ca5b52a445561f15990dd4f893de9ebccb5e023d7"
+  },
+  {
+    "id": 44,
+    "file": "assets/gallery/balance-04.webp",
+    "category": "balance",
+    "categoryName": "Баланс",
+    "title": "Радиальный узел",
+    "width": 960,
+    "height": 640,
+    "sha256": "5f9ed97359393fb7ecbee738ce295a6a042442b7b9b04c7676051c4fa0799e6a"
+  },
+  {
+    "id": 45,
+    "file": "assets/gallery/balance-05.webp",
+    "category": "balance",
+    "categoryName": "Баланс",
+    "title": "Золотой обод",
+    "width": 960,
+    "height": 640,
+    "sha256": "b27272a53219801280dabfa70695d7d43369c065eddf3c2ab5ac89f8a52deb50"
+  },
+  {
+    "id": 46,
+    "file": "assets/gallery/balance-06.webp",
+    "category": "balance",
+    "categoryName": "Баланс",
+    "title": "Стальной баланс",
+    "width": 960,
+    "height": 640,
+    "sha256": "ce937ea59f13fb5a9cf332367a908e8c5f8edb70fd09dbf496bfa7bd4e4315ea"
+  },
+  {
+    "id": 47,
+    "file": "assets/gallery/balance-07.webp",
+    "category": "balance",
+    "categoryName": "Баланс",
+    "title": "Узел регулировки",
+    "width": 960,
+    "height": 640,
+    "sha256": "e3c2c43a7eed496dd51d550f834fd056c46df0107d7f8d498190b3af847f7a30"
+  },
+  {
+    "id": 48,
+    "file": "assets/gallery/balance-08.webp",
+    "category": "balance",
+    "categoryName": "Баланс",
+    "title": "Опора спирали",
+    "width": 960,
+    "height": 640,
+    "sha256": "b110534d64a3191b6dc7c0d3f0185c12afa4a3198cd0d077afa5be5530631f01"
+  },
+  {
+    "id": 49,
+    "file": "assets/gallery/balance-09.webp",
+    "category": "balance",
+    "categoryName": "Баланс",
+    "title": "Тёмный обод",
+    "width": 960,
+    "height": 640,
+    "sha256": "ba0dbf299dccfb621134e1bb53e1e26c2ec610c00cd39c004197e0583f47a8e0"
+  },
+  {
+    "id": 50,
+    "file": "assets/gallery/balance-10.webp",
+    "category": "balance",
+    "categoryName": "Баланс",
+    "title": "Открытый регулятор",
+    "width": 960,
+    "height": 640,
+    "sha256": "586a714073b327f6cee7231462761a4d618cf5db28d5da34e02dd472a2cd0f7f"
+  },
+  {
+    "id": 51,
+    "file": "assets/gallery/rotors-01.webp",
+    "category": "rotors",
+    "categoryName": "Роторы",
+    "title": "Полукруг",
+    "width": 960,
+    "height": 640,
+    "sha256": "89f6f3d4c50354012f9624599d2f0c22f4231a331fe617bffc3b104993e351db"
+  },
+  {
+    "id": 52,
+    "file": "assets/gallery/rotors-02.webp",
+    "category": "rotors",
+    "categoryName": "Роторы",
+    "title": "Сектор",
+    "width": 960,
+    "height": 640,
+    "sha256": "508116903c087fa6dd7086eb50bb4abced4af68a93a5907b095b3646c82d4dac"
+  },
+  {
+    "id": 53,
+    "file": "assets/gallery/rotors-03.webp",
+    "category": "rotors",
+    "categoryName": "Роторы",
+    "title": "Скелетон",
+    "width": 960,
+    "height": 640,
+    "sha256": "a656a6691e66abcb26eba518e5ebd64b9ec9132fe17e84bc632f1af88087f686"
+  },
+  {
+    "id": 54,
+    "file": "assets/gallery/rotors-04.webp",
+    "category": "rotors",
+    "categoryName": "Роторы",
+    "title": "Ротор с тремя спицами",
+    "width": 960,
+    "height": 640,
+    "sha256": "e4a96645d8f41bf88b7583da29637a5459d098b696ba8c604ec72d9afe09bf28"
+  },
+  {
+    "id": 55,
+    "file": "assets/gallery/rotors-05.webp",
+    "category": "rotors",
+    "categoryName": "Роторы",
+    "title": "Тёмный ротор",
+    "width": 960,
+    "height": 640,
+    "sha256": "dd90642c6bc066a7799c0be93870bbdb4dcaab1326e9ff36139d9fd0712fb926"
+  },
+  {
+    "id": 56,
+    "file": "assets/gallery/rotors-06.webp",
+    "category": "rotors",
+    "categoryName": "Роторы",
+    "title": "Светлый сектор",
+    "width": 960,
+    "height": 640,
+    "sha256": "fbf2219d15c293824526da60df25158192651b8b1fa9c0fc966d1c0018a67c1e"
+  },
+  {
+    "id": 57,
+    "file": "assets/gallery/rotors-07.webp",
+    "category": "rotors",
+    "categoryName": "Роторы",
+    "title": "Медный ротор",
+    "width": 960,
+    "height": 640,
+    "sha256": "61a6a61169e90aea51ef364e794bc410ad801248371a06cbd6db985e9e51712f"
+  },
+  {
+    "id": 58,
+    "file": "assets/gallery/rotors-08.webp",
+    "category": "rotors",
+    "categoryName": "Роторы",
+    "title": "Радиальный ротор",
+    "width": 960,
+    "height": 640,
+    "sha256": "90fc7d68216eb8ef1f8eb41130ab81572ebc4a3ffc361f58a1160a78f71243bb"
+  },
+  {
+    "id": 59,
+    "file": "assets/gallery/rotors-09.webp",
+    "category": "rotors",
+    "categoryName": "Роторы",
+    "title": "Золотой сектор",
+    "width": 960,
+    "height": 640,
+    "sha256": "3acc585c5a8f471fcedfb8f252c3db08c1174f323b427d2d801cb5fe755e18ac"
+  },
+  {
+    "id": 60,
+    "file": "assets/gallery/rotors-10.webp",
+    "category": "rotors",
+    "categoryName": "Роторы",
+    "title": "Автоподзавод",
+    "width": 960,
+    "height": 640,
+    "sha256": "7412344b6a344956ad23e2077f0cc13e5487f53c938b0e70ed36bb7c8bd43b7c"
+  },
+  {
+    "id": 61,
+    "file": "assets/gallery/barrels-01.webp",
+    "category": "barrels",
+    "categoryName": "Барабаны",
+    "title": "Барабан",
+    "width": 960,
+    "height": 640,
+    "sha256": "4c63fcef71fe632794c9c424eaec565174b4525f066c21016b46d9051a5aaa79"
+  },
+  {
+    "id": 62,
+    "file": "assets/gallery/barrels-02.webp",
+    "category": "barrels",
+    "categoryName": "Барабаны",
+    "title": "Радиальные риски",
+    "width": 960,
+    "height": 640,
+    "sha256": "5c946086823aa47ff172acfcd9d63f2e56d415befc1eb5b19b22c09143572a8c"
+  },
+  {
+    "id": 63,
+    "file": "assets/gallery/barrels-03.webp",
+    "category": "barrels",
+    "categoryName": "Барабаны",
+    "title": "Сатинирование",
+    "width": 960,
+    "height": 640,
+    "sha256": "c7319c0fae02804b38f214d8039b897abcf562ff0c62edf49a023bfcf20beb37"
+  },
+  {
+    "id": 64,
+    "file": "assets/gallery/barrels-04.webp",
+    "category": "barrels",
+    "categoryName": "Барабаны",
+    "title": "Венец барабана",
+    "width": 960,
+    "height": 640,
+    "sha256": "74160961b59fbbd8998136a9f21298f1ee9a9a27fde05a049347b5845895c543"
+  },
+  {
+    "id": 65,
+    "file": "assets/gallery/barrels-05.webp",
+    "category": "barrels",
+    "categoryName": "Барабаны",
+    "title": "Пружинный блок",
+    "width": 960,
+    "height": 640,
+    "sha256": "7b377dc29ab69b4c4a4dd55748d45194c1c41fe3f1a43f00be14cc694b0e03de"
+  },
+  {
+    "id": 66,
+    "file": "assets/gallery/barrels-06.webp",
+    "category": "barrels",
+    "categoryName": "Барабаны",
+    "title": "Стальное кольцо",
+    "width": 960,
+    "height": 640,
+    "sha256": "41439404bdc52d5971eabaa84faa05ed46496e909fa669444db4ffc82dfed8c0"
+  },
+  {
+    "id": 67,
+    "file": "assets/gallery/barrels-07.webp",
+    "category": "barrels",
+    "categoryName": "Барабаны",
+    "title": "Графитовый барабан",
+    "width": 960,
+    "height": 640,
+    "sha256": "d37cd87dac74e5e53866f3605ceebdc0d5f4a98ac8ac8f06b71a75c640a643cc"
+  },
+  {
+    "id": 68,
+    "file": "assets/gallery/barrels-08.webp",
+    "category": "barrels",
+    "categoryName": "Барабаны",
+    "title": "Золотая крышка",
+    "width": 960,
+    "height": 640,
+    "sha256": "b2063c359e021e846adf7853ea7678a1e628e29c48f9616e0c2ea98bd83810f1"
+  },
+  {
+    "id": 69,
+    "file": "assets/gallery/barrels-09.webp",
+    "category": "barrels",
+    "categoryName": "Барабаны",
+    "title": "Полированная ось",
+    "width": 960,
+    "height": 640,
+    "sha256": "11b0789bdb600e1ff21bb634c6d8c66775842b41bd0ba8c0badcdf2f4d58af11"
+  },
+  {
+    "id": 70,
+    "file": "assets/gallery/barrels-10.webp",
+    "category": "barrels",
+    "categoryName": "Барабаны",
+    "title": "Два барабана",
+    "width": 960,
+    "height": 640,
+    "sha256": "adcbbced3063071351e7895a0fe40c91c9ba3ab5cd3d36c92e4195b35528a949"
+  },
+  {
+    "id": 71,
+    "file": "assets/gallery/finishes-01.webp",
+    "category": "finishes",
+    "categoryName": "Отделка",
+    "title": "Тёплый металл",
+    "width": 960,
+    "height": 640,
+    "sha256": "c284e632edac5bbde612405b30d2aa6b8a1712021769c0f6864474492ccddf18"
+  },
+  {
+    "id": 72,
+    "file": "assets/gallery/finishes-02.webp",
+    "category": "finishes",
+    "categoryName": "Отделка",
+    "title": "Графит",
+    "width": 960,
+    "height": 640,
+    "sha256": "585ee015ebd882e98db496ad4865f5e202349fecc963479d44479ce2b57de039"
+  },
+  {
+    "id": 73,
+    "file": "assets/gallery/finishes-03.webp",
+    "category": "finishes",
+    "categoryName": "Отделка",
+    "title": "Светлая сталь",
+    "width": 960,
+    "height": 640,
+    "sha256": "9f91c4f9acc4b17c6ac54d0e9a7d34093eea49301d007f98d562e30cf28ef388"
+  },
+  {
+    "id": 74,
+    "file": "assets/gallery/finishes-04.webp",
+    "category": "finishes",
+    "categoryName": "Отделка",
+    "title": "Латунь",
+    "width": 960,
+    "height": 640,
+    "sha256": "e903a54ca98295c4175f853328598bda4ce741eb32292bf86fb8afe55060a784"
+  },
+  {
+    "id": 75,
+    "file": "assets/gallery/finishes-05.webp",
+    "category": "finishes",
+    "categoryName": "Отделка",
+    "title": "Синяя сталь",
+    "width": 960,
+    "height": 640,
+    "sha256": "f2cb08a5324fcc89323d534d790da183db875d2254dd97070f0ff3a0a80fef77"
+  },
+  {
+    "id": 76,
+    "file": "assets/gallery/finishes-06.webp",
+    "category": "finishes",
+    "categoryName": "Отделка",
+    "title": "Кольца обработки",
+    "width": 960,
+    "height": 640,
+    "sha256": "83fb6e7de9633ec155383cfd8dda3ce91b1072e7e8352bc0b46bc76095b54252"
+  },
+  {
+    "id": 77,
+    "file": "assets/gallery/finishes-07.webp",
+    "category": "finishes",
+    "categoryName": "Отделка",
+    "title": "Фаски",
+    "width": 960,
+    "height": 640,
+    "sha256": "2f51c7b395c28ebf5d3b9648d0f7bc52f327c1d72279428d291b651810bf41c9"
+  },
+  {
+    "id": 78,
+    "file": "assets/gallery/finishes-08.webp",
+    "category": "finishes",
+    "categoryName": "Отделка",
+    "title": "Радиальные линии",
+    "width": 960,
+    "height": 640,
+    "sha256": "f1b572bbedc39f231c7dd5dc72ca9ff7387ab7138ae39d89fc87c8197b6ab25a"
+  },
+  {
+    "id": 79,
+    "file": "assets/gallery/finishes-09.webp",
+    "category": "finishes",
+    "categoryName": "Отделка",
+    "title": "Контраст металлов",
+    "width": 960,
+    "height": 640,
+    "sha256": "6f71308a1e457da8d6f713546c5d09595cee95d14912ef313f14eeb4b17b53a4"
+  },
+  {
+    "id": 80,
+    "file": "assets/gallery/finishes-10.webp",
+    "category": "finishes",
+    "categoryName": "Отделка",
+    "title": "Полировка",
+    "width": 960,
+    "height": 640,
+    "sha256": "05f8f433cbbbd37b980d9be139ccc3f049a97470e31e32420ebe1b05d886e340"
+  },
+  {
+    "id": 81,
+    "file": "assets/gallery/exploded-01.webp",
+    "category": "exploded",
+    "categoryName": "Послойный вид",
+    "title": "Три уровня",
+    "width": 960,
+    "height": 640,
+    "sha256": "c0dcf7fef79d25822fac0c62dfb1ff9c8c87b58e0b5717646ce78be8720a09c9"
+  },
+  {
+    "id": 82,
+    "file": "assets/gallery/exploded-02.webp",
+    "category": "exploded",
+    "categoryName": "Послойный вид",
+    "title": "Мосты и колёса",
+    "width": 960,
+    "height": 640,
+    "sha256": "a8c3488d27f9207f268a2cab8d32d82bb7846502e9a8f47507d069d158c218bf"
+  },
+  {
+    "id": 83,
+    "file": "assets/gallery/exploded-03.webp",
+    "category": "exploded",
+    "categoryName": "Послойный вид",
+    "title": "Верхний уровень",
+    "width": 960,
+    "height": 640,
+    "sha256": "0c430301d69f813367f3d72ec36abcd9a309aa875f2f3285bd83dfffaf7ff132"
+  },
+  {
+    "id": 84,
+    "file": "assets/gallery/exploded-04.webp",
+    "category": "exploded",
+    "categoryName": "Послойный вид",
+    "title": "Открытая база",
+    "width": 960,
+    "height": 640,
+    "sha256": "6abf615f751b51209365b9308fb7d5a37e043bdbc348c6d0dd99e09aeead58ef"
+  },
+  {
+    "id": 85,
+    "file": "assets/gallery/exploded-05.webp",
+    "category": "exploded",
+    "categoryName": "Послойный вид",
+    "title": "Сборка с ротором",
+    "width": 960,
+    "height": 640,
+    "sha256": "b9d910a98a9e411efd2e143afcaf57cb7cd9100a4af626fbbef1ce0d5cd26cf8"
+  },
+  {
+    "id": 86,
+    "file": "assets/gallery/exploded-06.webp",
+    "category": "exploded",
+    "categoryName": "Послойный вид",
+    "title": "Разнесённый баланс",
+    "width": 960,
+    "height": 640,
+    "sha256": "733a1d3056d978a5950c01dbeaac6be4463daa454beb2480b76704ba6ba1d6d8"
+  },
+  {
+    "id": 87,
+    "file": "assets/gallery/exploded-07.webp",
+    "category": "exploded",
+    "categoryName": "Послойный вид",
+    "title": "Конструкция калибра",
+    "width": 960,
+    "height": 640,
+    "sha256": "7444ff3bdf754c752886df0f4dcd9c4a675e38f4c17a8b5e0144a581a041beca"
+  },
+  {
+    "id": 88,
+    "file": "assets/gallery/exploded-08.webp",
+    "category": "exploded",
+    "categoryName": "Послойный вид",
+    "title": "Высокий разнос",
+    "width": 960,
+    "height": 640,
+    "sha256": "958ad0b35c98b8a4e333ba1fb85bd5da22e858931aca3e1ba4ac790aab567d1c"
+  },
+  {
+    "id": 89,
+    "file": "assets/gallery/exploded-09.webp",
+    "category": "exploded",
+    "categoryName": "Послойный вид",
+    "title": "Рама механизма",
+    "width": 960,
+    "height": 640,
+    "sha256": "fb443013438f09378ad0f5588de3a577bcb5d9fd3e3c6b350b26cef0ab35f329"
+  },
+  {
+    "id": 90,
+    "file": "assets/gallery/exploded-10.webp",
+    "category": "exploded",
+    "categoryName": "Послойный вид",
+    "title": "Модульный вид",
+    "width": 960,
+    "height": 640,
+    "sha256": "1a79402bb756840aaffa3eb99173b4efbfea62011f52ff992b25826442711983"
+  },
+  {
+    "id": 91,
+    "file": "assets/gallery/assembly-01.webp",
+    "category": "assembly",
+    "categoryName": "Композиции деталей",
+    "title": "Разложенные колёса",
+    "width": 960,
+    "height": 640,
+    "sha256": "96b94250287c04766ee093d8b750c495808b257160b26817d8dc5cea48d74813"
+  },
+  {
+    "id": 92,
+    "file": "assets/gallery/assembly-02.webp",
+    "category": "assembly",
+    "categoryName": "Композиции деталей",
+    "title": "Мост и рубины",
+    "width": 960,
+    "height": 640,
+    "sha256": "0b209e62bef807353ecd6203a2823ca96f483824be1937c3f8672a33671a1050"
+  },
+  {
+    "id": 93,
+    "file": "assets/gallery/assembly-03.webp",
+    "category": "assembly",
+    "categoryName": "Композиции деталей",
+    "title": "Группа винтов",
+    "width": 960,
+    "height": 640,
+    "sha256": "44c09b61311ff4283b86fad4e1a3a47e5d78337537b8f471a9b04b6331684ade"
+  },
+  {
+    "id": 94,
+    "file": "assets/gallery/assembly-04.webp",
+    "category": "assembly",
+    "categoryName": "Композиции деталей",
+    "title": "Радиальная композиция",
+    "width": 960,
+    "height": 640,
+    "sha256": "dac9dec37e1c38bddf0b52293d9553adfc4a8788af489cd2356ed143336ab94c"
+  },
+  {
+    "id": 95,
+    "file": "assets/gallery/assembly-05.webp",
+    "category": "assembly",
+    "categoryName": "Композиции деталей",
+    "title": "Ротор и баланс",
+    "width": 960,
+    "height": 640,
+    "sha256": "22a8ca3e5c5a35600148f68598f43a0babedcffa4928c68579588b6f2ef6bac7"
+  },
+  {
+    "id": 96,
+    "file": "assets/gallery/assembly-06.webp",
+    "category": "assembly",
+    "categoryName": "Композиции деталей",
+    "title": "Пара механизмов",
+    "width": 960,
+    "height": 640,
+    "sha256": "dec5048f3b7c70de795c10a78473a051ad47b97e1dddc7df2f9ac8fa8d410845"
+  },
+  {
+    "id": 97,
+    "file": "assets/gallery/assembly-07.webp",
+    "category": "assembly",
+    "categoryName": "Композиции деталей",
+    "title": "Золото и титан",
+    "width": 960,
+    "height": 640,
+    "sha256": "366a4a1e48414f223efd456ee7b4d2c083778046269ffcb33c9ebb9291607d32"
+  },
+  {
+    "id": 98,
+    "file": "assets/gallery/assembly-08.webp",
+    "category": "assembly",
+    "categoryName": "Композиции деталей",
+    "title": "Детали на подложке",
+    "width": 960,
+    "height": 640,
+    "sha256": "01f9adb5277bf25c73d0427dde17feb65a57572a84b0c0def0491f6e5b2be0b6"
+  },
+  {
+    "id": 99,
+    "file": "assets/gallery/assembly-09.webp",
+    "category": "assembly",
+    "categoryName": "Композиции деталей",
+    "title": "Узел в сборе",
+    "width": 960,
+    "height": 640,
+    "sha256": "ab29b960361b4e3dc6395459a6328e331ab7306634a8f12e04bfc8aa62a332d5"
+  },
+  {
+    "id": 100,
+    "file": "assets/gallery/assembly-10.webp",
+    "category": "assembly",
+    "categoryName": "Композиции деталей",
+    "title": "Набор компонентов",
+    "width": 960,
+    "height": 640,
+    "sha256": "447c752aac5b623c31a55948746b1caf39a8573322438e22228dd53699c2b921"
+  }
+]

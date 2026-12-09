@@ -1,0 +1,70 @@
+[
+  {
+    "test": "HTML and local resources 404.html",
+    "pass": true
+  },
+  {
+    "test": "HTML and local resources atelier.html",
+    "pass": true
+  },
+  {
+    "test": "HTML and local resources catalog.html",
+    "pass": true
+  },
+  {
+    "test": "HTML and local resources configurator.html",
+    "pass": true
+  },
+  {
+    "test": "HTML and local resources gallery.html",
+    "pass": true
+  },
+  {
+    "test": "HTML and local resources index.html",
+    "pass": true
+  },
+  {
+    "test": "HTML and local resources legal.html",
+    "pass": true
+  },
+  {
+    "test": "JS syntax catalog.js",
+    "pass": true
+  },
+  {
+    "test": "JS syntax config.js",
+    "pass": true
+  },
+  {
+    "test": "JS syntax gallery.js",
+    "pass": true
+  },
+  {
+    "test": "JS syntax model.js",
+    "pass": true
+  },
+  {
+    "test": "JS syntax pricing.js",
+    "pass": true
+  },
+  {
+    "test": "JS syntax site.js",
+    "pass": true
+  },
+  {
+    "test": "100 WebP, hashes, dimensions, 10 categories",
+    "pass": true
+  },
+  {
+    "test": "3 model assemblies, mesh index bounds and gzip integrity",
+    "pass": true
+  },
+  {
+    "test": "Verified original skill",
+    "pass": true
+  },
+  {
+    "test": "Pricing combinations",
+    "pass": true
+  }
+]

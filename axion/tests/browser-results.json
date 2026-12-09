@@ -1,0 +1,7 @@
+[
+  {
+    "test": "initial navigation",
+    "status": "blocked",
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:40625/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:40625/index.html\", waiting until \"domcontentloaded\"\n"
+  }
+]
