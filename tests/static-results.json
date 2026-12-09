@@ -1,0 +1,157 @@
+[
+  {
+    "test": "Unique IDs",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "All anchor targets exist",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "Labels have targets",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "All aria-controls targets exist",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "All local resources exist",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "Image alt and dimensions",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "HTML semantics and language",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "SEO metadata and JSON-LD",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "JavaScript syntax",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "SVG XML integrity",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "CSS syntax",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "test": "Contrast: light text",
+    "pass": true,
+    "detail": "13.96:1 (target 4.5)"
+  },
+  {
+    "test": "Contrast: light secondary",
+    "pass": true,
+    "detail": "6.14:1 (target 4.5)"
+  },
+  {
+    "test": "Contrast: light secondary on surface",
+    "pass": true,
+    "detail": "5.46:1 (target 4.5)"
+  },
+  {
+    "test": "Contrast: light accent",
+    "pass": true,
+    "detail": "6.09:1 (target 4.5)"
+  },
+  {
+    "test": "Contrast: light CTA",
+    "pass": true,
+    "detail": "6.87:1 (target 4.5)"
+  },
+  {
+    "test": "Contrast: dark text",
+    "pass": true,
+    "detail": "13.96:1 (target 4.5)"
+  },
+  {
+    "test": "Contrast: dark secondary",
+    "pass": true,
+    "detail": "8.94:1 (target 4.5)"
+  },
+  {
+    "test": "Contrast: dark secondary on surface",
+    "pass": true,
+    "detail": "6.96:1 (target 4.5)"
+  },
+  {
+    "test": "Contrast: dark accent",
+    "pass": true,
+    "detail": "7.79:1 (target 4.5)"
+  },
+  {
+    "test": "Contrast: dark CTA",
+    "pass": true,
+    "detail": "7.79:1 (target 4.5)"
+  },
+  {
+    "test": "Contrast: forest text",
+    "pass": true,
+    "detail": "7.26:1 (target 4.5)"
+  },
+  {
+    "test": "Contrast: forest secondary",
+    "pass": true,
+    "detail": "6.35:1 (target 4.5)"
+  },
+  {
+    "test": "Contrast: forest accent",
+    "pass": true,
+    "detail": "5.04:1 (target 4.5)"
+  },
+  {
+    "test": "Contrast: forest CTA",
+    "pass": true,
+    "detail": "11.40:1 (target 4.5)"
+  },
+  {
+    "test": "Contrast: light controls",
+    "pass": true,
+    "detail": "3.84:1 (target 3)"
+  },
+  {
+    "test": "Contrast: dark controls",
+    "pass": true,
+    "detail": "6.49:1 (target 3)"
+  },
+  {
+    "test": "Contrast: forest input border",
+    "pass": true,
+    "detail": "3.76:1 (target 3)"
+  },
+  {
+    "test": "No external runtime scripts/styles",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "Reduced motion CSS",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "Source register count",
+    "pass": true,
+    "detail": ""
+  }
+]
