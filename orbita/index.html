@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Орбита — частная обсерватория в Архызе</title><meta name="description" content="Вечерние наблюдения в горах Архыза. Программы для семьи, экскурсии под куполом и индивидуальные сеансы у телескопа."><meta name="theme-color" content="#080e21"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><script defer src="qr.js"></script><script defer src="app.js"></script></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Орбита — частная обсерватория в Архызе</title><meta name="description" content="Вечерние наблюдения в горах Архыза. Программы для семьи, экскурсии под куполом и индивидуальные сеансы у телескопа."><meta name="theme-color" content="#080e21"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><script defer src="qr.js"></script><script defer src="app.js?v=2"></script><link rel="stylesheet" href="sky.css"><script defer src="astronomy.js"></script><script defer src="stars.js"></script><script defer src="sky.js"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
@@ -10,15 +10,39 @@
 <main>
 <section id="home" class="hero">
 <div id="back"></div><div class="shade"></div>
-<header><a class="brand" href="#home"><img src="logo.svg" alt="">Орбита</a><nav id="nav"><a href="#programs">Программы</a><a href="#schedule">Расписание</a><a href="#about">Об обсерватории</a><a href="#visit">Как добраться</a></nav><button class="mine" data-act="mine"><svg><use href="#ticket"/></svg>Мои билеты</button><button class="menu" aria-label="Меню" aria-expanded="false" data-act="menu"><span></span><span></span></button></header>
-<div class="intro"><div class="eyebrow"><svg><use href="#star"/></svg> Частная обсерватория</div><h1>Ближе <em>к звёздам</em></h1><p>Вечерние наблюдения в горах Архыза.<br>Живое небо, мощный телескоп и астроном рядом.</p><div class="actions"><button data-act="buy" class="primary">Купить билет <svg class="ne"><use href="#arrow"/></svg></button><a href="#programs">Программы <svg class="down"><use href="#arrow"/></svg></a></div></div>
+<header><a class="brand" href="#home"><img src="logo.svg" alt="">Орбита</a><nav id="nav"><a href="#sky">Карта неба</a><a href="#programs">Программы</a><a href="#schedule">Расписание</a><a href="#about">Об обсерватории</a><a href="#visit">Как добраться</a></nav><button class="mine" data-act="mine"><svg><use href="#ticket"/></svg>Мои билеты</button><button class="menu" aria-label="Меню" aria-expanded="false" data-act="menu"><span></span><span></span></button></header>
+<div class="intro"><div class="eyebrow"><svg><use href="#star"/></svg> Частная обсерватория</div><h1>Ближе <em>к звёздам</em></h1><p>Вечерние наблюдения в горах Архыза.<br>Живое небо, мощный телескоп и астроном рядом.</p><div class="actions"><button data-act="buy" class="primary">Купить билет <svg class="ne"><use href="#arrow"/></svg></button><a href="#sky">Карта неба <svg class="down"><use href="#arrow"/></svg></a></div></div>
 <div class="lower"><div class="gallery"><button class="circle" data-act="prev" aria-label="Предыдущее фото"><svg class="left"><use href="#arrow"/></svg></button><button class="circle" data-act="next" aria-label="Следующее фото"><svg><use href="#arrow"/></svg></button><span id="number">01</span><div class="track"><i></i></div><span>03</span></div><div class="place"><svg><use href="#pin"/></svg><span id="caption">Архыз, Карачаево-Черкесия</span></div></div>
+</section>
+<section class="block cosmos" id="sky">
+<div class="eyebrow"><svg><use href="#star"/></svg>Мини-планетарий · Архыз</div>
+<div class="heading"><h2>Небо <em>над куполом</em></h2><p>Выберите вечер и передвиньте шкалу времени. Нажмите на созвездие или планету, чтобы узнать, куда смотреть.</p></div>
+<div class="skybox">
+<div class="atlas">
+<div class="skybar"><button id="lines" aria-pressed="true">Созвездия</button><button id="names" aria-pressed="true">Подписи</button><button id="expand" aria-label="Раскрыть карту"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div>
+<div class="plot"><canvas id="chart" aria-label="Круговая карта звёздного неба. Север сверху, восток слева. Выбрать объект можно из списка рядом."></canvas></div>
+<div id="activeSky"></div><div class="timeline"><div class="row"><button id="play" aria-label="Запустить ход времени">▶︎</button><input id="hour" aria-label="Время наблюдений" type="range" min="1080" max="1435" step="5" value="1230"><output id="when"></output></div><div class="ticks"><span>18:00</span><span>20:00</span><span>22:00</span><span>23:55</span></div></div>
+</div>
+<div class="skyform">
+<label for="night">Дата наблюдений · МСК</label><select id="night"></select>
+<div class="lunar"><canvas id="moon" width="128" height="128" aria-hidden="true"></canvas><div><strong id="phase"></strong><small id="light"></small></div></div>
+<label for="target">Найти на карте</label><select id="target"></select>
+<div id="story"></div>
+<button class="primary" id="pickSky"></button>
+<small id="sessionLabel"></small>
+</div></div>
+<div class="footSky"><p class="note">В центре карты — зенит, по краю — горизонт. Восток слева, как при взгляде вверх. Расчёт не учитывает облака, засветку и горный рельеф.</p><button id="helpSky">Как читать карту?</button></div>
 </section>
 <section id="programs" class="block"><div class="eyebrow"><svg><use href="#star"/></svg>В обсерватории</div><div class="heading"><h2>Программы</h2><p>Группы до 12 человек. Каждый гость сможет заглянуть в окуляр и задать вопросы астроному.</p></div><div id="cards"></div></section>
 <section id="schedule" class="block"><div class="eyebrow"><svg><use href="#star"/></svg>Афиша на три недели</div><div class="heading"><h2>Расписание</h2><div class="switch"><button class="circle" data-act="weekback" aria-label="Неделей раньше"><svg class="left"><use href="#arrow"/></svg></button><button class="circle" data-act="week" aria-label="Неделей позже"><svg><use href="#arrow"/></svg></button></div></div><div id="dates"></div><div id="events"></div><p class="note">Время местное, МСК. Видимость объектов зависит от сезона и погоды.</p></section>
+<section class="block training" id="quiz">
+<div class="puzzle"><canvas id="drawing" aria-label="Рисунок созвездия"></canvas><span id="qindex"></span></div>
+<div><div class="eyebrow"><svg><use href="#star"/></svg>Звёздная практика</div><h2>Угадайте <em>созвездие</em></h2><p id="prompt">Узнаете рисунок по ярким звёздам? Пять коротких заданий с подсказками астронома.</p><div id="answers"></div><div id="result" aria-live="polite"></div><button id="advance" class="outline">Подсказка</button></div>
+</section>
 <section id="about" class="block"><img src="inside.webp" loading="lazy" alt="Астроном и гости у главного телескопа"><div><div class="eyebrow"><svg><use href="#star"/></svg>Под куполом</div><h2>Маленькая обсерватория, <em>большое небо</em></h2><p>«Орбита» стоит на склоне за посёлком Архыз, в стороне от уличных фонарей. Мы начинаем вечер на открытой террасе, где глаза привыкают к темноте. Затем по очереди наблюдаем в зеркальный телескоп под поворотным куполом.</p><div class="facts"><div><b>400 мм</b>диаметр зеркала</div><div><b>1 650 м</b>над уровнем моря</div></div><button class="outline" data-act="tour">Как проходит вечер <svg class="ne"><use href="#arrow"/></svg></button></div></section>
 <section id="visit" class="block"><div class="eyebrow"><svg><use href="#star"/></svg>Перед поездкой</div><div class="heading"><h2>Как добраться</h2><p>Архыз · горная площадка «Орбита»<br>Сбор за 20 минут до начала программы.</p></div><div class="visit"><div><h3>Из посёлка</h3><p>На вечерние сеансы предусмотрен трансфер из центра Архыза. Дорога до площадки занимает около 15 минут. От парковки до купола ведёт короткая дорожка с тёплой подсветкой.</p><a class="outline" href="#schedule">Выбрать сеанс <svg class="ne"><use href="#arrow"/></svg></a></div><div id="faq"></div></div></section>
 </main>
-<footer><a class="brand" href="#home"><img src="logo.svg" alt="">Орбита</a><a href="#schedule">Расписание</a><button data-act="mine">Мои билеты</button><button data-act="terms">Условия посещения</button><a href="#home">Наверх ↑</a><small>© Орбита · Портфолио-проект. Обсерватория и расписание вымышлены.</small></footer>
+<footer><a class="brand" href="#home"><img src="logo.svg" alt="">Орбита</a><a href="#schedule">Расписание</a><button data-act="mine">Мои билеты</button><button data-act="terms">Условия посещения</button><a href="#home">Наверх ↑</a><small><a href="#quiz">Угадайте созвездие</a>　·　© Орбита · Портфолио-проект. Обсерватория и расписание вымышлены.</small></footer>
 <dialog id="modal" aria-labelledby="title"><div class="sheet"><button class="circle close" data-act="close" aria-label="Закрыть">×</button><div id="body"></div></div></dialog>
 </body></html>
+

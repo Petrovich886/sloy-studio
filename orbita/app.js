@@ -24,7 +24,7 @@ $('#dates').innerHTML=days.slice(offset,offset+7).map((d,i)=>'<button data-act="
 $('[data-act="weekback"]').disabled=!offset;$('[data-act="week"]').disabled=offset===14
 let d=days[day]
 $('#events').innerHTML=times.map((h,i)=>{let [name,price,min]=programs[program(d,i)],n=remaining(d,i),past=!upcoming(d,i)
-return '<div class="event"><time>'+h+'</time><div><h3>'+name+'</h3><small>'+min+' мин · '+(past?'Сеанс начался':'Мест: '+n+' из 12')+'</small></div><span>'+money(price)+'</span><button class="outline" data-act="choose" data-i="'+i+'" '+(past||!n?'disabled':'')+'>'+(past?'Прошёл':n?'Выбрать':'Мест нет')+'</button></div>'}).join('')
+return '<div class="event"><time>'+h+'</time><div><h3>'+name+'</h3><small>'+min+' мин · '+(past?'Сеанс начался':'Мест: '+n+' из 12')+'</small><button class="peek" data-act="sky" data-i="'+i+'">Небо в '+h+' ↗</button></div><span>'+money(price)+'</span><button class="outline" data-act="choose" data-i="'+i+'" '+(past||!n?'disabled':'')+'>'+(past?'Прошёл':n?'Выбрать':'Мест нет')+'</button></div>'}).join('')
 }
 function show(title,html){body.innerHTML='<h2 id="title">'+title+'</h2>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0}
 function choose(k,i){day=k;slot=i;offset=Math.floor(day/7)*7;adult=1;child=0;schedule();book()}
@@ -57,6 +57,7 @@ case 'close':modal.close();break
 case 'prev':case 'next':slide=(slide+(act==='next'?1:2))%3;$('#back').style.backgroundImage='url('+['dome','inside','p3'][slide]+'.webp)';$('#back').animate([{opacity:.3},{opacity:1}],{duration:420});$('#number').textContent='0'+(slide+1);$('.track i').style.left=slide*100/3+'%';$('#caption').textContent=['Архыз, Карачаево-Черкесия','Главный телескоп','Смотровая терраса'][slide];break
 case 'week':case 'weekback':offset+=act==='week'?7:-7;day=offset;schedule();break
 case 'day':day=i;schedule();break
+case 'sky':window.openSky(day,i);break
 case 'choose':choose(day,i);break
 case 'info':{let p=programs[i];show(p[0],'<img src="p'+i+'.webp" alt=""><p>'+p[4]+'</p><p>'+p[2]+' минут · 6+ · '+money(p[1])+'</p>'+btn('Ближайший сеанс','buy',i));break}
 case 'buy':{let s=slotList().find(x=>!Number.isInteger(i)||i===x.m);if(s)choose(s.k,s.i);else show('Нет свободных мест','<p>Выберите другую программу в расписании.</p>');break}
