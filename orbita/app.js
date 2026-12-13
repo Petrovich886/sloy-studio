@@ -45,7 +45,27 @@ const start=new Date(clock().slice(0,10)+'T00:00Z').getTime()+(clock().slice(11,
 const days=Array.from({length:21},(_,i)=>new Date(start+i*86400000).toISOString().slice(0,10))
 const program=(d,i)=>[1,0,2,3][(Math.round(Date.parse(d)/86400000)+i)%4]
 const slotList=()=>days.flatMap((d,k)=>times.map((h,i)=>({d,k,i,h,m:program(d,i)}))).filter(s=>upcoming(s.d,s.i)&&remaining(s.d,s.i)>0)
-$('#cards').innerHTML=programs.map(([name,price,min,desc],i)=>'<button class="card" data-act="info" data-i="'+i+'"><img loading="lazy" src="p'+i+'.webp" alt=""><small>'+min+' мин · 6+</small><h3>'+name+'</h3><p>'+desc+'</p><div class="row">'+money(price)+arrow+'</div></button>').join('')
+$('#cards').innerHTML=programs.map(([name,price,min,desc],i)=>
+  '<button class="program-line" data-act="info" data-i="'+i+'">'+
+    '<span class="program-no">0'+(i+1)+'</span>'+
+    '<span class="program-name">'+name+'</span>'+
+    '<span class="program-cost">'+money(price)+arrow+'</span>'+
+    '<span class="program-text">'+desc+'</span>'+
+    '<span class="program-time">'+min+' мин</span>'+
+  '</button>'
+).join('')
+function showProgram(e){
+  const item=e.target.closest('.program-line')
+  if(!item||item.classList.contains('open'))return
+  $('#cards .open')?.classList.remove('open')
+  item.classList.add('open')
+  const index=Number(item.dataset.i)
+  $('#programImage').src='p'+index+'.webp'
+  $('#programCaption').textContent='0'+(index+1)+' / '+programs[index][0]
+}
+$('#cards').addEventListener('focusin',showProgram)
+$('#cards').addEventListener('pointerover',e=>{if(e.pointerType==='mouse')showProgram(e)})
+showProgram({target:$('#cards .program-line')})
 $('#faq').innerHTML=faq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')
 // A single on-page order. Ticket transfers use their own dialog counters;
 // switching dates or receiving a storage event never shrinks someone's party.
@@ -79,6 +99,13 @@ function receipt(){
   $('#orderNotice').textContent=past||!n?'Выберите другой сеанс.':guests>n?'Мест для всей группы не хватает. Уменьшите число гостей или смените сеанс.':''
   $('#makeTicket').disabled=past||guests>n
 }
+function quickSessions(){
+  const open=slotList(), d=open[0]?.d
+  $('#quickDay').textContent=d?'Сеансы · '+date(d)+' · МСК':'Ближайшие сеансы'
+  $('#quickSlots').innerHTML=d?open.filter(item=>item.d===d).map(({k,i,h,m})=>
+    '<button data-act="quick" data-day="'+k+'" data-i="'+i+'" aria-label="Выбрать сеанс '+h+', '+programs[m][0]+', '+date(d)+'"><time>'+h+'</time><small>'+money(programs[m][1])+'</small></button>'
+  ).join(''):'<span>Нет свободных мест</span>'
+}
 function schedule(){
   const prev=document.activeElement
   const refocus=prev&&prev.matches('#dates button,#events button')&&!modal.open
@@ -96,6 +123,7 @@ function schedule(){
       '<button class="slot-atlas" data-act="sky" data-i="'+i+'" aria-label="Небо в '+h+'"><svg aria-hidden="true"><use href="#star"/></svg>Небо в '+h+'</button></div>'
   }).join('')
   receipt()
+  quickSessions()
   if(refocus)document.querySelector('[data-act="'+prev.dataset.act+'"][data-i="'+prev.dataset.i+'"]:not(:disabled)')?.focus({preventScroll:true})
 }
 function connectPlan(){
@@ -219,10 +247,10 @@ function calendarLink(t,m){
 }
 function ticket(t){
 current=t
-show('Электронный билет','<canvas width="1000" height="660" aria-label="'+programs[program(t.d,t.i)][0]+' '+date(t.d)+' '+times[t.i]+'"></canvas>'+'<a id="save" class="primary" download="Orbita-'+t.id+'.png">Скачать билет · PNG'+arrow+'</a>'+'<button class="plain" data-act="mine">Мои билеты</button><p class="note">'+(available?'Билет сохранён в этом браузере.':'Сохранение в браузере недоступно. Скачайте билет.')+' QR-код содержит данные сеанса. Билет пробный.</p>')
+show('Пробный билет','<canvas width="1000" height="660" aria-label="'+programs[program(t.d,t.i)][0]+' '+date(t.d)+' '+times[t.i]+'"></canvas>'+'<a id="save" class="primary" download="Orbita-'+t.id+'.png">Скачать билет · PNG'+arrow+'</a>'+'<button class="plain" data-act="mine">Мои билеты</button><p class="note">'+(available?'Билет сохранён в этом браузере.':'Сохранение в браузере недоступно. Скачайте билет.')+' QR-код содержит данные сеанса. Билет пробный.</p>')
 const c=body.querySelector('canvas').getContext('2d'),m=program(t.d,t.i),qr=QR.create('ORBITA | SAMPLE | '+t.id+' | '+t.d+' '+times[t.i]+' MSK | P'+m+' | A'+t.a+' C'+t.c)
 function line(s,x,y,size,col='#111932'){c.fillStyle=col;c.font='500 '+size+'px G, sans-serif';c.fillText(s,x,y)}
-c.fillStyle='#e5ddff';c.fillRect(0,0,1000,660);c.fillStyle='#151f3d';c.fillRect(0,0,1000,122);line('ОРБИТА     /     АРХЫЗ',46,77,34,'#fff');line('№ '+t.id,699,77,27,'#fff')
+c.fillStyle='#f8efdc';c.fillRect(0,0,1000,660);c.fillStyle='#0b2131';c.fillRect(0,0,1000,122);line('ОРБИТА     /     АРХЫЗ',46,77,34,'#ffad80');line('№ '+t.id,699,77,27,'#fff')
 line(programs[m][0],45,218,60);line(date(t.d,{day:'numeric',month:'long',year:'numeric'}),48,299,37);line(times[t.i]+' МСК   ·   '+programs[m][2]+' мин',48,363,32);line('Взрослых: '+t.a+'     Детей: '+t.c,48,435,30);line(money(programs[m][1]*(t.a+t.c/2)),48,516,40)
 const n=qr.modules.size,u=Math.floor(310/(n+8));c.fillStyle='white';c.fillRect(645,192,310,310);c.fillStyle='#111932';for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(qr.modules.get(a,b))c.fillRect(800-Math.floor(n*u/2)+b*u,347-Math.floor(n*u/2)+a*u,u,u)
 c.fillRect(45,561,910,1);line('ПРОБНЫЙ БИЛЕТ     /     НЕДЕЙСТВИТЕЛЕН ДЛЯ ВХОДА',45,623,24)
@@ -250,6 +278,7 @@ switch(act){
 case 'close':modal.close();break
 case 'prev':case 'next':slide=(slide+(act==='next'?1:2))%3;$('#back').style.backgroundImage='url('+['dome','inside','p3'][slide]+'.webp)';$('#number').textContent='0'+(slide+1);$('.track i').style.left=slide*100/3+'%';$('#caption').textContent=['Архыз, Карачаево-Черкесия','Главный телескоп','Смотровая терраса'][slide];break
 case 'week':case 'weekback':offset+=act==='week'?7:-7;day=offset;selectTime();schedule();connectPlan();if(b.disabled)$('#dates .chosen')?.focus({preventScroll:true});break
+case 'quick':moving=null;freshTickets();choose(Number(b.dataset.day),i);break
 case 'pick':slot=i;schedule();connectPlan();break
 case 'day':day=i;selectTime();schedule();connectPlan();$('#dates .chosen')?.focus({preventScroll:true});break
 case 'sky':if(openSlot(day,i)){slot=i;schedule()}window.openSky(day,i);break

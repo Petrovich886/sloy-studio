@@ -1,68 +1,3 @@
-/* The live instrument shares its sky and projection with the detailed atlas.
-   Only the transparent glint layer animates; the three canvases never reflow. */
-.hero{
-  --head:clamp(78px,10.7svh,102px);
-  position:relative;display:grid;grid-template-columns:52% 48%;
-  grid-template-rows:auto auto;align-content:center;align-items:start;
-  padding:calc(var(--head) + 26px) var(--pad) 34px;
-  min-height:clamp(690px,100svh,1120px);height:auto;max-height:none;
-  overflow:clip;background:#070e21;
-}
-.hero:before,.hero:after{content:none;animation:none}
-header{height:var(--head)}
-.ridge{
-  position:absolute;inset:0;z-index:-2;
-  background:
-    linear-gradient(180deg,#040a1a70 0%,transparent 32%,#03081927 66%,#070d1ed9 100%),
-    linear-gradient(90deg,#030a1ec4 0%,#030a1e55 47%,#060e21a8 100%),
-    url(dome.webp) 62% 58% / cover no-repeat;
-}
-.hero .intro{align-self:end;min-width:0;grid-area:1/1}
-.intro .eyebrow{color:#e3ddff}
-.hero h1{
-  font-size:clamp(76px,min(9.5vw,14.9svh),172px);
-  line-height:.95;letter-spacing:-.045em;margin:clamp(18px,3svh,32px) 0 clamp(18px,3svh,30px);
-}
-.hero h1 em{font-size:.8em;white-space:nowrap;letter-spacing:-.05em;color:#d8c7ff}
-.hero .hero-detail{font-size:clamp(15px,1.13vw,21px);font-weight:400;color:#f0f2ff;max-width:95%}
-.choose-evening{width:fit-content;margin-top:clamp(20px,3.3svh,34px);gap:14px;min-height:57px;background:#d0beff}
-.choose-evening svg{width:21px;height:21px}
-.now-copy{grid-area:2/1;align-self:start;max-width:90%;margin-top:clamp(28px,5svh,58px)}
-.now-heading,.live-meta{
-  font-size:12px;font-weight:500;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:#d3caef;
-}
-.now-heading,.live-meta,#liveMoment,.live-cursor{display:flex;align-items:center}
-.now-heading{gap:10px}
-.now-heading svg{height:15px;width:15px;color:#ffdfa4}
-#nowObjects{color:#fffaf5;font:500 clamp(23px,2.1vw,38px)/1.12 C,Georgia,serif;letter-spacing:-.015em;margin:8px 0}
-#nowCaveat{font-size:13px;color:#c3c9df;max-width:460px}
-#nowCaveat,.live-meta,.live-cursor{text-shadow:0 1px 5px #020718,0 0 12px #020718}
-.sky-live{grid-area:1/2/3/3;align-self:center;justify-self:center;width:100%;display:grid;justify-items:center;align-content:center;gap:10px}
-.live-meta{gap:16px;justify-content:center}
-.live-meta:before,.live-meta:after{content:"";height:1px;width:clamp(18px,3vw,64px);background:#d2d7f952}
-#liveMoment{gap:14px;font-variant-numeric:tabular-nums;color:#f8f8ff}
-#livePeriod{color:#ffdaa0;display:flex;align-items:center;gap:12px}
-#livePeriod:before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
-.live-face{position:relative;width:min(100%,clamp(425px,65svh,770px));aspect-ratio:1;isolation:isolate}
-.live-face canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
-#liveFocus{cursor:crosshair;touch-action:pan-y pinch-zoom;border-radius:50%;-webkit-tap-highlight-color:transparent}
-#liveFocus:focus-visible{outline:2px solid #d6ccff;outline-offset:2px}
-#liveGlint{opacity:.24;animation:glint 3.8s ease-in-out alternate infinite;pointer-events:none}
-#liveGlint.still{animation-play-state:paused}
-@keyframes glint{from{opacity:.03}to{opacity:.76}}
-.live-cursor{justify-content:center;gap:12px}
-.live-cursor button{
-  display:grid;place-items:center;height:44px;width:44px;
-  border:1px solid #efedff73;border-radius:50%;background:#151d3a80;
-}
-.live-cursor button:hover{color:white;border-color:#eae2ff;background:#151e3f}
-.live-cursor svg{height:19px;width:19px}
-#liveReadout{width:clamp(220px,17.6vw,290px);text-align:center}
-#liveReadout span{display:block}
-#liveName{font:500 clamp(25px,2vw,36px)/1.15 C,serif;letter-spacing:-.025em;color:#fff2d4}
-#liveBearing{font-size:13px;color:#e3e3f6;line-height:1.5;margin-top:4px}
-#liveBearing:first-letter{text-transform:uppercase}
-.no-script{color:white;font-size:18px}
 #schedule{background:linear-gradient(180deg,#090f21,#101731);padding-block:clamp(46px,7svh,84px)}
 #bookingTitle:focus{outline:0}
 #weekLabel{min-width:153px;text-align:center;color:#e4e4f4;font-size:15px;font-variant-numeric:tabular-nums}
@@ -145,19 +80,8 @@ header{height:var(--head)}
   .slot-atlas{left:88px}
   .slot-price{font-size:14px}
   .slot-copy small{font-size:12px}
-  .hero h1{font-size:9.1vw}
-  .hero .hero-detail{font-size:15px}
 }
 @media(max-width:930px){
-  .hero{--head:78px;min-height:clamp(640px,86svh,850px);grid-template-columns:50% 50%}
-  #liveReadout{width:192px}
-  .live-cursor{gap:7px}
-  .live-meta{font-size:11px;gap:9px}
-  #liveMoment,#livePeriod{gap:8px}
-  .now-copy{margin-top:30px;max-width:96%}
-  #nowObjects{font-size:23px}
-  #nowCaveat{font-size:12px}
-  .hero .hero-detail{font-size:14px}
   .checkout-grid{grid-template-columns:1fr}
   .checkout{padding:24px max(6%,22px)}
   .slot-copy>span{font-size:28px}
@@ -166,37 +90,6 @@ header{height:var(--head)}
   .photo-book{height:clamp(280px,51vw,500px);min-height:0}
 }
 @media(max-width:740px){
-  .hero{
-    --head:68px;
-    grid-template-columns:100%;grid-template-rows:repeat(3,auto);
-    padding-block:calc(var(--head) + 19px) 26px;min-height:100svh;
-    justify-items:center;align-content:center;
-  }
-  .ridge{
-    background:linear-gradient(180deg,#050c20a8,#04092438 46%,#050b1b8c 76%,#070e21f2),
-      url(dome.webp) 67% center / cover no-repeat;
-  }
-  .hero .intro{grid-area:auto;width:100%;display:grid;justify-items:center;text-align:center}
-  .hero .eyebrow{font-size:10px;letter-spacing:.14em}
-  .hero .eyebrow:after{display:none}
-  .hero .eyebrow svg{width:13px;height:13px}
-  .hero h1{margin:10px 0 12px;font-size:clamp(34px,11vw,68px);line-height:1;letter-spacing:-.04em}
-  .hero h1 em{display:inline;font-size:1em}
-  .hero .hero-detail{font-size:clamp(12px,3.45vw,16px);line-height:1.5;max-width:100%;text-wrap:balance}
-  .choose-evening{min-height:47px;margin-top:17px;font-size:15px;padding:0 25px;gap:12px}
-  .choose-evening svg{width:19px;height:19px}
-  .sky-live{grid-area:auto;gap:7px;margin-top:23px}
-  .live-meta{font-size:11px;letter-spacing:.12em;gap:13px}
-  .live-meta:before,.live-meta:after{width:6vw}
-  .live-face{width:min(94%,clamp(225px,42svh,430px))}
-  #liveReadout{width:182px}
-  #liveName{font-size:24px}
-  #liveBearing{margin-top:1px;font-size:12px}
-  .now-copy{grid-area:auto;width:100%;margin-top:23px;text-align:center;justify-self:center;max-width:440px}
-  .now-heading{font-size:10px;letter-spacing:.13em;justify-content:center;gap:7px}
-  .now-heading svg{width:12px;height:12px}
-  #nowObjects{font-size:clamp(21px,5.8vw,26px);margin:5px 0;color:#fffbf3}
-  #nowCaveat{line-height:1.45;text-wrap:balance}
   #schedule .heading{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:14px}
   #schedule h2{font-size:clamp(38px,11.5vw,54px)}
   #schedule .switch{width:100%;justify-content:space-between}
@@ -237,13 +130,6 @@ header{height:var(--head)}
   .slot-atlas{left:15px;bottom:0;min-height:35px;gap:5px}
 }
 @media(max-width:365px){
-  .hero{--head:62px;padding-block-start:calc(var(--head) + 14px)}
-  #liveReadout{width:170px}
-  #liveName{font-size:22px}
-  .hero .brand{font-size:25px}
-  .hero .brand img{width:32px}
-  .hero .mine{gap:6px;padding:0 9px}
-  .hero .hero-detail{font-size:12px}
   .checkout{padding:15px}
   .guest-counter{font-size:14px}
   #orderDate,#orderDetails{font-size:13px}
