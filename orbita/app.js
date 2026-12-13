@@ -6,12 +6,40 @@ const programs=[
 ['Под звёздами',1600,75,'Прогулка по созвездиям с астрономом на террасе.','По звёздной карте найдём север, научимся читать рисунок сезонных созвездий и заглянем в телескоп. В конце останется время для съёмки неба на свой телефон.']]
 const faq=[['Что будет при облачности?','Если небо полностью закрыто, вместо наблюдений проводим экскурсию по куполу и разбираем снимки из архива. В программе всегда есть время для вопросов.'],['Можно ли приехать с детьми?','Все программы рассчитаны на гостей от 6 лет. До 18 лет необходимо сопровождение взрослого. Для первого визита рекомендуем «Лунный вечер».'],['Как одеться в горы?','Под куполом нет отопления. Возьмите тёплую куртку, закрытую обувь и шапку даже летом.'],['Можно ли фотографировать?','Да. Отключите вспышку и уменьшите яркость экрана, чтобы не мешать другим гостям.'],['Где найти оформленный билет?','В разделе «Мои билеты» в том же браузере. Скачайте PNG, если хотите сохранить копию на другом устройстве.']]
 const arrow='<svg class="ne"><use href="#arrow"/></svg>',money=n=>n.toLocaleString('ru-RU')+' ₽',btn=(x,a,i='')=>'<button class="primary" data-act="'+a+'" data-i="'+i+'">'+x+arrow+'</button>'
-const key='orbita-v1',read=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}}
-let tickets=read(),slide=0,day=0,slot=0,adult=1,child=0,current,offset=0,available=true
+const key='orbita-v1'
+let available=true, moving=null
+function read(){
+  try{
+    const items=JSON.parse(localStorage.getItem(key)||'[]')
+    if(!Array.isArray(items))return []
+    const ids=new Set()
+    return items.filter(t=>{
+      if(!t||typeof t.id!=='string'||!/^[A-F0-9]{8}$/.test(t.id)||ids.has(t.id))return false
+      if(typeof t.d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(t.d)||!Number.isFinite(Date.parse(t.d))||new Date(t.d).toISOString().slice(0,10)!==t.d)return false
+      if(!Number.isInteger(t.i)||t.i<0||t.i>2||!Number.isInteger(t.a)||!Number.isInteger(t.c)||t.a<1||t.c<0||t.a+t.c>12)return false
+      ids.add(t.id)
+      return true
+    })
+  } catch { available=false;return [] }
+}
+let tickets=read(),slide=0,day=0,slot=0,adult=1,child=0,current,offset=0
+function saveTickets(){
+  try { localStorage.setItem(key,JSON.stringify(tickets));available=true } catch { available=false }
+  schedule()
+  document.dispatchEvent(new Event('orbita:tickets'))
+}
+function freshTickets(){if(available){const next=read();if(available)tickets=next}}
+window.addEventListener('storage',e=>{
+  if((e.key===key||e.key===null)&&available){
+    freshTickets();schedule();document.dispatchEvent(new Event('orbita:tickets'))
+    if(modal.open&&$('#date'))book()
+  }
+})
 const date=(d,opt={day:'numeric',month:'long'})=>new Date(d+'T12:00Z').toLocaleDateString('ru-RU',{...opt,timeZone:'UTC'})
 const clock=()=>new Date(Date.now()+10800000).toISOString()
 const times=['19:00','20:30','22:15']
-const remaining=(d,i)=>12-tickets.filter(t=>t.d===d&&t.i===i).reduce((n,t)=>n+t.a+t.c,0)
+const remaining=(d,i,ignoreId)=>Math.max(0,12-tickets.filter(t=>t.id!==ignoreId&&t.d===d&&t.i===i).reduce((n,t)=>n+t.a+t.c,0))
+const capacity=(d,i)=>remaining(d,i,moving?.id)
 const upcoming=(d,i)=>d+'T'+times[i]>clock().slice(0,16)
 const start=new Date(clock().slice(0,10)+'T00:00Z').getTime()+(clock().slice(11,16)>=times[2]?86400000:0)
 const days=Array.from({length:21},(_,i)=>new Date(start+i*86400000).toISOString().slice(0,10))
@@ -20,32 +48,116 @@ const slotList=()=>days.flatMap((d,k)=>times.map((h,i)=>({d,k,i,h,m:program(d,i)
 $('#cards').innerHTML=programs.map(([name,price,min,desc],i)=>'<button class="card" data-act="info" data-i="'+i+'"><img loading="lazy" src="p'+i+'.webp" alt=""><small>'+min+' мин · 6+</small><h3>'+name+'</h3><p>'+desc+'</p><div class="row">'+money(price)+arrow+'</div></button>').join('')
 $('#faq').innerHTML=faq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')
 function schedule(){
-$('#dates').innerHTML=days.slice(offset,offset+7).map((d,i)=>'<button data-act="day" data-i="'+(i+offset)+'" class="'+(day===i+offset?'chosen':'')+'" aria-label="'+date(d)+'"><small>'+date(d,{weekday:'short'})+'</small>'+date(d,{day:'numeric'})+'<span>'+date(d,{month:'short'}).replace('.','').slice(0,3)+'</span>'+'</button>').join('')
+$('#dates').innerHTML=days.slice(offset,offset+7).map((d,i)=>'<button data-act="day" data-i="'+(i+offset)+'" class="'+(day===i+offset?'chosen':'')+'" aria-pressed="'+(day===i+offset)+'" aria-label="'+date(d)+'"><small>'+date(d,{weekday:'short'})+'</small>'+date(d,{day:'numeric'})+'<span>'+date(d,{month:'short'}).replace('.','').slice(0,3)+'</span>'+'</button>').join('')
 $('[data-act="weekback"]').disabled=!offset;$('[data-act="week"]').disabled=offset===14
 let d=days[day]
 $('#events').innerHTML=times.map((h,i)=>{let [name,price,min]=programs[program(d,i)],n=remaining(d,i),past=!upcoming(d,i)
-return '<div class="event"><time>'+h+'</time><div><h3>'+name+'</h3><small>'+min+' мин · '+(past?'Сеанс начался':'Мест: '+n+' из 12')+'</small><button class="peek" data-act="sky" data-i="'+i+'">Небо в '+h+' ↗</button></div><span>'+money(price)+'</span><button class="outline" data-act="choose" data-i="'+i+'" '+(past||!n?'disabled':'')+'>'+(past?'Прошёл':n?'Выбрать':'Мест нет')+'</button></div>'}).join('')
+return '<div class="event"><time>'+h+'</time><div><h3>'+name+'</h3><small>'+min+' мин · '+(past?'Сеанс начался':'Мест: '+n+' из 12')+'</small><button class="peek" data-act="sky" data-i="'+i+'">Небо в '+h+' '+arrow+'</button></div><span>'+money(price)+'</span><button class="outline" data-act="choose" data-i="'+i+'" '+(past||!n?'disabled':'')+'>'+(past?'Прошёл':n?'Выбрать':'Мест нет')+'</button></div>'}).join('')
 }
-function show(title,html){body.innerHTML='<h2 id="title">'+title+'</h2>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0}
-function choose(k,i){day=k;slot=i;offset=Math.floor(day/7)*7;adult=1;child=0;schedule();book()}
-function book(){
-const d=days[day],i=slot,m=program(d,i),[name,price,min]=programs[m],n=remaining(d,i)
+let modalOpener
+// Keep local files attached to the dialog only until it closes. An in-flight
+// download gets a grace period; the next ticket never reuses the previous URL.
+const fileUrls=new Set()
+function localLink(anchor,data){
+  anchor.href=data
+  try{
+    const cut=data.indexOf(','),header=data.slice(5,cut),content=data.slice(cut+1)
+    const bytes=header.includes(';base64')?Uint8Array.from(atob(content),c=>c.charCodeAt(0)):decodeURIComponent(content)
+    const url=URL.createObjectURL(new Blob([bytes],{type:header.replace(';base64','')}))
+    fileUrls.add(url);anchor.href=url
+  }catch{/* A standard data link remains available in older browsers. */}
+}
+function clearFiles(){
+  for(const url of fileUrls)setTimeout(()=>URL.revokeObjectURL(url),60000)
+  fileUrls.clear()
+}
+modal.addEventListener('close',clearFiles)
+function show(title,html,keepFocus=false){
+  clearFiles()
+  const last=document.activeElement, previousY=modal.scrollTop
+  if(!modal.open&&last!==document.body)modalOpener=last
+  body.innerHTML='<h2 id="title" tabindex="-1">'+title+'</h2>'+html
+  if(!modal.open){modal.showModal();document.dispatchEvent(new Event('orbita:dialog-open'))}
+  let next
+  if(keepFocus&&last){
+    next=last.id?document.getElementById(last.id):Array.from(body.querySelectorAll('[data-act]')).find(el=>el.dataset.act===last.dataset.act&&el.dataset.i===last.dataset.i)
+    if(next?.disabled)next=next.closest('.count')?.querySelector('button:not(:disabled)')
+  }
+  ;(next||$('#title')).focus({preventScroll:true})
+  modal.scrollTop=next?previousY:0
+}
+modal.addEventListener('close',()=>{
+  moving=null
+  if(modalOpener?.isConnected&&!modalOpener.disabled)modalOpener.focus({preventScroll:true})
+  else if(modalOpener?.dataset?.act==='choose')document.querySelector('#events [data-act="choose"]:not(:disabled)')?.focus({preventScroll:true})
+})
+function choose(k,i){
+  if(!days[k]||!times[i]||!upcoming(days[k],i)||!capacity(days[k],i)){
+    show('Сеанс недоступен','<p>Проверьте расписание и выберите другое время.</p>'+btn('Выбрать сеанс','buy'))
+    return
+  }
+  const keep=!!(modal.open&&$('#date'))||!!moving
+  day=k;slot=i;offset=Math.floor(day/7)*7
+  if(!keep){adult=1;child=0}
+  const n=capacity(days[k],i),adjusted=adult+child>n
+  if(adjusted){adult=Math.min(adult,n);child=Math.min(child,n-adult)}
+  if(!modal.open)modalOpener=document.activeElement
+  schedule();book(adjusted)
+}
+function book(adjusted=false){
+const d=days[day],i=slot,m=program(d,i),[name,price,min]=programs[m],n=capacity(d,i)
 const counter=(s,x,z,l)=>'<div class="row counter"><div>'+s+'<small>'+money(x)+'</small></div><div class="count"><button class="circle" data-act="'+z+'-" aria-label="Уменьшить '+s+'" '+(l===(z==='a'?1:0)?'disabled':'')+'>−</button>'+l+'<button aria-label="Увеличить '+s+'" class="circle" data-act="'+z+'+" '+(adult+child>=n?'disabled':'')+'>+</button></div></div>'
-show('Выбор билетов','<select id="date" aria-label="Дата">'+days.map((v,k)=>'<option value="'+k+'" '+(k===day?'selected':'')+(times.some((_,j)=>upcoming(v,j)&&remaining(v,j)>0)?'':' disabled')+'>'+date(v,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</option>').join('')+'</select><h3>Сеансы · МСК</h3><div class="times">'+times.map((h,j)=>'<button class="'+(i===j?'chosen':'')+'" data-act="choose" data-i="'+j+'" '+(!upcoming(d,j)||!remaining(d,j)?'disabled':'')+'>'+h+'<small>'+programs[program(d,j)][0]+'</small></button>').join('')+'</div><h3>'+name+' · '+min+' мин</h3><p class="note">Свободных мест: '+n+' · Дети до 18 лет со взрослым</p>'+counter('Взрослый',price,'a',adult)+counter('Детский · 6–17 лет',price/2,'c',child)+'<div class="row total">Итого <b>'+money(price*(adult+child/2))+'</b></div><p class="note">Пробное оформление без оплаты. Билет не даёт права на вход и не резервирует места в реальной обсерватории.</p>'+btn('Оформить билет','issue'))
-$('#date').onchange=e=>{let k=+e.target.value;choose(k,times.findIndex((_,j)=>upcoming(days[k],j)&&remaining(days[k],j)>0))}
+show(moving?'Перенос билета':'Выбор билетов','<select id="date" aria-label="Дата">'+days.map((v,k)=>'<option value="'+k+'" '+(k===day?'selected':'')+(times.some((_,j)=>upcoming(v,j)&&capacity(v,j)>0)?'':' disabled')+'>'+date(v,{weekday:'short',day:'numeric',month:'long',year:'numeric'})+'</option>').join('')+'</select><h3>Сеансы · МСК</h3><div class="times">'+times.map((h,j)=>'<button class="'+(i===j?'chosen':'')+'" aria-pressed="'+(i===j)+'" data-act="choose" data-i="'+j+'" '+(!upcoming(d,j)||!capacity(d,j)?'disabled':'')+'>'+h+'<small>'+programs[program(d,j)][0]+'</small></button>').join('')+'</div><h3>'+name+' · '+min+' мин</h3><p class="note">Свободных мест: '+n+' · Дети до 18 лет со взрослым</p>'+(adjusted?'<p role="status" class="availability-info">Число гостей уменьшено до доступных мест. Проверьте состав группы.</p>':'')+counter('Взрослый',price,'a',adult)+counter('Детский · 6–17 лет',price/2,'c',child)+'<div class="row total">Итого <b>'+money(price*(adult+child/2))+'</b></div><p class="note">Пробное оформление без оплаты. Билет не даёт права на вход и не резервирует места в реальной обсерватории.</p>'+btn(moving?'Подтвердить перенос':'Оформить билет','issue'),true)
+$('[data-act="issue"]').disabled=!upcoming(d,i)||n<adult+child
+$('.total').setAttribute('aria-live','polite')
+$('#date').onchange=e=>{
+  const k=Number(e.target.value),free=j=>upcoming(days[k],j)&&capacity(days[k],j)>0
+  choose(k,free(slot)?slot:times.findIndex((_,j)=>free(j)))
 }
-function mine(){show('Мои билеты',tickets.length?tickets.map((t,i)=>'<button class="row saved" data-act="view" data-i="'+i+'"><div>'+programs[program(t.d,t.i)][0]+'<small>'+date(t.d,{day:'numeric',month:'long',year:'numeric'})+' · '+times[t.i]+' · '+(t.a+t.c)+' чел.'+(!upcoming(t.d,t.i)?' · Прошёл':'')+'</small></div>'+arrow+'</button>').join('')+'<p class="note">Билеты доступны только в этом браузере.</p>':'<p>Здесь появятся билеты, оформленные на этом устройстве.</p>'+btn('Выбрать сеанс','buy'))}
+}
+function mine(){show('Мои билеты',tickets.length?tickets.map((t,i)=>'<button class="row saved" data-act="view" data-ticket="'+t.id+'" data-i="'+i+'"><div>'+programs[program(t.d,t.i)][0]+'<small>'+date(t.d,{day:'numeric',month:'long',year:'numeric'})+' · '+times[t.i]+' · '+(t.a+t.c)+' чел.'+(!upcoming(t.d,t.i)?' · Прошёл':'')+'</small></div>'+arrow+'</button>').join('')+'<p class="note">Билеты доступны только в этом браузере.</p>':'<p>Здесь появятся билеты, оформленные на этом устройстве.</p>'+btn('Выбрать сеанс','buy'))}
+function sequence(t){return Number.isSafeInteger(t.seq)&&t.seq>=0&&t.seq<2147483646?t.seq:0}
+// RFC 5545: fold at 75 octets, without splitting a Cyrillic character.
+function calendarLine(line){
+  let column=0,out=''
+  const encoder=new TextEncoder()
+  for(const letter of line){
+    const length=encoder.encode(letter).length
+    if(column+length>75){out+='\r\n ';column=1}
+    out+=letter;column+=length
+  }
+  return out
+}
+function calendarLink(t,m){
+  const start=Date.parse(t.d+'T'+times[t.i]+':00+03:00')
+  const stamp=n=>new Date(n).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z')
+  const cal=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Orbita//Visit Plan//RU','BEGIN:VEVENT','UID:'+t.id+'@orbita.invalid',
+    'SEQUENCE:'+sequence(t),'DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(start),'DTEND:'+stamp(start+programs[m][2]*60000),'SUMMARY:Орбита · '+programs[m][0]+' (пробный сеанс)',
+    'DESCRIPTION:План наблюдений. Билет не даёт права на вход.','END:VEVENT','END:VCALENDAR',''].map(calendarLine).join('\r\n')
+  return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(cal)
+}
 function ticket(t){
 current=t
 show('Электронный билет','<canvas width="1000" height="660" aria-label="'+programs[program(t.d,t.i)][0]+' '+date(t.d)+' '+times[t.i]+'"></canvas>'+'<a id="save" class="primary" download="Orbita-'+t.id+'.png">Скачать билет · PNG'+arrow+'</a>'+'<button class="plain" data-act="mine">Мои билеты</button><p class="note">'+(available?'Билет сохранён в этом браузере.':'Сохранение в браузере недоступно. Скачайте билет.')+' QR-код содержит данные сеанса. Билет пробный.</p>')
-const c=$('canvas').getContext('2d'),m=program(t.d,t.i),qr=QR.create('ORBITA | SAMPLE | '+t.id+' | '+t.d+' '+times[t.i]+' MSK | P'+m+' | A'+t.a+' C'+t.c)
+const c=body.querySelector('canvas').getContext('2d'),m=program(t.d,t.i),qr=QR.create('ORBITA | SAMPLE | '+t.id+' | '+t.d+' '+times[t.i]+' MSK | P'+m+' | A'+t.a+' C'+t.c)
 function line(s,x,y,size,col='#111932'){c.fillStyle=col;c.font='500 '+size+'px G, sans-serif';c.fillText(s,x,y)}
 c.fillStyle='#e5ddff';c.fillRect(0,0,1000,660);c.fillStyle='#151f3d';c.fillRect(0,0,1000,122);line('ОРБИТА     /     АРХЫЗ',46,77,34,'#fff');line('№ '+t.id,699,77,27,'#fff')
 line(programs[m][0],45,218,60);line(date(t.d,{day:'numeric',month:'long',year:'numeric'}),48,299,37);line(times[t.i]+' МСК   ·   '+programs[m][2]+' мин',48,363,32);line('Взрослых: '+t.a+'     Детей: '+t.c,48,435,30);line(money(programs[m][1]*(t.a+t.c/2)),48,516,40)
 const n=qr.modules.size,u=Math.floor(310/(n+8));c.fillStyle='white';c.fillRect(645,192,310,310);c.fillStyle='#111932';for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(qr.modules.get(a,b))c.fillRect(800-Math.floor(n*u/2)+b*u,347-Math.floor(n*u/2)+a*u,u,u)
 c.fillRect(45,561,910,1);line('ПРОБНЫЙ БИЛЕТ     /     НЕДЕЙСТВИТЕЛЕН ДЛЯ ВХОДА',45,623,24)
-const src=c.canvas.toDataURL('image/png');$('#save').href=src;const pic=new Image();pic.src=src;pic.alt=c.canvas.getAttribute('aria-label');pic.className='ticketpic';c.canvas.replaceWith(pic)
+const src=c.canvas.toDataURL('image/png');localLink($('#save'),src);const pic=new Image();pic.src=src;pic.alt=c.canvas.getAttribute('aria-label')+' МСК. Пробный билет № '+t.id+'. Взрослых: '+t.a+', детей: '+t.c+'. '+money(programs[m][1]*(t.a+t.c/2))+'. Недействителен для входа.';pic.className='ticketpic';c.canvas.replaceWith(pic)
+const active=upcoming(t.d,t.i)
+const tools=document.createElement('div')
+tools.className='ticket-tools'
+tools.innerHTML=(active?'<a class="outline" download="Orbita-'+t.id+'.ics" id="saveCal">В календарь</a>':'')+
+  (active&&days.includes(t.d)?'<button class="outline" data-act="move">Перенести</button>':'')+
+  '<button class="plain" data-act="remove">Удалить билет</button>'
+$('#save').after(tools)
+if(active)localLink($('#saveCal'),calendarLink(t,m))
 }
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('#nav').classList.contains('open')){$('#nav').classList.remove('open');$('.menu').setAttribute('aria-expanded','false');$('.menu').focus()}
+})
 document.addEventListener('click',e=>{
 if(e.target===modal)modal.close()
 const b=e.target.closest('[data-act]'),act=b?.dataset.act,i=Number(b?.dataset.i)
@@ -54,25 +166,47 @@ $('#nav').classList.toggle('open',open);$('.menu').setAttribute('aria-expanded',
 if(!b)return
 switch(act){
 case 'close':modal.close();break
-case 'prev':case 'next':slide=(slide+(act==='next'?1:2))%3;$('#back').style.backgroundImage='url('+['dome','inside','p3'][slide]+'.webp)';$('#back').animate([{opacity:.3},{opacity:1}],{duration:420});$('#number').textContent='0'+(slide+1);$('.track i').style.left=slide*100/3+'%';$('#caption').textContent=['Архыз, Карачаево-Черкесия','Главный телескоп','Смотровая терраса'][slide];break
+case 'prev':case 'next':slide=(slide+(act==='next'?1:2))%3;$('#back').style.backgroundImage='url('+['dome','inside','p3'][slide]+'.webp)';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('#back').animate([{opacity:.3},{opacity:1}],{duration:420});$('#number').textContent='0'+(slide+1);$('.track i').style.left=slide*100/3+'%';$('#caption').textContent=['Архыз, Карачаево-Черкесия','Главный телескоп','Смотровая терраса'][slide];break
 case 'week':case 'weekback':offset+=act==='week'?7:-7;day=offset;schedule();break
-case 'day':day=i;schedule();break
+case 'day':day=i;schedule();$('#dates .chosen')?.focus({preventScroll:true});break
 case 'sky':window.openSky(day,i);break
 case 'choose':choose(day,i);break
 case 'info':{let p=programs[i];show(p[0],'<img src="p'+i+'.webp" alt=""><p>'+p[4]+'</p><p>'+p[2]+' минут · 6+ · '+money(p[1])+'</p>'+btn('Ближайший сеанс','buy',i));break}
-case 'buy':{let s=slotList().find(x=>!Number.isInteger(i)||i===x.m);if(s)choose(s.k,s.i);else show('Нет свободных мест','<p>Выберите другую программу в расписании.</p>');break}
+case 'buy':{moving=null;freshTickets();let s=slotList().find(x=>!b.dataset.i||!Number.isInteger(i)||i===x.m);if(s)choose(s.k,s.i);else show('Нет свободных мест','<p>Выберите другую программу в расписании.</p>');break}
 case 'a+':adult++;book();break
 case 'a-':adult--;book();break
 case 'c+':child++;book();break
 case 'c-':child--;book();break
 case 'issue':{
-let d=days[day];if(available)tickets=read()
-if(!upcoming(d,slot)||remaining(d,slot)<adult+child){schedule();show('Сеанс недоступен','<p>Выберите другое время.</p>'+btn('К расписанию','buy'));break}
-let t={d,i:slot,a:adult,c:child,id:crypto.randomUUID().slice(0,8).toUpperCase()};tickets.unshift(t);try{localStorage.setItem(key,JSON.stringify(tickets))}catch{available=false}schedule();ticket(t);break}
-case 'view':ticket(tickets[i]);break
-case 'mine':mine();break
+let d=days[day];freshTickets()
+if(moving&&!tickets.some(t=>t.id===moving.id&&t.i===moving.i&&t.d===moving.d&&t.a===moving.a&&t.c===moving.c&&sequence(t)===sequence(moving))){
+  moving=null;show('Билет изменился','<p>Откройте актуальный список в этом браузере.</p>'+btn('Мои билеты','mine'));break
+}
+if(!upcoming(d,slot)||capacity(d,slot)<adult+child){schedule();show('Сеанс недоступен','<p>Выберите другое время.</p>'+btn('К расписанию','buy'));break}
+let id=moving?.id
+if(!id)do{id=Array.from(crypto.getRandomValues(new Uint8Array(4)),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase()}while(tickets.some(t=>t.id===id))
+let t={d,i:slot,a:adult,c:child,id,seq:moving?sequence(moving)+1:0}
+if(moving)tickets=tickets.filter(item=>item.id!==id)
+moving=null;tickets.unshift(t);saveTickets();ticket(t);break}
+case 'view':{const id=b.dataset.ticket;freshTickets();const t=tickets.find(item=>item.id===id);if(t)ticket(t);else mine();break}
+case 'mine':moving=null;freshTickets();mine();break
+case 'move':{
+  freshTickets()
+  const valid=tickets.find(t=>t.id===current.id)
+  if(!valid||!upcoming(valid.d,valid.i)||!days.includes(valid.d)){mine();break}
+  moving=valid;adult=valid.a;child=valid.c;choose(days.indexOf(valid.d),valid.i);break
+}
+case 'remove':show('Удалить пробный билет?', '<p>Билет № '+current.id+' на '+date(current.d)+' в '+times[current.i]+' исчезнет из этого браузера. Деньги не списывались.</p><div class="ticket-tools"><button class="outline" data-act="keep">Оставить</button><button class="outline" data-act="remove-confirm">Удалить</button></div>');break
+case 'keep':ticket(current);break
+case 'remove-confirm':{
+  freshTickets()
+  const previous=tickets.length
+  tickets=tickets.filter(t=>!(t.id===current.id&&t.d===current.d&&t.i===current.i&&t.a===current.a&&t.c===current.c))
+  if(tickets.length!==previous)saveTickets()
+  mine();break
+}
 case 'tour':show('Вечер в «Орбите»','<img src="inside.webp" alt=""><ol class="steps"><li>Встречаемся на площадке и знакомимся с астрономом.</li><li>На открытой террасе учимся ориентироваться по звёздам.</li><li>Под куполом по очереди наблюдаем объекты в телескоп и сравниваем впечатления.</li><li>Завершаем вечер вопросами и фотографиями на память.</li></ol>'+btn('Выбрать сеанс','buy'));break
-case 'terms':show('Условия посещения','<p>«Орбита» — концепт частной обсерватории. Расписание, программы и цены созданы для портфолио.</p><p>Деньги не списываются. Оформление билета не создаёт реальную бронь. Данные о выбранных сеансах хранятся только в этом браузере. Для удаления очистите данные сайта.</p>');break
+case 'terms':show('Условия посещения','<p>«Орбита» — концепт частной обсерватории. Расписание, программы и цены созданы для портфолио.</p><p>Деньги не списываются. Оформление билета не создаёт реальную бронь. Данные о выбранных сеансах хранятся только в этом браузере. Удалить или перенести пробный билет можно в разделе «Мои билеты».</p>');break
 }
 })
 schedule()

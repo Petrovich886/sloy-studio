@@ -32,7 +32,25 @@ const stars=skyData[0].map(s=>[...unit(s),s[2],s[3]])
 const raw=skyData[1],shapes={}
 for(const id in raw)shapes[id]=(id==='UMa'?[raw[id][0]]:raw[id]).map(l=>l.map(unit))
 const canvas=$('#chart'),night=$('#night'),hour=$('#hour'),target=$('#target'),play=$('#play')
-let selected='Cas',timer,hit=[],nextSlot,mode=false
+let selected='Cas',timer,hit=[],nextSlot,mode=false,linkedSlot=null
+// Use the very same geometry for the dial, the elevation graph and the guide.
+const centres={}
+for(const [id,lines] of Object.entries(shapes)){
+  const sum=lines.flat().reduce((a,p)=>a.map((v,i)=>v+p[i]),[0,0,0])
+  const length=Math.hypot(...sum)
+  centres[id]=sum.map(v=>v/length)
+}
+function skyAt(t){
+  const m=A.Rotation_EQJ_HOR(t,observer).rot
+  const rotate=([a,b,u])=>project(...[0,1,2].map(j=>a*m[0][j]+b*m[1][j]+u*m[2][j]))
+  function locate(id){
+    if(centres[id])return rotate(centres[id])
+    const eq=A.Equator(id,t,observer,true,true)
+    const p=A.Horizon(t,observer,eq.ra,eq.dec)
+    return point(p.altitude,p.azimuth)
+  }
+  return {m,rotate,locate}
+}
 function project(x,y,z){let h=Math.asin(Math.min(1,Math.max(-1,z)))/rad,az=(Math.atan2(-y,x)/rad+360)%360;return point(h,az)}
 function point(h,az){let r=1-h/90;return {x:-Math.sin(az*rad)*r,y:-Math.cos(az*rad)*r,h,az}}
 function frame(el){
@@ -55,23 +73,26 @@ let q=Math.max(0,x*Math.sin(phase*rad)-z*Math.cos(phase*rad)),v=.14+.86*Math.pow
 im.data.set([235*v,222*v+5,212*v+30,255],i*4)}
 c.putImageData(im,0,0);return percent
 }
-function draw(){
-const {c,w,h}=frame(canvas),R=Math.min(w,h)/2-24,small=w<440
+function draw(viewOnly){
+const {c,w,h}=frame(canvas)
+if(w<50||h<50)return
+camera.w=w;camera.h=h;camera.r=Math.min(w,h)/2-24
+clampView()
+const R=camera.r*camera.z,small=w<440&&camera.z<1.35
+c.translate(camera.x,camera.y)
 if(R<=0)return
 const v=+hour.value,hh=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0'),d=night.value,t=new Date(d+'T'+hh+':00+03:00')
 $('#when').textContent=hh;hour.setAttribute('aria-valuetext',hh)
-const m=A.Rotation_EQJ_HOR(t,observer).rot,rotate=([a,b,u])=>project(...[0,1,2].map(j=>a*m[0][j]+b*m[1][j]+u*m[2][j]))
-const locate=id=>{const eq=A.Equator(id,t,observer,true,true),p=A.Horizon(t,observer,eq.ra,eq.dec);return point(p.altitude,p.azimuth)}
+const {m,rotate,locate}=skyAt(t)
 const solar=locate('Sun').h,twilight=solar>0?'Солнце над горизонтом':solar>-18?'Сумерки':'Тёмное небо'
 const pts={},paths={}
 for(const id in shapes){
 const ls=paths[id]=shapes[id].map(l=>l.map(rotate)),arr=ls.flat()
-const avg=[0,1,2].map(k=>shapes[id].flat().reduce((sum,p)=>sum+p[k],0)),len=Math.hypot(...avg)
-pts[id]=rotate(avg.map(x=>x/len))
+pts[id]=locate(id)
 pts[id].partial=arr.some(p=>p.h<0)
 }
 for(const id in colors)pts[id]=locate(id)
-$('#light').textContent='Освещено '+lunar(t)+'% · '+(pts.Moon.h<0?'под горизонтом':'над горизонтом')
+if(viewOnly!==true)$('#light').textContent='Освещено '+lunar(t)+'% · '+(pts.Moon.h<0?'под горизонтом':'над горизонтом')
 const bg=c.createRadialGradient(0,-R*.25,0,0,0,R)
 bg.addColorStop(0,'#050b20');bg.addColorStop(.78,'#111e41');bg.addColorStop(1,solar>-6?'#755078':'#263558')
 spot(c,0,0,R,bg);ring(c,R,'#a6b4f694')
@@ -105,44 +126,175 @@ let labels=[];const obstacles=Object.keys(colors).filter(k=>pts[k].h>=0).map(k=>
 const order=[selected,...Object.keys(colors),...Object.keys(paths).sort((a,b)=>pts[b].h-pts[a].h)]
 for(const id of new Set(order)){
 let p=pts[id],x=p.x*R,y=p.y*R
-if(p.h<0)continue
+if(p.h<0||Math.abs(x+camera.x)>w/2||Math.abs(y+camera.y)>h/2)continue
 const active=id===selected
 if(active){c.save();c.translate(x,y);ring(c,colors[id]?10:16,'#dacaff9c');c.restore()}
 if(!active&&($('#names').ariaPressed!=='true'||labels.length>=(small?5:11)))continue
 let name=lore[id][0];c.font=(active?'500 ':'400 ')+(small?10:12)+'px G'
 let width=c.measureText(name).width+10,xx=Math.max(-R+width/2,Math.min(R-width/2,x)),yy=y+(y>R*.65?-1:1)*(active?27:18)
+if(camera.z>1){
+ const edge=w/2-width/2-3
+ if(!active&&(Math.abs(xx+camera.x)>edge||Math.abs(yy+camera.y)>h/2-11))continue
+ xx=Math.max(-edge-camera.x,Math.min(edge-camera.x,xx))
+ yy=Math.max(-h/2+11-camera.y,Math.min(h/2-11-camera.y,yy))
+}
 if(!active&&obstacles.some(([u,v])=>Math.abs(yy-v)<18&&Math.abs(xx-u)<width/2+9))continue
 if(labels.some(([u,v,b])=>Math.abs(yy-v)<21&&Math.abs(xx-u)<(width+b)/2+3))continue
 labels.push([xx,yy,width]);c.lineWidth=3;c.strokeStyle='#08132f';c.strokeText(name,xx,yy);c.fillStyle=active?'#f2d9ff':colors[id]||'#b0bfe5';c.fillText(name,xx,yy);hit.push([id,xx,yy,11,width/2])
 }
+if(viewOnly===true)return
 const p=pts[selected],az=['С','СВ','В','ЮВ','Ю','ЮЗ','З','СЗ'][Math.round(p.az/45)%8]
 const state=p.h<0?'Под горизонтом':p.h<10?'У горизонта':p.partial?'Видно частично':'Над горизонтом'
 $('#story').innerHTML='<div class="skyinfo"><span>'+state+'</span><span>'+az+' · '+Math.round(p.h)+'°</span></div><p>'+lore[selected][1]+'</p><small>'+twilight+(solar>-12?' · слабые звёзды могут быть не видны':'')+'</small>'
 for(const opt of target.options){const title=lore[opt.value][0]+(pts[opt.value].h<0?' · ниже горизонта':'');if(opt.text!==title)opt.text=title}
 const timeslots=slotList().filter(s=>s.d===d).sort((a,b)=>Math.abs(minutes(a.h)-v)-Math.abs(minutes(b.h)-v))
-nextSlot=timeslots[0]
+nextSlot=timeslots.find(s=>s.i===linkedSlot)??timeslots[0]
 $('#activeSky').textContent=lore[selected][0]+' · '+state;$('#pickSky').disabled=!nextSlot
 $('#pickSky').innerHTML=nextSlot?'Сеанс в '+nextSlot.h+arrow:'Нет свободных сеансов'
 $('#sessionLabel').textContent=nextSlot?programs[nextSlot.m][0]+' · '+date(d):'Выберите другой день'
+document.dispatchEvent(new CustomEvent('orbita:sky',{detail:{d,minute:v,id:selected,h:p.h,slot:linkedSlot??nextSlot?.i}}))
 }
 function minutes(h){return +h.slice(0,2)*60 + +h.slice(3)}
-function stop(){clearInterval(timer);timer=null;play.textContent='▶︎';play.setAttribute('aria-label','Запустить ход времени')}
+function stop(){clearInterval(timer);timer=null;play.classList.remove('playing');play.setAttribute('aria-label','Запустить ход времени')}
 night.innerHTML=days.map(d=>'<option value="'+d+'">'+date(d,{weekday:'short',month:'long',day:'numeric'})+'</option>').join('')
 target.innerHTML=[['Созвездия',Object.keys(shapes)],['Луна и планеты',Object.keys(colors)]].map(([n,ids])=>'<optgroup label="'+n+'">'+ids.sort((a,b)=>lore[a][0].localeCompare(lore[b][0],'ru')).map(k=>'<option value="'+k+'">'+lore[k][0]+'</option>').join('')+'</optgroup>').join('')
 target.value=selected
 target.onchange=()=>{selected=target.value;draw()}
-night.onchange=hour.oninput=()=>{stop();draw()}
-play.onclick=()=>{if(timer){stop();return}play.textContent='Ⅱ';play.setAttribute('aria-label','Пауза');timer=setInterval(()=>{hour.value=+hour.value>=1435?1080:+hour.value+5;draw()},240)}
+night.onchange=hour.oninput=()=>{linkedSlot=null;stop();draw()}
+play.onclick=()=>{linkedSlot=null;if(timer){stop();return}play.classList.add('playing');play.setAttribute('aria-label','Пауза');timer=setInterval(()=>{hour.value=+hour.value>=1435?1080:+hour.value+5;draw()},240)}
 for(const id of ['lines','names'])$('#'+id).onclick=e=>{let b=e.currentTarget;b.ariaPressed=String(b.ariaPressed!=='true');draw()}
-function find(e){let b=canvas.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;return hit.filter(([,u,v,r,w])=>w?Math.abs(x-u)<w&&Math.abs(y-v)<r:Math.hypot(x-u,y-v)<r).sort((a,b)=>Math.hypot(x-a[1],y-a[2])-Math.hypot(x-b[1],y-b[2]))[0]}
-canvas.onclick=e=>{let a=find(e);if(a){selected=target.value=a[0];draw()}}
-canvas.onpointermove=e=>canvas.style.cursor=find(e)?'pointer':'default'
-$('#expand').onclick=()=>{mode=!mode;$('.atlas').classList.toggle('wide',mode);$('#expand').setAttribute('aria-label',mode?'Свернуть карту':'Раскрыть карту');draw()}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode)$('#expand').click()})
+// The sky and all hit targets share one view transform. Only the view changes
+// during a gesture; ephemeris, time and the chosen session stay untouched.
+const camera={z:1,x:0,y:0,w:0,h:0,r:0}
+const touches=new Map()
+let gestureMoved=false,moveFrame=0,tracking=null
+function clampView(){
+  const {z,w,h,r}=camera
+  const cap=(s,v)=>Math.max(-s,Math.min(s,v))
+  camera.x=cap(Math.max(0,r*z-w/2+24),camera.x)
+  camera.y=cap(Math.max(0,r*z-h/2+24),camera.y)
+}
+function refreshView(){
+  if(moveFrame)return
+  moveFrame=requestAnimationFrame(()=>{moveFrame=0;draw(true)})
+}
+function setZoom(value,x=0,y=0){
+  const z=Math.max(1,Math.min(4,value)),ratio=z/camera.z
+  camera.x=x-(x-camera.x)*ratio
+  camera.y=y-(y-camera.y)*ratio
+  camera.z=z
+  if(z===1){camera.x=0;camera.y=0}
+  clampView()
+  $('#zoomOut').disabled=z<=1
+  $('#zoomIn').disabled=z>=4
+  $('#resetZoom').textContent=Math.round(z*100)+'%'
+  $('#resetZoom').setAttribute('aria-label','Масштаб '+Math.round(z*100)+'%. Сбросить масштаб')
+  canvas.style.cursor=z>1?'grab':'default'
+  refreshView()
+}
+$('#zoomIn').onclick=()=>setZoom(camera.z+.5)
+$('#zoomOut').onclick=()=>setZoom(camera.z-.5)
+$('#resetZoom').onclick=()=>setZoom(1)
+function pan(x,y){
+  camera.x+=x;camera.y+=y;clampView();refreshView()
+}
+canvas.onkeydown=e=>{
+  if(!mode)return
+  const commands={
+    '+':()=>setZoom(camera.z+.5),'=':()=>setZoom(camera.z+.5),'-':()=>setZoom(camera.z-.5),
+    '0':()=>setZoom(1),Home:()=>setZoom(1),
+    ArrowLeft:()=>pan(38,0),ArrowRight:()=>pan(-38,0),ArrowUp:()=>pan(0,38),ArrowDown:()=>pan(0,-38)
+  }
+  if(Object.hasOwn(commands,e.key)){e.preventDefault();commands[e.key]()}
+}
+function finger(e){
+  const b=canvas.getBoundingClientRect()
+  return {x:e.clientX-b.left-b.width/2,y:e.clientY-b.top-b.height/2}
+}
+function measure(){
+  const [a,b]=touches.values()
+  if(!a)return null
+  return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}:{...a,d:0}
+}
+function find(e){
+  const point=finger(e),x=point.x-camera.x,y=point.y-camera.y
+  return hit.filter(([,u,v,r,w])=>w?Math.abs(x-u)<w&&Math.abs(y-v)<r:Math.hypot(x-u,y-v)<r)
+    .sort((a,b)=>Math.hypot(x-a[1],y-a[2])-Math.hypot(x-b[1],y-b[2]))[0]
+}
+canvas.onpointerdown=e=>{
+  gestureMoved=touches.size>0
+  if(!mode||e.button!==0||touches.size===2)return
+  canvas.setPointerCapture(e.pointerId)
+  touches.set(e.pointerId,finger(e))
+  tracking=measure()
+}
+canvas.onpointermove=e=>{
+  if(!mode||!touches.has(e.pointerId)){
+    canvas.style.cursor=find(e)?'pointer':camera.z>1?'grab':'default'
+    return
+  }
+  touches.set(e.pointerId,finger(e))
+  const point=measure(),dx=point.x-tracking.x,dy=point.y-tracking.y
+  if(!gestureMoved&&Math.hypot(dx,dy)<5)return
+  gestureMoved=true
+  if(point.d>0&&tracking.d>4)setZoom(camera.z*point.d/tracking.d,tracking.x,tracking.y)
+  if(camera.z>1){canvas.style.cursor='grabbing';pan(dx,dy)}
+  tracking=point
+}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+  if(!touches.delete(e.pointerId))return
+  tracking=measure()
+  canvas.style.cursor=camera.z>1?'grab':'default'
+}
+canvas.onclick=e=>{
+  if(gestureMoved)return
+  const found=find(e)
+  if(found){selected=target.value=found[0];draw()}
+}
+$('#expand').onclick=()=>{
+  mode=!mode
+  touches.clear();tracking=null;gestureMoved=false;canvas.style.cursor='default'
+  setZoom(1)
+  if(mode){canvas.tabIndex=0;canvas.setAttribute('aria-describedby','zoomHint')}
+  else{canvas.removeAttribute('tabindex');canvas.removeAttribute('aria-describedby')}
+  const box=$('.atlas')
+  box.classList.toggle('wide',mode)
+  $('#expand').setAttribute('aria-label',mode?'Свернуть карту':'Раскрыть карту')
+  $('#expand').setAttribute('aria-expanded',String(mode))
+  // Do not send keyboard focus to controls hidden behind the expanded chart.
+  for(const el of document.querySelectorAll('main > section:not(#sky), footer, #sky > :not(.skybox), .skyform, .jump-sky'))el.inert=mode
+  if(mode){box.setAttribute('role','dialog');box.setAttribute('aria-label','Карта неба');box.setAttribute('aria-modal','true')}
+  else {box.removeAttribute('role');box.removeAttribute('aria-label');box.removeAttribute('aria-modal')}
+  $('#expand').focus({preventScroll:true})
+  draw()
+}
+document.addEventListener('keydown',e=>{
+  if(!mode)return
+  if(e.key==='Escape')$('#expand').click()
+  if(e.key==='Tab'&&e.shiftKey&&document.activeElement===$('#lines')){e.preventDefault();hour.focus()}
+  else if(e.key==='Tab'&&!e.shiftKey&&document.activeElement===hour){e.preventDefault();$('#lines').focus()}
+})
 $('#pickSky').onclick=()=>{stop();if(nextSlot)choose(nextSlot.k,nextSlot.i)}
-window.openSky=(k,i)=>{stop();night.value=days[k];hour.value=minutes(times[i]);draw();$('#sky').scrollIntoView()}
+function setSky(k,i,id,at,scroll=true,lockSession=true){
+  stop();linkedSlot=lockSession?i:null
+  if(days[k])night.value=days[k]
+  if(lore[id])selected=target.value=id
+  hour.value=Number.isFinite(at)?at:minutes(times[i])
+  draw()
+  if(scroll) {
+    document.querySelector('.atlas').scrollIntoView({block:'center'})
+    target.focus({preventScroll:true})
+  }
+}
+window.openSky=setSky
+window.OrbitaSky=Object.freeze({
+  lore,shapes,skyAt,setSky,minutes,
+  current:()=>({d:night.value,minute:+hour.value,id:selected,slot:linkedSlot??nextSlot?.i})
+})
 $('#helpSky').onclick=()=>{stop();show('Как читать карту','<p>Представьте, что держите карту над головой. Поверните её северной отметкой к северу. Центр окажется прямо над вами, а внешний круг — на линии горизонта.</p><p>Высота 0° соответствует горизонту, 90° — зениту. Для созвездий указано примерное направление на центр рисунка. Отдельные звёзды могут быть ниже горизонта.</p><p>Нажмите на яркую точку рисунка или выберите объект из списка. Кнопка ▶ ускоряет движение неба за вечер. Размеры планет и Луны на карте увеличены.</p><p>Архыз · 43,56° с. ш. · 41,28° в. д. Карта показывает геометрические положения для ясного неба. Цвет фона и фаза Луны схематичны.</p><p class="note">Расчёт: Astronomy Engine, Don Cross. Звёзды: XHIP, Anderson & Francis (2012). Данные и линии: <a href="celestial-license.txt">D3-Celestial, Olaf Frohn ↗</a>.</p>')}
 modal.addEventListener('close',draw)
+document.addEventListener('orbita:tickets',draw)
+document.addEventListener('orbita:dialog-open',stop)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop()}).observe(canvas)
 new ResizeObserver(draw).observe(canvas)
@@ -179,7 +331,7 @@ const id=deck[index],ok=e.target.dataset.code===id
 if(ok)score++
 for(const b of $('#answers').children){b.disabled=true;if(b.dataset.code===id)b.className='correct';else if(b===e.target)b.className='miss'}
 $('#result').innerHTML='<strong>'+(ok?'Верно! ':'Ответ: ')+lore[id][0]+'</strong><p>'+lore[id][1]+'</p><a href="#sky">Показать на карте ↑</a>'
-$('#result a').onclick=()=>{selected=target.value=id;draw()}
+$('#result a').onclick=()=>{stop();selected=target.value=id;draw()}
 $('#advance').textContent=index===4?'Посмотреть результат':'Следующий вопрос →'
 }
 $('#advance').onclick=()=>{
