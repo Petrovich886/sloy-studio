@@ -1,4 +1,4 @@
-import {openStudio,guidePose} from './studio.js'
+import {openStudio,guidePose} from './studio.js?v=2'
 import {groups,entries} from './parts.js'
 
 const icons={
@@ -53,6 +53,7 @@ function start(root,en,actions){
   let drawing,thumb,canvas,stage,lastThumb,settle=0,last=0,refresh=0
   let frame,dir=1,focusedBefore,oldOverflow='',hiddenNodes=[],expanded=false
   let queued=false,high=true,af,ob,ro,wasPinch=false,drag=null
+  let motionBudget=960000,slowFrames=0
   const pointers=new Map(),signal=new AbortController()
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const g=()=>groups.findIndex(a=>a.includes(view.key))
@@ -230,32 +231,48 @@ function start(root,en,actions){
   }
   function render(){
     if(!engine||destroyed||!near)return
+    const began=performance.now()
     const pw=canvas.clientWidth,ph=canvas.clientHeight
     if(pw<=0||ph<=0)return
     const piece=view.mode==='piece',unit=view.mode==='unit'
     const fast=!high||view.play
-    const limit=fast?390000:2430000
-    const scale=Math.min(fast?1.21:2.45,Math.sqrt(limit/(pw*ph)))
-    const w=Math.floor(pw*scale),h=Math.floor(ph*scale)
+    // Present at display resolution. The renderer integrates the subpixels
+    // itself, without asking the compositor to minify an aliased bitmap.
+    const dpr=clamp(window.devicePixelRatio||1,1,2.5)
+    const limit=fast?motionBudget:2970000
+    const scale=Math.min(dpr,fast?1.35:2.5,Math.sqrt(limit/(pw*ph)),16384/pw)
+    const w=Math.max(1,Math.round(pw*scale)),h=Math.max(1,Math.round(ph*scale))
+    const sampling=fast?1:w*h<=260000?4:w*h<=780000?3:2
     const index=selected()
-    const thumbKey=(piece?'group':'part')+index
+    const thumbKey=(piece?'group':'part')+index+'@'+dpr
     if(lastThumb!==thumbKey&&thumb.clientWidth&&thumb.clientHeight){
       const [yaw,pitch]=piece?guidePose(g(),index):macroAngles(engine.parts[index])
-      const ratio=Math.min(2.5,980/Math.max(thumb.clientWidth,thumb.clientHeight))
+      const ratio=Math.min(dpr,980/Math.max(thumb.clientWidth,thumb.clientHeight))
       const tw=Math.round(thumb.clientWidth*ratio),th=Math.round(thumb.clientHeight*ratio)
       thumb.width=tw;thumb.height=th
-      const part=engine.render({width:tw,height:th,yaw,pitch,only:piece?-1:index,group:piece?g():-1,
+      const part=engine.render({width:tw,height:th,yaw,pitch,sampling:tw*th<90000?3:2,only:piece?-1:index,group:piece?g():-1,
         selected:piece?index:-1,time:1,padding:.055})
       thumb.getContext('2d').putImageData(new ImageData(part.image,tw,th),0,0)
       lastThumb=thumbKey
     }
     const [yaw,pitch]=camera()
     const time=piece?1:unit?(g()+view.local)/6:view.time
-    frame=engine.render({width:w,height:h,yaw,pitch,zoom:view.zoom,time,x:view.x,y:view.y,
+    frame=engine.render({width:w,height:h,yaw,pitch,sampling,zoom:view.zoom,time,x:view.x,y:view.y,
       group:unit?g():-1,only:piece?index:-1,selected:view.picked&&!piece?index:-1,
       padding:piece?.052:.028,focus:view.focus&&!piece})
     if(w!==canvas.width||h!==canvas.height){canvas.width=w;canvas.height=h}
     drawing.putImageData(new ImageData(frame.image,w,h),0,0)
+    // If a device misses several motion frames, trim only that temporary
+    // pass. At rest the native-resolution antialiasing pass always returns.
+    if(fast){
+      const elapsed=performance.now()-began
+      if(elapsed>35){
+        if(++slowFrames>=3){
+          motionBudget=Math.max(440000,Math.round(Math.min(motionBudget,w*h)*.81))
+          slowFrames=0
+        }
+      }else slowFrames=0
+    }
     const dot=$('.am-target')
     if(frame.anchor&&!piece&&view.picked){
       dot.hidden=false;dot.style.left=frame.anchor[0]*100+'%';dot.style.top=frame.anchor[1]*100+'%'
@@ -302,7 +319,7 @@ function start(root,en,actions){
     if(destroyed)return
     clearTimeout(settle)
     high=!moving
-    if(moving)settle=setTimeout(()=>request(),155)
+    if(moving)settle=setTimeout(()=>request(),95)
     if(!af&&near&&engine)af=requestAnimationFrame(animate)
     // Some embedded viewers drop a pending frame when changing viewport.
     // Only recover a user-requested still, never run a hidden animation loop.
@@ -416,7 +433,7 @@ function start(root,en,actions){
       if(cmd==='in'&&view.picked&&view.mode!=='piece'&&view.zoom===1)view.focus=true
       zoom(cmd==='in'?1.35:1/1.35)
     }
-    sync();request()
+    sync();request(['left','right','up','down','in','out'].includes(cmd))
   }
   function coordinate(e){
     const b=canvas.getBoundingClientRect()
@@ -424,7 +441,7 @@ function start(root,en,actions){
   }
   function pickAt(point){
     if(!frame)return -1
-    const w=canvas.width,h=canvas.height,x=Math.round(point.x*w),y=Math.round(point.y*h)
+    const w=canvas.width,h=canvas.height,x=Math.floor(point.x*w),y=Math.floor(point.y*h)
     if(x<0||y<0||x>=w||y>=h)return -1
     const hit=frame.mask[x+y*w]
     if(hit)return hit-1
@@ -491,7 +508,8 @@ function start(root,en,actions){
           pick(part.id,engine.members.get(part.id).indexOf(id))
         }else {view.picked=false;sync()}
       }
-      drag=null;request()
+      const moved=wasPinch||drag?.travel>=5
+      drag=null;request(moved)
     }
   }
   function setExpandedLabels(){

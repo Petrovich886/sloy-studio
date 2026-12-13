@@ -49,8 +49,11 @@ export function createStudio(machine,asset,material){
   const data=alloc(geom.byteLength),indices=data+vertices*12
   const table=alloc(material.byteLength),matrices=alloc(parts.length*64)
   const scratch=alloc(Math.max(...parts.map(p=>p.n))*24)
-  const pixels=2500000
-  const rgba=alloc(pixels*4),id=alloc(pixels),z=alloc(pixels*4)
+  // One stable allocation: no per-frame memory.grow detaching ImageData.
+  const pixels=3000000
+  const budget=typeof innerWidth==='number'&&innerWidth<700?1500000:3000000
+  const rgba=alloc(pixels*4),id=alloc(pixels),z=alloc(budget*4)
+  const highRGB=alloc(budget*4),highID=alloc(budget)
   memory.grow(Math.max(0,Math.ceil((ptr-memory.buffer.byteLength)/65536)))
   const buf=memory.buffer
   // Column order + zigzag deltas keep repeated hardware compact over the wire.
@@ -85,8 +88,10 @@ export function createStudio(machine,asset,material){
     m[i*16+12]=part.n
     m[i*16+13]=part.t
   })
-  function render({width:w,height:h,yaw,pitch,zoom=1,x=0,y=0,time=0,only=-1,group=-1,selected=-1,padding=.05,focus=false}){
-    if(w*h>pixels||w<1||h<1)throw RangeError('AX-12 projection bounds')
+  function render({width:w,height:h,yaw,pitch,zoom=1,x=0,y=0,time=0,only=-1,group=-1,selected=-1,padding=.05,focus=false,sampling=1}){
+    if(!Number.isInteger(w)||!Number.isInteger(h)||w*h>pixels||w<1||h<1||w>16384)throw RangeError('AX-12 projection bounds')
+    const n=clamp(sampling|0,1,4)
+    if(w*n*n*3>budget)throw RangeError('AX-12 strip bounds')
     const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch)
     const rows=[[cy,0,-sy],[-sy*sp,cp,-cy*sp],[sy*cp,sp,cy*cp]]
     const progress=steps(time)
@@ -114,7 +119,7 @@ export function createStudio(machine,asset,material){
         y0=Math.min(y0,b.y-b.ry); y1=Math.max(y1,b.y+b.ry)
       }
       m[i+14]=only>=0?1:Math.max(first,progress[part.g],Math.min(1,time*1.6))
-      m[i+15]=selected<0||only>=0?1:part.idx===selected?1.14:part.id===parts[selected].id?1.035:.77
+      m[i+15]=selected<0||only>=0?1:part.idx===selected?1.115:part.id===parts[selected].id?1.055:.965
       const spin=part.spin&&first>0&&first<1
       const rotateBy=first*Math.PI*6
       for(let k=0;k<3;k++){
@@ -133,8 +138,8 @@ export function createStudio(machine,asset,material){
       m[o+10]=cy2-scale*m[o+10]
       m[o+11]*=64
     }
-    draw(w,h,rgba,id,z,parts.length,matrices,data,indices,table,scratch,scale/64,selected>=0&&only<0)
-    return {image:new Uint8ClampedArray(buf,rgba,w*h*4),mask:new Uint8Array(buf,id,w*h),scale,
+    draw(w,h,rgba,id,z,parts.length,matrices,data,indices,table,scratch,scale/64,selected>=0&&only<0,n,budget,highRGB,highID)
+    return {samples:n*n,image:new Uint8ClampedArray(buf,rgba,w*h*4),mask:new Uint8Array(buf,id,w*h),scale,
       foot:[cx/w,cy2/h],
       anchor:items[selected]?[(cx+items[selected].x*scale)/w,(cy2-items[selected].y*scale)/h]:null}
   }
@@ -148,7 +153,7 @@ async function loadFile(name,signal){
   return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
 }
 export async function openStudio(signal){
-  const [model,light,binary]=await Promise.all(['arm.bin','light.bin','raster.wasm'].map(name=>loadFile(name,signal)))
+  const [model,light,binary]=await Promise.all(['arm.bin','light.bin?v=2','raster.wasm?v=2'].map(name=>loadFile(name,signal)))
   const {instance}=await WebAssembly.instantiate(binary)
   return createStudio(instance,model,light)
 }
