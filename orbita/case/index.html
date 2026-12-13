@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кейс «Орбиты» · Сайт обсерватории с живой картой неба</title>
+<meta name="description" content="Как на одном сайте связаны карта неба Архыза, выбор сеанса и персональная звёздная открытка. Снимки интерфейса и рабочее демо.">
+<link rel="canonical" href="https://petrovich886.github.io/sloy-studio/orbita/case/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Кейс «Орбиты» · От звёздной карты до билета">
+<meta property="og:description" content="Сайт обсерватории с расчётом неба в браузере. Два экрана, пример открытки и рабочее демо.">
+<meta property="og:url" content="https://petrovich886.github.io/sloy-studio/orbita/case/">
+<meta property="og:image" content="https://petrovich886.github.io/sloy-studio/orbita/orbita-sky.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Орбита. Астрономическая карта неба Архыза.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Кейс «Орбиты» · От звёздной карты до билета">
+<meta name="twitter:description" content="Интерактивная карта, расписание и открытка на дату визита.">
+<meta name="twitter:image" content="https://petrovich886.github.io/sloy-studio/orbita/orbita-sky.jpg">
+<meta name="twitter:image:alt" content="Орбита. Астрономическая карта неба Архыза.">
+<meta name="theme-color" content="#efede8">
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header>
+  <a href="../" class="wordmark"><img src="../logo.svg" width="45" height="38" alt="">Орбита</a>
+  <span>Портфолио · Веб-разработка</span>
+  <a class="demo" href="../">Открыть демо <svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><path d="M5 17 17 5M5 5h12v12"/></svg></a>
+</header>
+<main>
+  <section class="lead">
+    <div>
+      <p class="overline">Кейс · Частная обсерватория</p>
+      <h1>От карты неба<br><em>до билета</em></h1>
+    </div>
+    <div class="brief">
+      <h2>Задача</h2>
+      <p>Помочь гостю выбрать вечер в Архызе. Сначала показать, что сейчас над горами, затем дать сравнить сеансы и узнать стоимость для всей семьи.</p>
+      <p class="aside">Концепт для портфолио. Расписание вымышленное, оформление без оплаты.</p>
+    </div>
+  </section>
+  <section class="story" aria-label="Решение">
+    <article>
+      <a class="screen" href="../" aria-label="Открыть интерактивную карту в демо"><img src="hero.jpg" width="1200" height="760" alt="Карта на первом экране: Марс, Большая Медведица и Юпитер над Архызом" fetchpriority="high"></a>
+      <div>
+        <p class="overline">01 / Первый экран</p>
+        <h2>Небо прямо <em>сейчас</em></h2>
+        <p>При наведении мыши или касании карта подсвечивает созвездие. Под ним видны направление и высота над горизонтом.</p>
+        <p class="aside">Положение 4 301 звезды, Луны и планет рассчитывается в браузере. Время местное, погода не моделируется.</p>
+      </div>
+    </article>
+    <article>
+      <a class="screen" href="../#schedule" aria-label="Попробовать выбрать сеанс в демо"><img loading="lazy" src="booking.jpg" width="1200" height="760" alt="Выбраны два взрослых и ребёнок на «Лунный вечер». Итог 3 500 рублей"></a>
+      <div>
+        <p class="overline">02 / Выбор сеанса</p>
+        <h2>Вся семья <em>в одном заказе</em></h2>
+        <p>Один экран для даты, времени и состава группы. Детский тариф применяется сразу. Рядом с ценой можно проверить небо ровно к началу сеанса.</p>
+        <a class="text-link" href="../#schedule">Выбрать вечер <svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><path d="M5 17 17 5M5 5h12v12"/></svg></a>
+      </div>
+    </article>
+    <article class="keepsake">
+      <a class="print" href="postcard.png" aria-label="Открыть пример карты в полном размере"><img src="postcard.png" alt="Пример сохранённой карты Архыза на 14 декабря 2026 года, 22:15" width="1200" height="1500" loading="lazy"></a>
+      <div>
+        <p class="overline">03 / После оформления</p>
+        <h2>Открытка <em>на память</em></h2>
+        <p>Билет с QR-кодом остаётся у гостя. Для друзей есть отдельный PNG: только небо, место и время. При переносе сеанса карта строится заново.</p>
+        <a class="text-link" href="postcard.png" download="Orbita-Sky-2026-12-14-2215.png">Скачать пример · PNG <svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><path d="M11 3v15m-6-6 6 6 6-6"/></svg></a>
+      </div>
+    </article>
+  </section>
+  <section class="tech">
+    <h2>Как это работает</h2>
+    <p>HTML, CSS, JavaScript и Canvas. Для расчётов сайт использует Astronomy Engine и каталог XHIP. Карта работает без запросов к сторонним сервисам. Билеты хранятся в этом браузере, событие для календаря скачивается в формате ICS.</p>
+  </section>
+</main>
+<footer><span>Орбита · Архыз</span><a class="demo" href="../">Открыть демо <svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><path d="M5 17 17 5M5 5h12v12"/></svg></a></footer>
+</body>
+</html>

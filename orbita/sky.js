@@ -158,6 +158,7 @@ function minutes(h){return +h.slice(0,2)*60 + +h.slice(3)}
 function stop(){clearInterval(timer);timer=null;play.classList.remove('playing');play.setAttribute('aria-label','Запустить ход времени')}
 night.innerHTML=days.map(d=>'<option value="'+d+'">'+date(d,{weekday:'short',month:'long',day:'numeric'})+'</option>').join('')
 target.innerHTML=[['Созвездия',Object.keys(shapes)],['Луна и планеты',Object.keys(colors)]].map(([n,ids])=>'<optgroup label="'+n+'">'+ids.sort((a,b)=>lore[a][0].localeCompare(lore[b][0],'ru')).map(k=>'<option value="'+k+'">'+lore[k][0]+'</option>').join('')+'</optgroup>').join('')
+if(firstSession){night.value=firstSession.d;hour.value=minutes(firstSession.h);linkedSlot=firstSession.i}
 target.value=selected
 target.onchange=()=>{selected=target.value;draw()}
 night.onchange=hour.oninput=()=>{linkedSlot=null;stop();draw()}
@@ -288,7 +289,7 @@ function setSky(k,i,id,at,scroll=true,lockSession=true){
 }
 window.openSky=setSky
 window.OrbitaSky=Object.freeze({
-  lore,shapes,skyAt,setSky,minutes,
+  lore,shapes,stars,colors,skyAt,setSky,minutes,
   current:()=>({d:night.value,minute:+hour.value,id:selected,slot:linkedSlot??nextSlot?.i})
 })
 $('#helpSky').onclick=()=>{stop();show('Как читать карту','<p>Представьте, что держите карту над головой. Поверните её северной отметкой к северу. Центр окажется прямо над вами, а внешний круг — на линии горизонта.</p><p>Высота 0° соответствует горизонту, 90° — зениту. Для созвездий указано примерное направление на центр рисунка. Отдельные звёзды могут быть ниже горизонта.</p><p>Нажмите на яркую точку рисунка или выберите объект из списка. Кнопка ▶ ускоряет движение неба за вечер. Размеры планет и Луны на карте увеличены.</p><p>Архыз · 43,56° с. ш. · 41,28° в. д. Карта показывает геометрические положения для ясного неба. Цвет фона и фаза Луны схематичны.</p><p class="note">Расчёт: Astronomy Engine, Don Cross. Звёзды: XHIP, Anderson & Francis (2012). Данные и линии: <a href="celestial-license.txt">D3-Celestial, Olaf Frohn ↗</a>.</p>')}

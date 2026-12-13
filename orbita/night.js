@@ -158,7 +158,6 @@ function renderPlan(d,i,force=false){
   $('#routeBook').textContent=past?'Сеанс начался':count?'Билеты на '+times[i]:'Мест нет'
   $('#routeBook').disabled=past||!count
   $('#routeStatus').textContent=''
-  $('#inviteText').textContent=date(d,{day:'numeric',month:'short'})+' · '+times[i]+' МСК'
 }
 function go(d,i){
   selectedSlot=i
@@ -192,7 +191,6 @@ $('#routeBook').onclick=()=>choose(days.indexOf(route.d),route.i)
 document.addEventListener('orbita:sky',e=>onMap(e.detail))
 document.addEventListener('orbita:tickets',()=>onMap(sky.current(),true))
 visibleGuide.hidden=false
-$('#nightInvite').hidden=false
 onMap(view)
 $('#saveRoute').onclick=async()=>{
   const plan=route
