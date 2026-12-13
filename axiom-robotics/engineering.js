@@ -1,3 +1,4 @@
+import {cellControls} from './cell/bench.js?v=1'
 /* View components share the original catalogue, pricing and configuration state. */
 export function selectModel(db,job,part,fixture,distance){
   const load=Math.round((part+fixture)*100)/100
@@ -88,66 +89,7 @@ export function engineering(React,db){
         h('b',null,data[chosen][2]),h('p',null,data[chosen][3]),
         h('button',{className:'bare',onClick:onDetail},t('Открыть AX-210','Explore AX-210'),chevron)))
   }
-  function Joint({x,y,r}){
-    return h('g',{transform:'translate('+x+' '+y+')'},
-      h('circle',{r,fill:'url(#ax-metal)',stroke:'#5c6975',strokeWidth:2}),
-      h('circle',{r:r*.74,fill:'#262e36',stroke:'#10151b',strokeWidth:2}),
-      h('circle',{r:r*.53,fill:'url(#ax-metal)',stroke:'#b5bec6'}),
-      Array.from({length:8},(_,i)=>h('circle',{key:i,cx:r*.85*Math.cos(i*Math.PI/4),cy:r*.85*Math.sin(i*Math.PI/4),r:1.8,fill:'#151a20'})))
-  }
-  function Boom({a,b,size}){
-    const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)*180/Math.PI
-    return h('g',{transform:'translate('+a.join(' ')+') rotate('+angle+')'},
-      h('path',{d:'M0 '+(-size)+'L'+l+' '+(-size*.72)+'V'+(size*.72)+'L0 '+size+'Z',fill:'url(#ax-paint)',stroke:'#e96125',strokeWidth:1.3}),
-      segment(8,-size*.63,l-8,-size*.41,{stroke:'#ffc27d',strokeWidth:1.6}),
-      segment(12,size*.39,l-11,size*.33,{stroke:'#9c3106',strokeWidth:2}),
-      l>95&&h('rect',{x:l*.35,y:-size*.26,width:l*.37,height:size*.55,rx:2,fill:'#292f36'}))
-  }
-  function Drawing({distance,maxReach,onDistance,ok,model,t}){
-    const svg=useRef(null),drag=useRef(false)
-    const k=548/3400,base=[90,282],tip=[90+Math.min(distance,maxReach)*k,238]
-    const target=90+distance*k,limit=90+maxReach*k
-    const dx=tip[0]-base[0],dy=tip[1]-base[1],span=Math.hypot(dx,dy)
-    const height=Math.sqrt(Math.max(0,((maxReach*k)**2+dy**2-span**2)/4))
-    const joint=[(base[0]+tip[0])/2+dy*height/span,(base[1]+tip[1])/2-dx*height/span]
-    const active=ok?'#ff7536':'#ffd49b'
-    const change=e=>{
-      const m=svg.current.getScreenCTM()
-      if(!m)return
-      const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse())
-      onDistance(bounded(Math.round((point.x-90)/k/25)*25,300,3400))
-    }
-    return h('svg',{className:'ax-drawing',ref:svg,viewBox:'0 0 700 394','aria-hidden':true},
-      h('defs',null,
-        h('pattern',{id:'ax-grid',width:24,height:24,patternUnits:'userSpaceOnUse'},h('path',{d:'M0 24V0H24',fill:'none',stroke:'#a1bfda',strokeOpacity:.16,strokeWidth:.7})),
-        h('linearGradient',{id:'ax-paint',x2:'0%',y2:'100%'},['#ffae5d','#ff6728','#e14d12','#a12e05'].map((c,i)=>h('stop',{key:i,offset:[0,.27,.78,1][i],stopColor:c}))),
-        h('linearGradient',{id:'ax-metal',x2:'100%',y2:'40%'},['#46505b','#c4cbd2','#6e7a87','#313d47'].map((c,i)=>h('stop',{key:i,offset:[0,.35,.65,1][i],stopColor:c})))),
-      h('rect',{width:700,height:394,fill:'url(#ax-grid)'}),
-      h('path',{d:'M90 282V'+(282-maxReach*k)+' A'+maxReach*k+' '+maxReach*k+' 0 0 1 '+limit+' 282 Z',fill:'#ff7738',fillOpacity:.045,stroke:'#ff8a55',strokeOpacity:.55,strokeDasharray:'5 7'}),
-      segment(limit,32,limit,316,{stroke:'#f99061',strokeDasharray:'4 6',opacity:.72}),
-      text(bounded(limit+10,90,536),28,'R '+maxReach,{fill:'#ff9b68',className:'ax-anno'}),
-      segment(25,317,675,317,{stroke:'#939fab',strokeWidth:1}),
-      Array.from({length:27},(_,i)=>segment(25+i*25,317,15+i*25,327,{key:i,stroke:'#9baab8',opacity:.5})),
-      h('g',null,
-        h('path',{d:'M43 314L54 287 75 274H104L125 286 135 314Z',fill:'url(#ax-paint)',stroke:'#ec804d'}),
-        h('rect',{x:35,y:305,width:111,height:12,rx:3,fill:'url(#ax-metal)'}),
-        h(Boom,{a:base,b:joint,size:24}),h(Boom,{a:joint,b:tip,size:18}),
-        h('path',{d:'M'+base.join(' ')+' Q'+[joint[0]-40,joint[1]-55].join(' ')+' '+joint.join(' ')+' T'+tip.join(' '),fill:'none',stroke:'#050607',strokeWidth:6,opacity:.8}),
-        h(Joint,{x:base[0],y:base[1],r:26}),h(Joint,{x:joint[0],y:joint[1],r:22}),
-        h('rect',{x:tip[0]-9,y:tip[1],width:18,height:29,fill:'url(#ax-metal)'}),
-        h(Joint,{x:tip[0],y:tip[1],r:16}),
-        h('path',{d:'M'+(tip[0]-25)+' 286V267H'+(tip[0]+25)+'V286',stroke:'#bbc5cb',fill:'none',strokeWidth:6})),
-      segment(target,222,target,363,{stroke:active,strokeDasharray:'3 5',opacity:.8}),
-      h('g',{className:'ax-pick',onPointerDown:e=>{drag.current=true;e.currentTarget.setPointerCapture(e.pointerId);change(e)},
-        onPointerMove:e=>{if(drag.current)change(e)},onPointerUp:()=>{drag.current=false},onLostPointerCapture:()=>{drag.current=false}},
-        h('rect',{x:target-32,y:265,width:64,height:58,fill:'transparent'}),
-        h('rect',{x:target-20,y:277,width:40,height:39,rx:3,fill:'#a5b6ca',fillOpacity:.28,stroke:active,strokeWidth:2}),
-        h('path',{d:'M'+(target-4)+' 291l-6 5 6 5m8 0 6-5-6-5',stroke:'#fff',fill:'none',strokeWidth:2})),
-      segment(90,333,90,362,{stroke:'#aeb6bd'}),
-      segment(90,349,target,349,{stroke:active,strokeWidth:1.5}),
-      h('path',{d:'M90 349l9 -4v8Z M'+target+' 349l-9 -4v8Z',fill:active}),
-      text(Math.max(117,(90+target)/2),381,distance+t(' мм',' mm'),{textAnchor:'middle',fill:'#eee',className:'ax-anno'}))
-  }
+  const {Drawing,ToolPreview,Motion}=cellControls(React,db,RobotPhoto)
   // In the four original studio tiles the horizontal cut is ~70 px too low.
   // Only change the viewport: no resampling or re-encoding of the photography.
   function RobotPhoto({id,alt}){
@@ -212,6 +154,7 @@ export function engineering(React,db){
     const valid=validWeight(part,.01)&&validWeight(fixture,0)
     const {load,matches,closest}=selectModel(db,job,valid?Number(part):0,valid?Number(fixture):0,distance)
     const best=matches[0],current=best||closest,ok=!!best&&valid
+    const displayTool=job===2&&db.tools[current.id].includes(1)?1:db.tools[current.id][0]
     const kg=t(' кг',' kg'),mm=t(' мм',' mm')
     const field=(label,val,change,min)=>h('label',{className:'ax-input'},label,
       h('input',{type:'number',inputMode:'decimal',step:'0.01',min,max:500,value:val,
@@ -220,11 +163,11 @@ export function engineering(React,db){
       h('div',{className:'ax-heading'},
         h('div',null,h('div',{className:'ax-kicker'},t('Инженерный подбор','Engineering selection')),
           h('h2',{id:'design-title'},t('Какой робот подойдёт?','Which robot fits?'))),
-        h('p',null,t('Укажите операцию и массу. Перетащите деталь на схеме или измените вылет ползунком.','Choose an operation and enter the weights. Drag the part in the drawing or adjust reach with the slider.'))),
+        h('p',null,t('Выберите операцию и укажите массу. Перетащите деталь в рабочей зоне или задайте вылет ползунком.','Choose an operation and enter the weights. Drag the part in the work area or adjust reach with the slider.'))),
       h('div',{className:'ax-workbench'},
         h('div',{className:'ax-visual'},
-          h('div',{className:'ax-legend'},h('span',null,t('Схема вылета','Reach study')),h('span',null,t('Миллиметры','Millimetres'))),
-          h(Drawing,{distance,maxReach:current.reach,onDistance:setDistance,ok,model:current.name,t}),
+          h('div',{className:'ax-legend'},h('span',null,t('Рабочая зона','Working range')),h('span',null,t('Тяните деталь ↔','Drag the part ↔'))),
+          h(Drawing,{distance,maxReach:current.reach,onDistance:setDistance,ok,model:current.id,en,t,tool:displayTool}),
           h('div',{className:'ax-range'},
             h('div',null,h('label',{htmlFor:'ax-span'},t('Требуемый вылет','Required reach')),h('output',{htmlFor:'ax-span'},fmt(distance,en)+mm)),
             h('input',{id:'ax-span',type:'range',min:300,max:3400,step:25,value:distance,onChange:e=>setDistance(+e.target.value),'aria-valuetext':distance+mm}),
@@ -243,10 +186,10 @@ export function engineering(React,db){
               t('Ближайшая модель ','Closest model ')+current.name+': '+current.load+kg+' / '+fmt(current.reach,en)+mm+'. '+
                 t('Измените условия подбора.','Adjust the constraints.'))),
           h('div',{className:'ax-actions'},
-            ok&&h('a',{className:'hot',href:'?page=solutions&m='+best.id+'&n=1#calc'},t('Рассчитать линию','Configure line'),arrow),
+            ok&&h('a',{className:'hot',href:'?page=solutions&m='+best.id+'&tool='+displayTool+'&n=1&lang='+(en?'en':'ru')+'#calc'},t('Рассчитать линию','Configure line'),arrow),
             ok?h('button',{className:'bare',onClick:()=>onDetails(best.id)},t('Подробнее','Details'),chevron):
               h('button',{className:'bare',onClick:()=>setPreset(job)},t('Вернуть пример','Reset example'),arrow)))),
-      h('p',{className:'ax-foot'},t('Подбор учитывает операцию, суммарную массу и вылет. При нескольких совпадениях показана модель с меньшей ценой. Схема условная: кинематику, инерцию и компоновку проверяет инженер.','Selection uses operation, combined mass and reach. The lowest-priced match is shown. The drawing is illustrative; an engineer must verify kinematics, inertia and layout.')))
+      h('p',{className:'ax-foot'},t('Подбор учитывает операцию, суммарную массу и вылет. При нескольких совпадениях показана модель с меньшей ценой. Поза и оснастка показаны условно, без масштаба. Кинематику, инерцию и компоновку проверяет инженер.','Selection uses operation, combined mass and reach. The lowest-priced match is shown. Pose and tooling are illustrative, not to scale. An engineer must verify kinematics, inertia and layout.')))
   }
 
 
@@ -367,7 +310,7 @@ export function engineering(React,db){
       h('button',{className:'hot',disabled:ids.length<2,onClick:onCompare},t('Сравнить','Compare'),arrow),
       h('button',{className:'bare',onClick:()=>onChange([]),'aria-label':t('Очистить сравнение','Clear comparison')},'×'))
   }
-  return {HeroPins,Selector,Ledger,Impact,CompareBar,Comparison,RobotPhoto}
+  return {HeroPins,Selector,Ledger,Impact,CompareBar,Comparison,RobotPhoto,ToolPreview,Motion}
 }
 
 // Keep conventional download links and use a UTF-8 Blob for applications
