@@ -14,7 +14,7 @@ const planets=['Jupiter','Saturn','Venus','Mars']
 const visibleGuide=$('#itinerary'),seats=$('#routeSlots'),list=$('#routeSteps'),control=$('#routeDay')
 const graph=$('#visCurve'),peak=$('#peak'),peakStatus=$('#visHeight')
 const cache=new Map(),guideCache=new Map()
-let route,curve,view=sky.current(),selectedSlot=null
+let route,curve,view=sky.current(),selectedSlot=null,objective=null
 function sample(d,v){
   const key=d+'/'+v
   if(cache.has(key))return cache.get(key)
@@ -85,12 +85,47 @@ peak.onclick=()=>{
   if(matchMedia('(max-width:850px)').matches)document.querySelector('.atlas').scrollIntoView({block:'center'})
 }
 // Each step uses the date and time on its card, not the nearest point on today's map.
-function observe(d,i){
-  const key=d+'/'+i
+// A recommendation is a real slot AND a particular stop from its printed
+// programme. "Highest" compares only the three stops of like programmes.
+function trackFor(id){
+  if(id==='Moon')return 1
+  if(planets.includes(id))return 0
+  if(['Ori','And','Per','Lyr','Tau'].includes(id))return 2
+  return 3
+}
+function stops(start,duration){
+  return [start+5,start+5*Math.round(duration/10),start+duration-10]
+}
+function windowFor(s,id){
+  if(s.m!==trackFor(id))return null
+  const duration=programs[s.m][2],values=stops(minutes(s.h),duration)
+  let top=null
+  for(const v of values){
+    const data=sample(s.d,v)
+    if(data.sun>(shapes[id]?-12:-6))continue
+    const p=data.at(id)
+    if(p.h<12||top&&p.h<=top.alt)continue
+    if(id==='Moon'&&Astronomy.Illumination('Moon',data.t).phase_fraction<.03)continue
+    top={...s,id,v,alt:p.h,az:p.az,stamp:data.t}
+  }
+  return top
+}
+function recommend(id,slots,group,places){
+  let top=null
+  for(const s of slots){
+    if(places(s.d,s.i)<group)continue
+    const candidate=windowFor(s,id)
+    if(candidate&&(!top||candidate.alt>top.alt))top=candidate
+  }
+  return top
+}
+
+function observe(d,i,focus=null){
+  const key=d+'/'+i+'/'+(focus?.id||'')
   if(guideCache.has(key))return guideCache.get(key)
   const m=program(d,i),start=minutes(times[i]),duration=programs[m][2]
   const used=new Set()
-  const targetTimes=[start+5,start+5*Math.round(duration/10),start+duration-10]
+  const targetTimes=stops(start,duration)
   const steps=targetTimes.map((v,k)=>{
     const p=sample(d,v)
     const light=Astronomy.Illumination('Moon',p.t).phase_fraction
@@ -100,7 +135,7 @@ function observe(d,i){
       const useful=(m===0&&planets.includes(id))||(m===1&&id==='Moon')||(m===2&&['And','Ori','Per','Lyr','Tau'].includes(id))
       const rank=Math.min(pos.h,68)+(useful?100:0)+(polar.includes(id)?9:0)+(planets.includes(id)&&m!==3?14:0)+(id==='Moon'&&m===1?65:0)
       return {...pos,id,visible,rank}
-    }).filter(x=>x.visible&&!used.has(x.id)).sort((a,b)=>b.rank-a.rank)
+    }).filter(x=>x.visible&&!used.has(x.id)&&(!focus||(x.id===focus.id)===(v===focus.v))).sort((a,b)=>b.rank-a.rank)
     if(!matches.length)return {v,id:null,twilight:p.sun>-12}
     const pick=matches[0]
     used.add(pick.id)
@@ -138,7 +173,8 @@ function sketch(id){
 }
 function renderPlan(d,i,force=false){
   if(!force&&route&&route.d===d&&route.i===i)return
-  route=observe(d,i)
+  const preferred=objective&&objective.d===d&&objective.i===i?objective:null
+  route=observe(d,i,preferred)
   const k=days.indexOf(d)
   control.value=d
   $('#nightPrev').disabled=k===0
@@ -149,8 +185,8 @@ function renderPlan(d,i,force=false){
   const [n,price,duration]=programs[route.m]
   const count=remaining(d,i),past=!upcoming(d,i)
   $('#routeTitle').textContent=n
-  $('#routeMeta').textContent=duration+' мин · '+money(price)+' · '+(past?'Сеанс начался':count?'Мест: '+count+' из 12':'Свободных мест нет')
-  list.innerHTML=route.steps.map((t,j)=>'<article class="waypoint">'+
+  $('#routeMeta').textContent=duration+' мин · '+money(price)+' · '+(past?'Сеанс начался':count?'Пробных мест: '+count+' из 12':'Свободных мест нет')
+  list.innerHTML=route.steps.map((t,j)=>'<article class="waypoint'+(t.id===preferred?.id?' goal-stop':'')+'">'+
     '<div class="waypoint-sky"><time>'+time(t.v)+'</time>'+sketch(t.id)+'</div>'+
     '<h3>'+name(t)+'</h3><p class="direction">'+(t.id?bearing(t.az)+' · '+degree(t.h):'Подготовка к наблюдению')+'</p>'+
     '<p>'+description(t)+'</p><button class="waypoint-link" data-step="'+j+'">'+(t.id?'Найти на карте':'К карте неба')+' <svg class="ne"><use href="#arrow"/></svg></button></article>').join('')
@@ -190,6 +226,16 @@ list.onclick=e=>{
 $('#routeBook').onclick=()=>choose(days.indexOf(route.d),route.i)
 document.addEventListener('orbita:sky',e=>onMap(e.detail))
 document.addEventListener('orbita:tickets',()=>onMap(sky.current(),true))
+window.OrbitaNights=Object.freeze({
+  recommend,windowFor,trackFor,time,bearing,sketch,
+  focus(next){
+    objective=next
+    if(!next){renderPlan(route.d,route.i,true);return}
+    selectedSlot=null
+    setSky(next.k,next.i,next.id,next.v,false,true)
+    renderPlan(next.d,next.i,true)
+  }
+})
 visibleGuide.hidden=false
 onMap(view)
 $('#saveRoute').onclick=async()=>{

@@ -168,9 +168,9 @@ function card(c,data){
   c.lineWidth=1.5;c.strokeStyle='#bdc7fa70';c.strokeRect(32,32,w-64,h-64)
   segment(c,74,114,399,114,'#b5bef078',1.5)
   segment(c,801,114,1126,114,'#b5bef078',1.5)
-  type(c,'О Р Б И Т А     /     А Р Х Ы З',600,114,'500 23px G,sans-serif','#ffb184')
+  type(c,'О Р Б И Т А     /     А Р Х Ы З',600,114,'500 23px G,sans-serif','#c5ff89')
   type(c,'Ваше небо',600,207,'500 98px G,sans-serif','#fffbf1')
-  type(c,dayTitle(data.t)+'   ·   '+msk(data.t).slice(11,16)+' МСК',600,296,'400 36px G,sans-serif','#ebd6ad')
+  type(c,dayTitle(data.t)+'   ·   '+msk(data.t).slice(11,16)+' МСК',600,296,'400 36px G,sans-serif','#deebed')
   c.save();c.translate(134,337);plate(c,932,data,{print:true});c.restore()
   const names=data.picks.map(p=>name(p)+' '+angle(p))
   type(c,names.join('   ·   '),600,1329,'400 30px G,sans-serif','#f6f6ff','center',1010)
@@ -186,6 +186,10 @@ function appendCard(t){
     '<div><h3>Ваше небо</h3><p></p><a id="saveSkyCard" download="'+fileName+'">Скачать карту · PNG</a>'+
     '<button type="button" id="shareSkyCard" hidden>Поделиться</button><small role="status"></small></div>'
   const canvas=wrap.querySelector('canvas'),data=snapshot(dt)
+  // This postcard is strictly for the start, not the later guide step.
+  // Promote the chosen object only when above the start-time horizon.
+  const goal=data.visible.find(p=>p.id===t.goal)
+  if(goal)data.picks=[goal,...data.picks.filter(p=>p.id!==goal.id)].slice(0,3)
   const caption=dayTitle(dt)+' · '+when+' МСК'
   canvas.setAttribute('aria-label','Небо над Архызом: '+caption+'. '+data.picks.map(name).join(', '))
   wrap.querySelector('p').textContent=caption
@@ -222,184 +226,5 @@ function appendCard(t){
   if(canvas.toBlob)canvas.toBlob(downloaded,'image/png')
   else downloaded(null)
 }
-window.OrbitaPlate=Object.freeze({snapshot,plate,card,appendCard})
-if(typeof document==='undefined')return
-
-// A live finder in front of the ridge. Use a crop of the same local projection,
-// never a canned constellation drawing. Open the instrument to see the whole sky.
-function finder(c,w,h,data,p,layer){
-  const lines=data.segments[p.id]||[]
-  const marks=lines.flat().filter(q=>q.h>=0)
-  const bounds=(key)=>[Math.min(p[key],...marks.map(q=>q[key])),Math.max(p[key],...marks.map(q=>q[key]))]
-  const [left,right]=bounds('x'),[top,bottom]=bounds('y')
-  const scale=Math.min(w*.68/Math.max(.22,right-left),h*.69/Math.max(.14,bottom-top))
-  const X=x=>w*.5+(x-(left+right)/2)*scale,Y=y=>h*.5+(y-(top+bottom)/2)*scale
-  const factor=w/350
-  c.clearRect(0,0,w,h);layer?.clearRect(0,0,w,h)
-  for(const q of data.points){
-    const x=X(q.x),y=Y(q.y),d=Math.hypot(x/w-.5,y/h-.5)
-    if(d>.5)continue
-    const r=Math.max(.48,(6.65-q.mag)*.38)*factor
-    c.globalAlpha=Math.min(.92,(.5-d)*6)*Math.min(1,1.1-q.mag*.11)
-    if(q.mag<2.6)glow(c,x,y,r*4,q.color)
-    spot(c,x,y,r,q.color)
-  }
-  c.globalAlpha=1
-  for(const line of lines){
-    for(let n=1;n<line.length;n++){
-      const a=line[n-1],b=line[n]
-      if(a.h>=0&&b.h>=0)segment(c,X(a.x),Y(a.y),X(b.x),Y(b.y),'#fff1d5cd',1.1*factor)
-    }
-  }
-  for(const q of marks.length?marks:[p]){
-    const x=X(q.x),y=Y(q.y),tint=colors[p.id]||'#a6ccff'
-    glow(c,x,y,(marks.length?8:25)*factor,tint)
-    spot(c,x,y,(marks.length?2.2:4.5)*factor,'#fff')
-    if(layer){glow(layer,x,y,7*factor,tint);sparkle(layer,x,y,5*factor,tint)}
-  }
-  if(!marks.length)ring(c,X(p.x),Y(p.y),15*factor,'#ffc18b',1.2*factor)
-  const ink='#e5e6da96'
-  for(const a of [0,1])for(const b of [0,1]){
-    const x=(.045+.91*a)*w,y=(.04+.92*b)*h
-    segment(c,x,y,x+10*factor*(a?-1:1),y,ink,factor)
-    segment(c,x,y,x,y+10*factor*(b?-1:1),ink,factor)
-  }
-}
-const face=$('.live-face'),marker=$('#liveFocus'),hero=$('#home')
-const chart=$('#liveChart'),glint=$('#liveGlint'),dial=$('#nowDial')
-const motion=matchMedia('(prefers-reduced-motion: reduce)')
-let model,current,minute,size,height,frame=0,latest=null,onscreen=true,alarm=0
-let expanded=false,selectedMinute=null,seek=0,panoramaObject
-const preferred=()=>model.visible.find(p=>shapes[p.id]&&p.h>15&&model.segments[p.id].flat().every(q=>q.h>=0))||model.visible[0]
-function focus(p){
-  if(!p||!size)return
-  current=p.id
-  if(expanded)highlight(marker.getContext('2d'),size,model,p)
-  else finder(chart.getContext('2d'),size,height,model,p,motion.matches?null:glint.getContext('2d'))
-  $('#liveName').textContent=name(p)
-  $('#liveBearing').textContent=direction(p)+' · '+angle(p)
-  $('#skyStory').textContent=lore[p.id][1]
-  marker.setAttribute('aria-label',name(p)+'. Стрелки переключают объекты. '+(expanded?'Нажмите Escape, чтобы вернуться к панораме.':'Enter открывает всё небо.'))
-  chart.setAttribute('aria-label',expanded?'Карта неба над Архызом. Север сверху, восток слева.':'Фрагмент карты неба: '+name(p)+', '+direction(p)+', '+angle(p))
-}
-function advance(n){
-  if(!model)return
-  const list=model.visible
-  const idx=list.findIndex(p=>p.id===current)
-  focus(list[(idx+n+list.length)%list.length])
-}
-function refresh(force=false){
-  if((!onscreen&&!force)||document.hidden)return
-  const actual=new Date(),today=msk(actual).slice(0,10)
-  const now=selectedMinute===null?actual:new Date(Date.parse(today+'T00:00:00+03:00')+selectedMinute*60000)
-  const stamp=Math.floor(now.getTime()/60000)
-  const css=face.clientWidth
-  if(!css)return
-  const pixelSize=Math.min(1400,Math.ceil(css*Math.min(2.25,window.devicePixelRatio||1)))
-  const high=expanded?pixelSize:Math.round(face.clientHeight*pixelSize/css)
-  if(!force&&minute===stamp&&pixelSize===size&&high===height)return
-  if(minute!==stamp||force){
-    if(minute!==stamp)model=snapshot(now)
-    minute=stamp
-    const local=msk(now),when=local.slice(11,16)
-    $('#liveTime').dateTime=now.toISOString()
-    $('#liveTime').title=dayTitle(now)+', местное время'
-    $('#liveTime').textContent='Архыз · '+when+' МСК'
-    $('#livePeriod').textContent=period(model.sun)
-    $('#whenHorizon').textContent=selectedMinute===null?'Сейчас над горизонтом':'Сегодня в '+when+' МСК'
-    $('#nowObjects').textContent=model.picks.map(name).join(', ')
-    $('#nowCaveat').textContent=model.sun>=0?'Днём звёзды не видны. На карте их расчётное положение.':
-      model.sun>-18?'В сумерках слабые звёзды могут быть не видны.':
-      'Видимость зависит от облаков, засветки и рельефа гор.'
-    if(selectedMinute===null)dial.value=+when.slice(0,2)*60+Number(when.slice(3))
-    dial.setAttribute('aria-valuetext',when+' МСК')
-    $('#dialTime').textContent=when+' МСК'
-    $('#backNow').setAttribute('aria-pressed',String(selectedMinute===null))
-    $('#timeNight').setAttribute('aria-pressed',String(selectedMinute===1335))
-  }
-  size=pixelSize;height=high
-  for(const canvas of [chart,glint,marker]){canvas.width=size;canvas.height=height}
-  if(expanded)plate(chart.getContext('2d'),size,model,{compact:css<390,glints:motion.matches?null:glint.getContext('2d')})
-  focus(model.visible.find(p=>p.id===current)||preferred())
-}
-function queue(){
-  clearTimeout(alarm)
-  if(!onscreen||document.hidden)return
-  refresh();alarm=setTimeout(queue,60100-Date.now()%60000)
-}
-function pick(e){
-  if(!expanded||!model)return
-  const box=marker.getBoundingClientRect()
-  const x=((e.clientX-box.left)/box.width-.5)*600/R
-  const y=((e.clientY-box.top)/box.height-.5)*600/R
-  if(Math.hypot(x,y)>1.045)return
-  latest={x,y}
-  if(frame)return
-  frame=requestAnimationFrame(()=>{
-    frame=0
-    if(!expanded)return
-    let nearest=Infinity,choice
-    for(const hit of model.targets){
-      const d=(latest.x-hit.x)**2+(latest.y-hit.y)**2
-      if(d<nearest){nearest=d;choice=hit.item}
-    }
-    if(choice&&choice.id!==current)focus(choice)
-  })
-}
-function toggle(){
-  expanded=!expanded
-  if(expanded)panoramaObject=current
-  else {selectedMinute=null;current=panoramaObject}
-  hero.classList.toggle('looking',expanded)
-  $('.intro').hidden=expanded
-  $('#chartControls').hidden=!expanded
-  $('#lookUp').setAttribute('aria-expanded',String(expanded))
-  $('#lookUp span').textContent=expanded?'К панораме':'Всё небо'
-  refresh(true)
-  const next=expanded?dial:$('#lookUp')
-  next.focus({preventScroll:true})
-  if(hero.getBoundingClientRect().top<0)hero.scrollIntoView({block:'start'})
-}
-function seekTime(value){
-  selectedMinute=value
-  if(seek)return
-  seek=requestAnimationFrame(()=>{seek=0;refresh(true)})
-}
-dial.oninput=()=>seekTime(Number(dial.value))
-$('#backNow').onclick=()=>seekTime(null)
-$('#timeNight').onclick=()=>{dial.value=1335;seekTime(1335)}
-$('#lookUp').onclick=toggle
-document.addEventListener('keydown',e=>{
-  if(expanded&&e.key==='Escape'&&!modal.open&&hero.contains(document.activeElement))toggle()
-})
-marker.addEventListener('pointermove',e=>{
-  if(e.pointerType==='touch')return
-  if(expanded){pick(e);return}
-  const box=marker.getBoundingClientRect()
-  const c=marker.getContext('2d'),x=(e.clientX-box.left)*size/box.width,y=(e.clientY-box.top)*height/box.height
-  c.clearRect(0,0,size,height)
-  ring(c,x,y,size*.085,'#ffb17ccc',size/420)
-  sparkle(c,x,y,size*.022,'#ffe5ca')
-},{passive:true})
-marker.onpointerleave=()=>{if(!expanded)marker.getContext('2d').clearRect(0,0,size,height)}
-marker.addEventListener('click',e=>expanded?pick(e):toggle())
-marker.addEventListener('keydown',e=>{
-  if(e.key==='Enter'&&!expanded){e.preventDefault();toggle();return}
-  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key)||!model)return
-  e.preventDefault()
-  if(e.key==='Home'||e.key==='End')focus(model.visible.at(e.key==='Home'?0:-1))
-  else advance(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)
-})
-$('#livePrev').onclick=()=>advance(-1)
-$('#liveNext').onclick=()=>advance(1)
-$('.sky-live').hidden=false
-$('.now-copy').hidden=false
-new ResizeObserver(()=>refresh()).observe(face)
-new IntersectionObserver(entries=>{
-  onscreen=entries[0].isIntersecting;glint.classList.toggle('still',!onscreen);queue()
-}).observe(hero)
-document.addEventListener('visibilitychange',queue)
-motion.addEventListener?.('change',()=>refresh(true))
-document.fonts?.ready.then(()=>refresh(true))
-queue()
+window.OrbitaPlate=Object.freeze({snapshot,plate,highlight,card,appendCard})
 })()

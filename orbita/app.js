@@ -127,6 +127,7 @@ function schedule(){
   if(refocus)document.querySelector('[data-act="'+prev.dataset.act+'"][data-i="'+prev.dataset.i+'"]:not(:disabled)')?.focus({preventScroll:true})
 }
 function connectPlan(){
+  if(window.OrbitaFinder?.connect(day,slot))return
   window.OrbitaSky?.setSky(day,slot,null,undefined,false)
 }
 function goToCheckout(){
@@ -136,7 +137,9 @@ function goToCheckout(){
 }
 $('#chooseEvening').addEventListener('click',e=>{
   e.preventDefault()
-  freshTickets();selectTime();schedule();connectPlan();goToCheckout()
+  freshTickets()
+  if(window.OrbitaFinder?.book())return
+  selectTime();schedule();connectPlan();goToCheckout()
 })
 $('.checkout').addEventListener('click',e=>{
   const b=e.target.closest('[data-party]')
@@ -144,6 +147,7 @@ $('.checkout').addEventListener('click',e=>{
   const person=b.dataset.party
   party[person]+=Number(b.dataset.delta)
   receipt()
+  document.dispatchEvent(new Event('orbita:party'))
   if(b.disabled)document.querySelector('[data-party="'+person+'"]:not(:disabled)')?.focus({preventScroll:true})
 })
 // Refresh availability across session boundaries, even after a suspended tab.
@@ -217,6 +221,11 @@ function book(adjusted=false){
 const d=days[day],i=slot,m=program(d,i),[name,price,min]=programs[m],n=capacity(d,i)
 const counter=(s,x,z,l)=>'<div class="row counter"><div>'+s+'<small>'+money(x)+'</small></div><div class="count"><button class="circle" data-act="'+z+'-" aria-label="Уменьшить '+s+'" '+(l===(z==='a'?1:0)?'disabled':'')+'>−</button>'+l+'<button aria-label="Увеличить '+s+'" class="circle" data-act="'+z+'+" '+(adult+child>=n?'disabled':'')+'>+</button></div></div>'
 show(moving?'Перенос билета':'Выбор билетов','<select id="date" aria-label="Дата">'+days.map((v,k)=>'<option value="'+k+'" '+(k===day?'selected':'')+(times.some((_,j)=>upcoming(v,j)&&capacity(v,j)>0)?'':' disabled')+'>'+date(v,{weekday:'short',day:'numeric',month:'long',year:'numeric'})+'</option>').join('')+'</select><h3>Сеансы · МСК</h3><div class="times">'+times.map((h,j)=>'<button class="'+(i===j?'chosen':'')+'" aria-pressed="'+(i===j)+'" data-act="choose" data-i="'+j+'" '+(!upcoming(d,j)||!capacity(d,j)?'disabled':'')+'>'+h+'<small>'+programs[program(d,j)][0]+'</small></button>').join('')+'</div><h3>'+name+' · '+min+' мин</h3><p class="note">Свободных мест: '+n+' · Дети до 18 лет со взрослым</p>'+(adjusted?'<p role="status" class="availability-info">Число гостей уменьшено до доступных мест. Проверьте состав группы.</p>':'')+counter('Взрослый',price,'a',adult)+counter('Детский · 6–17 лет',price/2,'c',child)+'<div class="row total">Итого <b>'+money(price*(adult+child/2))+'</b></div><p class="note">Пробное оформление без оплаты. Билет не даёт права на вход и не резервирует места в реальной обсерватории.</p>'+btn(moving?'Подтвердить перенос':'Оформить билет','issue'),true)
+const preview=window.OrbitaFinder?.goalText(d,i,moving?.goal)
+if(preview){
+ const note=document.createElement('p');note.className='saved-goal';note.textContent=preview
+ $('.times').after(note)
+}
 body.querySelector('[data-act="issue"]').disabled=!upcoming(d,i)||n<adult+child
 $('.total').setAttribute('aria-live','polite')
 $('#date').onchange=e=>{
@@ -240,9 +249,10 @@ function calendarLine(line){
 function calendarLink(t,m){
   const start=Date.parse(t.d+'T'+times[t.i]+':00+03:00')
   const stamp=n=>new Date(n).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z')
+  const aim=window.OrbitaFinder?.goalText(t.d,t.i,t.goal)
   const cal=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Orbita//Visit Plan//RU','BEGIN:VEVENT','UID:'+t.id+'@orbita.invalid',
     'SEQUENCE:'+sequence(t),'DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(start),'DTEND:'+stamp(start+programs[m][2]*60000),'SUMMARY:Орбита · '+programs[m][0]+' (пробный сеанс)',
-    'DESCRIPTION:План наблюдений. Билет не даёт права на вход.','END:VEVENT','END:VCALENDAR',''].map(calendarLine).join('\r\n')
+    'DESCRIPTION:План наблюдений. Билет не даёт права на вход.'+(aim?' '+aim:''),'END:VEVENT','END:VCALENDAR',''].map(calendarLine).join('\r\n')
   return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(cal)
 }
 function ticket(t){
@@ -255,6 +265,12 @@ line(programs[m][0],45,218,60);line(date(t.d,{day:'numeric',month:'long',year:'n
 const n=qr.modules.size,u=Math.floor(310/(n+8));c.fillStyle='white';c.fillRect(645,192,310,310);c.fillStyle='#111932';for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(qr.modules.get(a,b))c.fillRect(800-Math.floor(n*u/2)+b*u,347-Math.floor(n*u/2)+a*u,u,u)
 c.fillRect(45,561,910,1);line('ПРОБНЫЙ БИЛЕТ     /     НЕДЕЙСТВИТЕЛЕН ДЛЯ ВХОДА',45,623,24)
 const src=c.canvas.toDataURL('image/png');localLink($('#save'),src);const pic=new Image();pic.src=src;pic.alt=c.canvas.getAttribute('aria-label')+' МСК. Пробный билет № '+t.id+'. Взрослых: '+t.a+', детей: '+t.c+'. '+money(programs[m][1]*(t.a+t.c/2))+'. Недействителен для входа.';pic.className='ticketpic';c.canvas.replaceWith(pic)
+const preference=window.OrbitaFinder?.goalText(t.d,t.i,t.goal)
+if(preference){
+  const note=document.createElement('p')
+  note.className='saved-goal';note.textContent=preference
+  pic.after(note)
+}
 const active=upcoming(t.d,t.i)
 const tools=document.createElement('div')
 tools.className='ticket-tools'
@@ -299,8 +315,10 @@ if(!upcoming(d,slot)||capacity(d,slot)<adult+child){schedule();show('Сеанс 
 let id=moving?.id
 if(!id)do{id=Array.from(crypto.getRandomValues(new Uint8Array(4)),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase()}while(tickets.some(t=>t.id===id))
 let t={d,i:slot,a:adult,c:child,id,seq:moving?sequence(moving)+1:0}
+const goal=moving?moving.goal:window.OrbitaFinder?.selected(d,slot)
+if(typeof goal==='string'&&window.OrbitaFinder?.goalText(d,slot,goal))t.goal=goal
 if(moving)tickets=tickets.filter(item=>item.id!==id)
-moving=null;tickets.unshift(t);saveTickets();ticket(t);break}
+moving=null;tickets.unshift(t);saveTickets();window.OrbitaFinder?.restore(t);ticket(t);break}
 case 'view':{const id=b.dataset.ticket;freshTickets();const t=tickets.find(item=>item.id===id);if(t)ticket(t);else mine();break}
 case 'mine':moving=null;freshTickets();mine();break
 case 'move':{
