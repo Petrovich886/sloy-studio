@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<title>Кабинет · Оборот</title>
+<link rel="icon" type="image/svg+xml" href="assets/sign.svg">
+<link rel="stylesheet" href="cabinet.css">
+<script defer src="cabinet.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">К содержанию</a>
+<header class="top">
+  <div class="wrap head">
+    <a href="index.html" class="brand"><img src="assets/sign.svg" alt="">ОБОРОТ</a>
+    <nav aria-label="Разделы">
+      <a href="index.html#catalog">Каталог</a>
+      <a href="cabinet.html" id="customer-nav">Кабинет</a>
+      <a href="cabinet.html?view=admin" id="admin-nav">Панель лавки</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app">
+  <p class="eyebrow">Независимая лавка пластинок · Локальное демо</p>
+  <div class="hero"><h1 id="heading">Брони пластинок</h1><button type="button" id="logout" hidden>Выйти</button></div>
+  <p class="lede" id="intro">Выберите тираж, закрепите экземпляр и следите за статусом. Оплаты, доставки и реальных заказов нет.</p>
+  <p class="msg" id="status" role="status" aria-live="polite">Загружаем кабинет…</p>
+  <section class="block login" id="entry" hidden aria-labelledby="entry-label">
+    <h2 id="entry-label">Вход в демо</h2>
+    <p>Используйте вымышленные логин и пароль из окна запуска. Реальные данные не нужны.</p>
+    <form id="login" method="post">
+      <label>Демо-логин <input name="handle" autocomplete="username" required maxlength="32"></label>
+      <label>Демо-пароль <input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <button class="btn" type="submit">Войти</button>
+    </form>
+  </section>
+  <div class="stack" id="workspace"></div>
+</main>
+<footer><div class="wrap">ОБОРОТ / восьмиальбомная вымышленная коллекция. <a href="index.html">Вернуться к музыке</a></div></footer>
+<noscript>Для входа и работы с бронями требуется JavaScript.</noscript>
+</body>
+</html>

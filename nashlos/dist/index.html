@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Нашлось! · Городское бюро находок Синеречья</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="На интерактивной карте Синеречья ищите потерянные вещи и сравнивайте приметы. Учебное бюро с вымышленными записями.">
+<meta property="og:type" content="website"><meta property="og:title" content="Нашлось! Бюро находок Синеречья">
+<meta property="og:description" content="Два похожих рюкзака у вокзала. Как узнать свой? Откройте дело и проверьте приметы.">
+<meta property="og:image" content="art/cover.jpg">
+<link rel="icon" href="found.svg" type="image/svg+xml"><link rel="preload" href="art/city.webp" as="image" fetchpriority="high">
+<link rel="preload" href="art/inventory.webp" as="image"><link rel="preload" href="art/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="screen.css"><script defer src="records.js"></script><script defer src="bureau.js"></script>
+</head>
+<body id="start">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+ <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="4.6" width="18" height="16.5" rx="3.2"/><path d="M7 2.5V7m10-4.5V7M3.1 10h17.7M7.7 14h.4m3.8 0h.4m3.8 0h.4m-8.8 3.5h.4m3.8 0h.4"/></symbol>
+ <symbol id="tag" viewBox="0 0 24 24"><path d="M2.8 6v5.2c0 .7.2 1.3.7 1.7l8.3 8.3c.9.9 2.1.9 3 0l6.4-6.4c.8-.8.8-2.1 0-2.9L13 3.7a2.3 2.3 0 0 0-1.7-.7H6a3.2 3.2 0 0 0-3.2 3Z"/><circle cx="8.6" cy="8.6" r="1.8"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.9"/><path d="M15.5 15.5 21 21"/></symbol>
+ <symbol id="compare" viewBox="0 0 24 24"><rect x="2" y="5.5" width="7.7" height="13.6" rx="1.8"/><rect x="14.3" y="5.5" width="7.7" height="13.6" rx="1.8"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h1M3 12h1M3 19h1M9 5h12M9 12h12M9 19h12"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="add" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></symbol>
+ <symbol id="sub" viewBox="0 0 24 24"><path d="M4.5 12h15"/></symbol>
+ <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 4v5h5M3.7 8.8a8.3 8.3 0 1 1 .8 8.2"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4.5 12.5 4.9 5L20 6.5"/></symbol>
+ <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="ticket" viewBox="0 0 24 24"><path d="M3 4h18v5a3 3 0 1 0 0 6v5H3v-5a3 3 0 1 0 0-6ZM14.4 4.1v2.3m0 4.4v2.6m0 4.4v2.1"/></symbol>
+ <symbol id="secure" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="m2.5 7 9.5-5 9.5 5-9.5 5Zm0 5 9.5 5 9.5-5M2.5 17l9.5 5 9.5-5"/></symbol>
+ <symbol id="mark" viewBox="0 0 24 24"><path d="M4 4h16v17l-4-2-4 2-4-2-4 2ZM8 9h8m-8 5h5"/></symbol>
+</svg>
+<a href="#search-area" class="skip">К поиску без карты</a>
+<header class="head"><div class="bounds">
+ <a class="brand" href="#start"><img src="found.svg" width="47" height="47" alt=""><b>Нашлось!</b></a>
+ <span class="office">Городское бюро<br>находок</span>
+ <nav aria-label="Разделы бюро"><a href="#desk" aria-current="location">Поиск</a><a href="#shelf">Находки</a><a href="#rules">Как это работает</a></nav>
+ <a class="text" href="/cabinet">Кабинет</a>
+ <div class="head-actions"><button class="quiet" id="showTicket" hidden><svg aria-hidden="true"><use href="#mark"/></svg>Лист сверки</button>
+ <button class="head-compare" id="navCompare"><svg aria-hidden="true"><use href="#compare"/></svg><span>Сравнение</span><b id="nComp">0</b></button></div>
+</div></header>
+<main class="bounds">
+<section class="desk" id="desk" aria-labelledby="title">
+ <div class="strap"><p class="eyebrow"><svg aria-hidden="true"><use href="#pin"/></svg>Синеречье <span>Демо</span></p>
+ <h1 id="title">Что пропало<span>?</span></h1></div>
+ <form id="search-area" class="search-area" aria-label="Поиск по демозаписям">
+  <label class="line"><svg aria-hidden="true"><use href="#tag"/></svg><span>Вещь</span><select id="type" aria-label="Какая вещь"><option value="">Все вещи</option></select><svg class="chev" aria-hidden="true"><use href="#chev"/></svg></label>
+  <label class="line"><svg aria-hidden="true"><use href="#pin"/></svg><span>Место</span><select id="where" aria-label="Место находки"><option value="">Весь город</option></select><svg class="chev" aria-hidden="true"><use href="#chev"/></svg></label>
+  <label class="line"><svg aria-hidden="true"><use href="#calendar"/></svg><span>Дата находки</span><select id="when" aria-label="Дата находки"><option value="">8–14 сентября</option></select><svg class="chev" aria-hidden="true"><use href="#chev"/></svg></label>
+  <fieldset><legend>Цвет <span id="colourName">Любой</span></legend><div class="colours" id="tones"></div></fieldset>
+  <div class="commit"><button class="primary" type="submit" id="show"><svg aria-hidden="true"><use href="#search"/></svg><span id="goText">Показать 24 находки</span></button>
+  <button type="button" class="clear" id="reset" aria-label="Сбросить фильтры" title="Сбросить фильтры"><svg aria-hidden="true"><use href="#reset-icon"/></svg></button></div>
+  <div id="hint0" hidden></div>
+ </form>
+ <div class="art">
+  <div class="map" id="map" role="region" aria-label="Интерактивная карта пяти городских мест" aria-describedby="mapTip">
+   <div class="city" id="plane"><img id="sky" draggable="false" src="art/city.webp" width="2280" height="1520" alt="Макет Синеречья. Слева вокзал и театр, посередине пристань, справа парк и рынок." fetchpriority="high"></div>
+   <div class="markers" id="markers" role="group" aria-label="Места находок"></div>
+   <div class="scale"><button id="plus" type="button" aria-label="Приблизить карту"><svg aria-hidden="true"><use href="#add"/></svg></button><button id="minus" type="button" aria-label="Отдалить карту"><svg aria-hidden="true"><use href="#sub"/></svg></button></div>
+   <button type="button" class="whole" id="whole" hidden><svg aria-hidden="true"><use href="#layers"/></svg>Весь план</button>
+  </div>
+  <p class="sr" id="mapTip">Выберите метку или используйте список «Место». В увеличенном виде карту можно двигать мышью, касанием или стрелками.</p>
+ </div>
+ <aside class="case" id="example"><div class="duo" aria-hidden="true"><span class="prop" style="--x:33.333%;--y:0%"></span><span class="prop"></span></div>
+  <div class="note"><b id="caseTitle">Два рюкзака у вокзала</b><p id="caseText">Как отличить свой? Попробуйте на примере.</p></div>
+  <button class="quiet" type="button" id="try"><svg aria-hidden="true"><use href="#ticket"/></svg><span>Разобрать пример</span></button>
+ </aside>
+</section>
+<div class="sr" id="report" role="status" aria-live="polite" aria-atomic="true"></div>
+<section id="shelf" aria-labelledby="foundTitle">
+ <div class="shelf-head"><h2 id="foundTitle" tabindex="-1">Все находки <span id="total">24</span></h2>
+  <div class="view" role="group" aria-label="Вид списка"><button aria-pressed="true" id="asGrid" aria-label="Плиткой" title="Плиткой"><svg aria-hidden="true"><use href="#grid"/></svg></button><button aria-pressed="false" id="asList" aria-label="Списком" title="Списком"><svg aria-hidden="true"><use href="#list"/></svg></button></div>
+ </div>
+ <div class="crumbs" id="crumbs" hidden></div>
+ <div id="empty" class="empty" hidden></div>
+ <div id="results"><ul class="grid" id="items"></ul>
+  <aside id="guide" aria-labelledby="guideTitle" hidden>
+   <h3 id="guideTitle"></h3><p id="guideText"></p>
+   <button class="quiet" id="quick"></button>
+  </aside>
+ </div>
+ <button class="more" id="more" type="button">Показать ещё</button>
+</section>
+<section id="rules" class="rules" aria-labelledby="ruleTitle">
+ <div><h2 id="ruleTitle">Как это работает</h2><p>Синеречье, все вещи и истории вымышлены. Это демонстрация городского сервиса.</p></div>
+ <div class="faqs">
+ <details><summary>Как сузить поиск?</summary><p>Выберите на карте место, где могли найти вещь. Если день находки неизвестен, оставьте всю неделю. Добавьте тип и цвет. Число у каждой метки показывает, сколько записей соответствует остальным выбранным условиям.</p></details>
+ <details><summary>Как сравнить две вещи?</summary><p>Нажмите значок двух прямоугольников на каждой находке. Или откройте одну вещь и попросите подобрать похожую. Сопоставьте форму, отделку и место. Если различий мало, перейдите к скрытой примете.</p></details>
+ <details><summary>Где взять скрытую примету?</summary><p>В учебном деле её знает вымышленный владелец. Нажмите «Прочитать подсказку» при сверке, если не помните историю. Лист сверки можно сохранить на устройстве. Он не подтверждает право на получение вещи.</p></details>
+ <details><summary>Можно ли отправить настоящую заявку?</summary><p>Настоящих заявок, передачи вещей и контактов нет. В личном кабинете можно пройти учебный сценарий с вымышленной приметой: вводить имя, адрес или другие личные сведения не нужно. Фильтры и лист сверки работают в этой вкладке, учебные заявки хранятся в кабинете.</p></details>
+ </div>
+</section>
+</main>
+<footer class="bounds"><a href="#start" class="brand"><img src="found.svg" width="35" height="35" alt="">Нашлось!</a><span>Демонстрационное бюро Синеречья</span><a href="/admin" class="text">Кабинет сотрудника</a><a href="#start" class="text">К началу</a></footer>
+<div class="tray" role="region" aria-label="Отмеченные вещи" id="tray" hidden>
+ <span class="mini-picks" id="picks"></span><button type="button" id="compareNow"></button><button type="button" id="clearCompare" aria-label="Очистить сравнение" title="Очистить сравнение"><svg aria-hidden="true"><use href="#x"/></svg></button>
+</div>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+ <header><span class="eyebrow"><svg aria-hidden="true"><use href="#ticket"/></svg><span id="label">Учебная запись</span></span><button aria-label="Закрыть окно" id="close"><svg aria-hidden="true"><use href="#x"/></svg></button></header>
+ <div id="stage"></div>
+</dialog>
+<noscript>Для работы интерактивной карты, поиска и сверки примет нужен JavaScript.</noscript>
+</body></html>

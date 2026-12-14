@@ -1,0 +1,66 @@
+@font-face{font-family:Oswald;src:url(fonts/oswald-700.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-700.woff) format("woff");font-weight:700;font-display:swap}
+:root{color-scheme:light;--paper:#f5f4ef;--ink:#20231d;--line:#b9b9ae;--accent:#9b2f1d;--card:#fffdfa;--mint:#e3e8db}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.5 Inter,system-ui,sans-serif}
+.wrap{width:min(92%,1050px);margin:auto}
+.top{border-bottom:1px solid var(--line)}
+.head,.hero,.subhead{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.head{min-height:69px;padding:.4rem 0}
+.brand{display:flex;gap:.65rem;align-items:center;text-decoration:none;font:700 1.7rem Oswald,sans-serif}
+.brand img{width:2rem;height:2rem}
+a{color:inherit;text-underline-offset:.2em}
+nav{display:flex;gap:1.15rem;flex-wrap:wrap}
+nav a{display:grid;place-items:center;min-height:44px}
+nav a[aria-current]{color:var(--accent);font-weight:700}
+:focus-visible{outline:3px solid #0e6372;outline-offset:4px}
+.skip{position:absolute;top:-500px}
+.skip:focus{top:0;left:0;background:#fff;padding:1em;z-index:3}
+main{padding:3rem 0 4rem;min-height:75vh}
+.eyebrow,.tag{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700}
+.eyebrow{color:var(--accent)}
+h1,h2{font-family:Oswald,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.7rem,6vw,4.5rem);margin:.2em 0}
+h2{font-size:1.8rem;margin:0 0 .6rem}
+h3{font-size:1.08rem;margin:.2rem 0}
+.lede{max-width:60ch;margin:.4rem 0 .8rem}
+.msg{min-height:1.5rem;margin:.8rem 0 1.3rem;font-weight:700}
+.msg.error{color:var(--accent)}
+.msg.success{color:#205842}
+.stack{display:grid;gap:1.35rem}
+.block{background:var(--card);border:1px solid var(--line);padding:clamp(1rem,4vw,2rem)}
+.block.login{max-width:580px}
+form,label{display:grid;gap:.45rem}
+form{gap:1rem}
+label{font-size:.92rem;font-weight:700}
+input,select,button,.btn{max-width:100%;font:inherit;min-height:46px}
+input,select{border:1px solid #777a6d;background:#fff;color:var(--ink);padding:.55rem .75rem;width:100%}
+button,.btn{padding:.5rem .95rem;border:1px solid var(--ink);color:var(--ink);background:transparent;border-radius:3px;cursor:pointer;text-align:center}
+.btn{background:var(--ink);color:var(--paper);font-weight:700;justify-self:start}
+button:not(:disabled):hover{background:#dae1d2;color:var(--ink)}
+button:disabled{opacity:.47;cursor:not-allowed}
+.inline{display:flex;align-items:end;gap:1rem;flex-wrap:wrap}
+.inline label{flex:1 1 250px}
+.collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.65rem;margin-top:1rem}
+.disc,.ticket{border:1px solid #cbcbbf;padding:.7rem;min-width:0}
+.disc{display:flex;align-items:center;gap:.7rem}
+.disc img,.ticket img{object-fit:cover;flex:none}
+.disc.tight{background:var(--mint)}
+.disc small{display:block}
+.ticket{padding:1rem;margin-top:.7rem;display:grid;gap:.7rem}
+.ticket-title{display:flex;align-items:center;gap:.8rem;min-width:0}
+.ticket-title p{margin:0}
+.ticket-meta{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;border-radius:10rem;padding:.36rem .66rem;background:var(--mint)}
+.tag.collected{background:#d2e7cf}.tag.cancelled{background:#f1d9d0}
+details{padding:.28rem 0}
+summary{cursor:pointer;min-height:44px;display:list-item;align-content:center}
+details li{font-size:.89rem}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.stock{display:grid;grid-template-columns:1fr 8rem auto;gap:.75rem;align-items:end;padding:.65rem 0;border-top:1px solid var(--line)}
+.stock p{margin:.28rem 0}
+small{color:#464d42}
+footer{border-top:1px solid var(--line);padding:1rem 0 1.8rem;font-size:.875rem}
+@media(max-width:520px){.head{gap:.1rem}.head nav{width:100%;gap:.9rem}.stock{grid-template-columns:1fr 1fr}.stock .stock-info{grid-column:1/-1}.ticket-meta{font-size:.88rem}.disc{padding:.55rem}.brand{font-size:1.45rem}.block{padding:.9rem}}

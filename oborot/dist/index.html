@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f4ef">
+<meta name="description" content="Оборот — независимая лавка пластинок. Вытащите винил из конверта, перенесите на проигрыватель и найдите свою дорожку. Восемь авторских обложек и 24 музыкальные миниатюры.">
+<title>Оборот — лавка пластинок</title>
+<link rel="icon" type="image/svg+xml" href="assets/sign.svg">
+<link rel="preload" href="fonts/oswald-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="device/station.webp" as="image">
+<link rel="preload" href="covers/01.webp" as="image">
+<link rel="stylesheet" href="store.css">
+<link rel="stylesheet" href="jackets.css">
+<script defer src="releases.js"></script>
+<script defer src="deck.js"></script>
+<script defer src="shop.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" class="icons"><defs>
+<symbol viewBox="0 0 24 24" id="i-logo"><circle cx="12" cy="12" r="11.45" fill="currentColor" stroke="none"/><g stroke="#f5f4ef" stroke-width="1.15" fill="none"><path d="M3.45 12A8.55 8.55 0 0 1 12 3.45M6 12a6 6 0 0 1 6-6M20.55 12A8.55 8.55 0 0 1 12 20.55M18 12a6 6 0 0 1-6 6"/></g><circle cx="12" cy="12" r="3.55" fill="#f04d23"/><circle cx="12" cy="12" r=".82" fill="currentColor"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-bag"><path d="M4 7h16l1 14H3L4 7Zm4 1V6a4 4 0 0 1 8 0v2"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-play"><path fill="currentColor" stroke="none" d="M5.3 3.96a1.2 1.2 0 0 1 1.83-1L20.5 11a1.2 1.2 0 0 1 0 2L7.13 21.04a1.2 1.2 0 0 1-1.83-1z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-pause"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-next"><path fill="currentColor" stroke="none" d="m4 4 12 8L4 20zM17 4h2.4v16H17z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-prev"><path fill="currentColor" stroke="none" d="M20 4 8 12l12 8zM4.6 4H7v16H4.6z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-stop"><rect x="5" y="5" width="14" height="14" rx="1" fill="currentColor"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-eject"><path fill="currentColor" stroke="none" d="M2.5 15 12 4l9.5 11zM3 17h18v2.8H3z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-sound"><path d="M3.5 9h3L12 4.5v15L6.5 15h-3zM15 8a5.5 5.5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-silent"><path d="M3.5 9h3L12 4.5v15L6.5 15h-3zM16 9l6 6m-6 0l6-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-help"><circle cx="12" cy="12" r="9.6"/><path d="M9 9a3.05 3.05 0 1 1 4.6 2.66c-1.48.79-1.6 1.25-1.6 2.3m0 2.55v.05"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-close"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-search"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-plus"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-check"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-phones"><path d="M3 15v-4a9 9 0 0 1 18 0v4M3 13h4v8H5a2 2 0 0 1-2-2zM21 13h-4v8h2a2 2 0 0 0 2-2z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-disc"><circle cx="12" cy="12" r="9.6"/><circle cx="12" cy="12" r="3"/><path d="M5.7 12A6.3 6.3 0 0 1 12 5.7M18.3 12a6.3 6.3 0 0 1-6.3 6.3"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-expand"><path d="M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5"/></symbol>
+</defs></svg>
+<a class="skip" href="#listen">К проигрывателю</a>
+<a class="skip" href="#catalog">В каталог</a>
+<header id="top">
+ <div class="wrap bar">
+  <a class="brand" href="#top" aria-label="Оборот, к началу"><svg><use href="#i-logo"/></svg><span>ОБОРОТ</span></a>
+  <span class="tagline">Независимая<br>лавка пластинок</span>
+  <nav aria-label="Разделы"><a href="#catalog">Каталог</a><button data-open="help"><svg class="ico"><use href="#i-help"/></svg><span>Как слушать</span></button><button data-open="story">О лавке</button><a href="cabinet.html" class="cabinet-link">Кабинет</a></nav>
+  <button class="bag" data-open="bag" aria-label="Корзина, пусто"><svg class="ico"><use href="#i-bag"/></svg><span>Корзина</span><b id="bag-count">0</b></button>
+ </div>
+</header>
+<main>
+<section aria-label="Комната прослушивания" id="listen" tabindex="-1">
+ <div class="shelf" id="shelf">
+  <div class="wrap headline">
+    <div class="listen-label"><svg class="ico"><use href="#i-phones"/></svg>Слушаем винил</div>
+    <div class="hint" id="hint">Перетащите пластинку на проигрыватель</div>
+    <div class="browse"><span id="number">01 / 08</span><button id="back" aria-label="Предыдущая пластинка" title="Предыдущая пластинка"><svg class="ico"><use href="#i-prev"/></svg></button><button id="forward" aria-label="Следующая пластинка" title="Следующая пластинка"><svg class="ico"><use href="#i-next"/></svg></button></div>
+  </div>
+  <div class="surface" id="surface">
+   <button class="sleeve" id="sleeve" type="button" aria-label="Рассмотреть обложку и прочитать об альбоме">
+    <img src="covers/01.webp" id="front" alt="Высокая волна на фоне красного солнца" draggable="false" fetchpriority="high">
+    <span class="expand"><svg class="ico"><use href="#i-expand"/></svg></span>
+   </button>
+   <button type="button" id="vinyl" aria-label="Вынуть пластинку из конверта" aria-describedby="hint">
+    <span class="wax"><span class="rotor"><span class="paper"><strong id="label-name"></strong><span class="hole"></span><small id="disc-name"></small><b>А</b></span></span></span>
+   </button>
+   <div class="unit" id="unit">
+    <img src="device/station.webp" alt="" draggable="false" fetchpriority="high" width="1800" height="1380">
+    <span class="drop-target" aria-hidden="true"></span>
+    <button id="machine" type="button" aria-label="Проигрыватель. Поставить пластинку" aria-describedby="keys"><canvas id="arm" aria-hidden="true"></canvas></button>
+    <span class="spindle" aria-hidden="true"></span>
+   </div>
+   <span class="hand" id="hand" aria-hidden="true"><svg class="ico"><use href="#i-disc"/></svg><span>Потяните</span></span>
+  </div>
+  <span id="keys" class="sr">Нажмите Ввод или пробел для прослушивания. Стрелки влево и вправо и цифры от 1 до 3 выбирают дорожку. Escape возвращает пластинку в конверт.</span>
+ </div>
+ <div class="wrap console">
+   <div class="title-block">
+     <p class="artist" id="artist">Левый берег</p>
+     <h1 id="album">Красный прилив</h1>
+     <p class="meta" id="meta">Даунтемпо · 12″ · 33⅓ об/мин</p>
+     <div class="buyline"><button id="buy" class="buy"></button><button id="about" class="link">Об альбоме</button></div>
+   </div>
+   <div class="list-block">
+    <h2>Сторона А <small>Фрагменты</small></h2>
+    <ol id="tracks" aria-label="Дорожки пластинки"></ol>
+   </div>
+   <div class="play-block">
+    <div class="primary"><button id="listen-button" class="primary-action"><svg class="ico"><use href="#i-play"/></svg><span>Слушать</span></button><button class="eject" id="eject" title="Вернуть в конверт" aria-label="Вернуть в конверт" disabled><svg class="ico"><use href="#i-eject"/></svg></button><button id="mute" title="Выключить звук" aria-label="Выключить звук" aria-pressed="false"><svg class="ico"><use href="#i-sound"/></svg></button></div>
+    <div class="scrub"><span id="from">0:00</span><input id="progress" type="range" min="0" max="1000" value="0" aria-label="Позиция во фрагменте"><span id="to">0:24</span></div>
+    <div class="line"><span id="status">А1 · До рассвета</span><span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+   </div>
+ </div>
+</section>
+<section id="catalog" class="catalog" tabindex="-1" aria-labelledby="catalog-title">
+ <div class="wrap">
+ <div class="catalog-head"><h2 id="catalog-title">Каталог<sup id="count">8</sup></h2>
+ <div class="search"><svg class="ico"><use href="#i-search"/></svg><input type="search" id="query" placeholder="Альбом, артист, трек" autocomplete="off" aria-label="Поиск по названию, артисту, треку и жанру"></div></div>
+ <div class="filters"><div id="genres" role="group" aria-label="Жанры"><button aria-pressed="true">Все</button><button aria-pressed="false">Электроника</button><button aria-pressed="false">Джаз</button><button aria-pressed="false">Акустика</button></div>
+ <label class="sort"><span class="sr">Сортировка</span><select id="sort"><option value="studio">Подборка лавки</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="title">По названию</option></select></label></div>
+ <div id="releases"></div>
+ <div id="empty" hidden><h3>Совпадений нет</h3><p>Попробуйте другое слово или откройте все жанры.</p><button id="clear" class="action">Весь каталог</button></div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><div class="bottom"><div><a class="brand" href="#top" aria-label="Оборот, наверх"><svg><use href="#i-logo"/></svg>ОБОРОТ</a><p>Лавка пластинок</p></div><div class="foot-text">Восемь конвертов, двадцать четыре фрагмента. На каждой пластинке есть место для открытия.</div><div class="links"><button data-open="help">Как слушать</button><button data-open="story">О лавке и музыке</button><button data-open="bag">Корзина</button></div></div><p class="note"><a href="cabinet.html">Брони покупателей</a> · <a href="cabinet.html?view=admin">Панель лавки</a></p><p class="note">Портфолио-проект. Музыка и обложки созданы для «Оборота». Цены условные, реальные заказы не принимаются.</p></div></footer>
+<dialog id="panel" aria-labelledby="heading"><div class="panel-bar"><h2 id="heading"></h2><button class="close" aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<span id="announce" class="sr" aria-live="polite"></span>
+<audio id="audio" preload="none" playsinline></audio>
+<noscript>Для прослушивания пластинок включите JavaScript.</noscript>
+</body></html>

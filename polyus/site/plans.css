@@ -1,0 +1,56 @@
+/* Uses the original Полюс typefaces, graphite and aurora mint. */
+.plans-page { background: radial-gradient(ellipse at 22% 6%,#16313c 0,#0b1926 37%,#050e17 78%); min-height:100vh }
+.pl-head,.pl-shell,.pl-foot { width:min(1120px,calc(100% - 42px)); margin-inline:auto }
+.pl-head { height:auto; min-height:76px; flex-wrap:wrap; padding:14px 0; gap:12px }
+.pl-brand,.pl-nav { display:flex!important; gap:12px; align-items:center; flex-wrap:wrap }
+.pl-brand { letter-spacing:.12em; font:500 1rem Unbounded,Arial,sans-serif }
+.pl-nav a,.pl-nav button { min-height:44px; padding:11px 9px; font-weight:650 }
+.pl-nav a:hover,.pl-foot a:hover { color:var(--sea) }
+.pl-foot { margin-top:70px; align-items:flex-start; color:var(--haze); font-size:.88rem }
+.pl-foot p { max-width:56ch }
+.pl-shell { min-height:52vh; padding:52px 0 10px }
+.pl-intro h1 { font-size:clamp(2.6rem,7vw,5.8rem); margin:0 0 26px; line-height:1.05; letter-spacing:-.065em }
+.pl-intro .kicker { margin-bottom:12px }
+.pl-summary { max-width:65ch; color:#c9dae4; font-size:clamp(1rem,1.4vw,1.18rem); margin:0 0 28px }
+.pl-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr)); gap:21px }
+.pl-card { overflow:hidden; border-radius:20px; background:#0c1c2b; border:1px solid #496b7373; min-width:0 }
+.pl-thumb { width:100%; height:clamp(145px,22vw,245px); object-fit:cover }
+.pl-content { padding:20px 22px; display:grid; gap:8px; justify-items:start }
+.pl-content h2,.pl-formbox h2,.pl-subtitle { font-size:clamp(1.28rem,2vw,1.75rem); letter-spacing:-.033em; line-height:1.23 }
+.pl-content .pl-note { color:#dae6ed; overflow-wrap:anywhere; white-space:pre-wrap }
+.pl-meta { color:var(--haze); font-size:.89rem; overflow-wrap:anywhere }
+.pl-time { color:#ebf6fc; font-variant-numeric:tabular-nums; font-size:.94rem; line-height:1.6 }
+.pl-state { display:inline-block; padding:2px 8px; border-radius:40px; color:#defef2; background:#1c5147; font-size:.78rem; font-weight:700 }
+.pl-draft { color:#dbdee9; background:#333c50 }.pl-cancelled { color:#ffe9dc; background:#663a36 }
+.pl-primary { display:inline-flex; justify-content:center; align-items:center; min-height:44px; width:fit-content; padding:8px 16px;
+    background:var(--sea); color:#092922; border:1px solid transparent; border-radius:12px; font-weight:780; text-align:center }
+.pl-primary:hover:not(:disabled) { background:#b5ffe3; color:#092922 }
+.pl-primary.ghost { background:none; border-color:#6bb8ac; color:#acffe1 }.pl-primary.ghost:hover:not(:disabled){ background:#153a3e;color:white }
+.pl-content form,.pl-content .pl-primary { margin-top:4px }
+.pl-admin { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:22px; align-items:start }
+.pl-formbox,.pl-edit,.empty,.pl-error { border-radius:16px; background:#101f31; border:1px solid #4d6b7c81; padding:20px }
+.pl-formbox { max-width:660px }
+.pl-form { display:grid; gap:13px }
+.pl-formbox h2,.pl-subtitle { margin-bottom:18px }
+.pl-form label { display:grid; gap:6px; color:#e2ecf5; font-weight:650; min-width:0 }
+.pl-form input:not([type=hidden]), .pl-form select,.pl-form textarea,.pl-filter select { display:block; width:100%; min-height:44px;
+    background:#071523; color:#eef8ff; border:1px solid #608091; border-radius:9px; padding:8px 11px; font:inherit; max-width:100% }
+.pl-times { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.pl-formbox :focus-visible,.pl-filter :focus-visible { outline:3px solid var(--sea); outline-offset:3px }
+.pl-edit { margin-bottom:12px }
+.pl-edit summary { cursor:pointer; font-weight:720; min-height:44px; font-size:1.1rem }
+.pl-edit summary>.pl-meta { display:block; font-weight:500 }
+.pl-edit form { margin-top:18px }
+.pl-error { margin:0 0 16px; color:#ffdbc7; border-color:#b57c61 }
+.pl-filter { display:flex; gap:12px; align-items:end; flex-wrap:wrap; margin:0 0 24px }
+.pl-filter label { width:min(320px,100%); font-weight:700 }
+.pl-strip { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:15px 0 20px }
+.pl-strip a { display:inline-flex; min-height:44px; align-items:center; padding:4px 10px; border-radius:9px }
+.pl-strip .pl-plan-link { color:#a5fce3; background:#143338; padding-inline:14px }
+.pl-strip a:hover { color:#c7ffe6; background:#1d4447 }
+@media(max-width:820px) { .pl-admin { grid-template-columns:1fr }.pl-shell { padding-top:36px } }
+@media(max-width:460px) { .pl-head,.pl-shell,.pl-foot { width:calc(100% - 28px) }.pl-nav { gap:3px }.pl-nav a,.pl-nav button { padding:8px 7px }
+    .pl-times { grid-template-columns:1fr }.pl-card,.pl-content,.pl-formbox,.pl-edit { min-width:0 }.pl-strip { gap:6px } }
+/* Override the original camera header's dropdown rules on these server-rendered pages. */
+.pl-head>.pl-nav { position:static; top:auto; right:auto; min-width:0; flex-direction:row;
+    align-items:center; background:none; border:0; box-shadow:none; border-radius:0; padding:0 }
