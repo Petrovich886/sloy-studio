@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06101a">
+<title>Полюс · Северное сияние: прогноз и фотоохота</title>
+<meta name="description" content="Проверьте прогноз NOAA, найдите тёмные часы и соберите виртуальный альбом северного сияния в 12 городах и посёлках.">
+<meta property="og:title" content="Полюс · Северное сияние">
+<meta property="og:description" content="Охота за сиянием в 12 северных точках. Виртуальная камера, прогноз NOAA и карта полярного овала.">
+<meta property="og:image" content="./media/pano/0.webp">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="preload" href="media/man.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="media/pano/0.webp" as="image">
+<link rel="stylesheet" href="polar.css"><link rel="stylesheet" href="camera.css">
+<script defer src="ephemeris.js"></script><script defer src="atlas.js"></script><script defer src="sky.js"></script><script defer src="camera.js"></script><script defer src="app.js"></script>
+</head>
+<body id="top">
+<svg width="0" height="0" class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="aur" viewBox="0 0 44 40"><path d="M2 26 9 15m-4 17L20 7M12 34 30 4M22 32 37 7M32 30 42 14" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M4 17c2-3 2-4 2-8a6 6 0 0 1 12 0c0 4 0 5 2 8H4Zm6 3q2 3 4 0"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="night" viewBox="0 0 24 24"><path d="M21 14a9.4 9.4 0 1 1-11-11q-2 6 2 9t9 2ZM17 1v6M14 4h6m1 4v3m-1.5-1.5h3"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="north" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-7 3-3 7 7-3zM10 10l4 4"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8.4 8.4 0 1 0-1.5 7M20 4v6h-6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7v.1"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="3.2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 6.7h3.4l1.7-3h7.8l1.7 3H21A1.5 1.5 0 0 1 22.5 8.2v10.5a1.5 1.5 0 0 1-1.5 1.5H3a1.5 1.5 0 0 1-1.5-1.5V8.2A1.5 1.5 0 0 1 3 6.7z"/><circle cx="12" cy="13.1" r="4.4"/><path d="M18.8 9.3h.2"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><rect x="2" y="6" width="17" height="15" rx="2.5"/><path d="M6 3h14a2 2 0 0 1 2 2v13M3 19l5-5 3 3 3-3 4 4"/><circle cx="13.3" cy="10.5" r="1"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M9 2v20m6-20v20M2 9h20M2 15h20"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m5 11 5 5 10-10" stroke-width="2.5"/></symbol>
+<symbol id="crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></symbol>
+<symbol id="moonC" viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z"/></symbol>
+</svg>
+<a class="skip" href="#forecast">К данным прогноза</a>
+<section id="hero" aria-label="Виртуальная фотокамера северного сияния">
+<div id="finder" aria-busy="true">
+<div id="finder-back" aria-hidden="true"></div>
+<canvas id="scene" role="img" tabindex="0" aria-label="Видоискатель. Перетащите пейзаж, для поворота используйте стрелки, для съёмки клавишу пробел."></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<header class="wrap">
+<a class="logo" href="#top" aria-label="Полюс, в начало"><svg class="mark" aria-hidden="true"><use href="#aur"/></svg>ПОЛЮС</a>
+<nav id="navigation" aria-label="Разделы"><a href="#forecast">Прогноз</a><a href="#atlas">Карта сияния</a><a href="#flares">Вспышки</a><a href="#guide">О данных</a></nav>
+<button class="pill alert-open" data-open="alerts"><svg aria-hidden="true"><use href="#bell"/></svg><span>Уведомления</span></button>
+<button id="navButton" class="round" aria-expanded="false" aria-controls="navigation" aria-label="Меню"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+</header>
+<div class="view-head wrap">
+ <div class="identity">
+  <h1>Охота за сиянием <small>Фотоигра</small></h1>
+  <button id="land-title" data-open="places" title="Выбрать место"><span data-place>Териберка</span><svg aria-hidden="true"><use href="#chev"/></svg></button>
+  <button id="land-info" title="О панораме и правилах съёмки" data-open="destination"><span id="land-name"></span><svg aria-hidden="true"><use href="#note"/></svg></button>
+ </div>
+ <div class="cam-tools">
+  <button id="grid-show" class="round" aria-pressed="false" aria-label="Сетка кадра" title="Сетка кадра"><svg><use href="#grid"/></svg></button>
+  <button id="toggleMotion" class="round" aria-label="Остановить движение неба" title="Остановить движение неба"><svg><use href="#pause"/></svg></button>
+  <button id="openSky" class="round" title="Развернуть видоискатель" aria-label="Развернуть видоискатель"><svg><use href="#expand"/></svg></button>
+ </div>
+</div>
+<div id="cross" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="thirds" aria-hidden="true"></div>
+<button class="round" id="closeSky" aria-label="Вернуть панели" title="Вернуть панели"><svg><use href="#close"/></svg></button>
+<div id="cinema-box"><span id="cinema-label"></span><button id="cinema-shoot" aria-label="Снять кадр в полноэкранном режиме" title="Снять кадр"><svg aria-hidden="true"><use href="#camera"/></svg></button></div><div id="camera-hint" role="status" hidden></div>
+<div class="view-foot wrap">
+ <div id="target"><button id="find-it" data-open="destination"><svg aria-hidden="true"><use href="#crosshair"/></svg><span id="land-goal">Остов в бухте</span></button>
+ <small id="task-hint">Совместите ориентир с рамкой</small></div>
+ <div class="direction">
+  <label for="bearing">Поворот <output id="azimuth">С · 000°</output></label>
+  <div class="dial"><b id="ruler" aria-hidden="true"></b><input id="bearing" type="range" min="-50" max="50" step="0.1" value="0" aria-label="Виртуальный азимут"></div>
+ </div>
+ <div class="optics" role="group" aria-label="Увеличение объектива"><button data-zoom="1" aria-pressed="true">1×</button><button data-zoom="1.5" aria-pressed="false">1,5×</button><button data-zoom="2" aria-pressed="false">2×</button></div>
+</div>
+<div id="glint" aria-hidden="true"></div>
+</div>
+<div class="camera-deck wrap">
+ <div id="cam-when"><div><output id="cam-time" for="night-control">00:00</output><span id="cam-date"></span></div>
+ <small id="cam-state">Зимняя ночь</small></div>
+ <div class="timeline">
+  <div class="dial-caption"><label for="night-control">Время на месте</label><button id="set-night"><svg><use href="#moonC"/></svg>К ночи</button></div>
+  <div class="strip"><div id="sky-hours"></div><input type="range" id="night-control" min="0" max="96" step="1" value="48" aria-label="Время съёмки, местное"></div>
+  <div class="hours" id="hour-ticks" aria-hidden="true"></div>
+ </div>
+ <div class="shoot-tools">
+  <button id="shoot" aria-label="Снять кадр" title="Снять кадр (пробел)" disabled><span><svg aria-hidden="true"><use href="#camera"/></svg></span><b>Снять кадр</b></button>
+  <button id="album-show" aria-label="Мой альбом" title="Мой альбом" data-open="album"><svg><use href="#stack"/></svg><span id="collected">0/12</span></button>
+ </div>
+</div>
+<div id="film" class="wrap" role="group" aria-label="Панорамы севера"></div>
+<div class="cam-note wrap"><button data-open="destination" id="camera-mode"><svg aria-hidden="true"><use href="#note"/></svg>Виртуальная камера · художественная реконструкция</button><a class="text-btn" href="#forecast"><svg aria-hidden="true"><use href="#chart"/></svg>Прогноз NOAA</a></div>
+</section>
+<noscript>Для выбора города, прогноза и карты нужен JavaScript. <a href="https://www.spaceweather.gov/products/aurora-30-minute-forecast">Перейти на сайт NOAA.</a></noscript>
+<main>
+<section class="wrap segment" id="forecast">
+<div class="source-row"><button class="source-status" data-open="sources"><svg><use href="#note"/></svg><span id="network" role="status">Проверяем данные NOAA…</span></button><button id="reload" class="text-btn"><svg><use href="#refresh"/></svg>Обновить</button></div>
+<div class="heading"><div><p class="kicker">Геомагнитная активность</p><h2>Когда смотреть</h2></div><button class="location minor" data-open="places"><svg><use href="#pin"/></svg><span data-place>Териберка</span><svg><use href="#chev"/></svg></button></div>
+<div class="reading"><time id="local-time">Местное время</time><p id="verdict"></p></div><div class="summary" id="metrics">
+<a href="#forecast"><span class="metric-label"><svg><use href="#chart"/></svg><span id="m-kp-title">Индекс Kp</span></span><strong id="m-kp">···</strong><small id="m-kp-sub">NOAA · 3 часа</small></a>
+<a href="#forecast"><span class="metric-label"><svg><use href="#night"/></svg>Тёмное небо</span><strong id="m-dark">···</strong><small id="m-dark-sub">Местное время</small></a>
+<a href="#atlas"><span class="metric-label"><svg><use href="#north"/></svg>Полярный овал</span><strong id="m-oval">···</strong><small id="m-oval-sub">Модель OVATION</small></a>
+<a href="#flares"><span class="metric-label"><svg><use href="#sun"/></svg>Вспышка на Солнце</span><strong id="m-flare">···</strong><small id="m-flare-sub">Спутники GOES</small></a>
+</div>
+<div class="time-nav"><div id="dates" class="segments" role="group" aria-label="Период прогноза"></div><span class="muted" id="zone"></span></div>
+<div class="chart-wrap">
+<div class="chart-clear" id="kp-legend"><span>Индекс Kp <button class="ico" data-open="sources" aria-label="О прогнозе Kp"><svg><use href="#note"/></svg></button></span><span id="kp-stamp"></span></div>
+<div id="chartArea"><div class="grids" aria-hidden="true"><i><em>9</em></i><i><em>6</em></i><i><em>3</em></i><i><em>0</em></i></div>
+<div id="bins" role="group" aria-label="Трёхчасовые интервалы Kp"></div></div>
+<div id="chart-legend"><span><i class="key mint"></i>Темно</span><span><i class="key dawn"></i>Сумерки</span><span><i class="key day"></i>Светло</span></div>
+<div id="slot" aria-live="polite"><strong id="slot-time">Местное время</strong><p id="slot-text">Выберите столбец, чтобы узнать условия.</p></div></div>
+<div class="note-row"><p>Планируя поездку, проверьте облачность. Даже сильное сияние за сплошными облаками не видно.</p><button class="text-btn" id="download" disabled>Карточка прогноза · PNG</button></div>
+</section>
+<section id="atlas" class="wide-section"><div class="wrap map-layout">
+<div class="map-text">
+<p class="kicker">Взгляд с полюса</p><h2>Карта сияния</h2>
+<p class="intro">Светлая полоса над Арктикой показывает, где модель ожидает сияние. Поверните карту и сравните города.</p>
+<button class="location minor" data-open="places"><svg><use href="#pin"/></svg><span data-place>Териберка</span><svg><use href="#chev"/></svg></button>
+<div id="grid-reading"><b id="ov-value">···</b><span id="ov-text"></span></div>
+<div class="ramp"><div></div><div><span>Слабее</span><span>Сильнее</span></div></div>
+<p id="ov-time" class="muted"></p><button data-open="sources" class="text-btn"><svg><use href="#note"/></svg>Как читать модель</button>
+</div>
+<div id="map-side">
+<div id="geo"><canvas id="map" width="800" height="800" tabindex="0" role="img" aria-label="Полярная карта. Тяните горизонтально или используйте стрелки. Масштаб меняется клавишами плюс и минус."></canvas>
+<div id="map-tooltip" hidden></div></div>
+<div class="map-toolbar"><div role="group" aria-label="Приближение карты"><button class="round" id="z-out" aria-label="Отдалить карту"><svg><use href="#minus"/></svg></button><span id="z-size">1×</span><button class="round" id="z-in" aria-label="Приблизить карту"><svg><use href="#plus"/></svg></button></div><button class="text-btn" id="z-reset"><svg><use href="#north"/></svg>К моему городу</button></div>
+</div>
+</div></section>
+<section class="wrap segment" id="flares">
+<div class="heading"><div><p class="kicker warm">Наблюдения GOES</p><h2>Вспышки на Солнце</h2></div><button data-open="alerts" class="pill"><svg><use href="#bell"/></svg>Пример уведомления</button></div>
+<div class="sun-layout"><div class="sun-photo"><img alt="Солнечная поверхность в экстремальном ультрафиолете. Архив SDO/AIA, 13 декабря 2026 года." width="1024" height="1024" src="media/sun.jpg" loading="lazy"><small>Архив · NASA/SDO и AIA · 13.12.2026</small></div>
+<div class="flare-log"><p class="intro">Вспышка даёт короткий импульс излучения. Для сияния важнее, как солнечный ветер взаимодействует с магнитным полем Земли.</p>
+<div class="time-nav"><div class="segments" id="levels" role="group" aria-label="Фильтр вспышек"><button data-filter="all" aria-pressed="true">Все</button><button data-filter="M" aria-pressed="false">M и X</button><button data-filter="X" aria-pressed="false">Только X</button></div><small id="flare-zone"></small></div>
+<div id="flare-rows" aria-live="polite"></div><button id="more-flares" class="text-btn" hidden>Ещё вспышки</button><p id="flare-stamp" class="muted"></p></div></div>
+</section>
+<section class="wrap segment" id="guide"><div><p class="kicker">Полевой справочник</p><h2>Как увидеть <br>сияние</h2></div>
+<div class="guide-copy">
+<details open><summary>Когда станет достаточно темно?</summary><p>Мы выделяем периоды, когда центр Солнца опускается ниже −12°. Это удобный ориентир, а не жёсткая граница: яркую дугу иногда видно и в сумерках. Нужны также просветы в облаках и минимум городских огней.</p></details>
+<details><summary>Куда смотреть?</summary><p>Если полоса сияния севернее вас, начните с северного горизонта. Внутри овала посмотрите вверх и по сторонам. Свет может оказаться далеко от точки наблюдения. Не выходите ради обзора на лёд или к краю обрыва.</p></details>
+<details><summary>Почему Kp не показывает шанс в процентах?</summary><p>Kp описывает магнитное возмущение всей планеты за три часа. От 5 начинается геомагнитная буря. На высоких широтах сияние возможно и при низком Kp. Где искать дугу, подсказывает короткий прогноз OVATION.</p></details>
+<details><summary>После каждой вспышки бывает сияние?</summary><p>Нет. Вспышка и выброс плазмы не одно и то же. Даже если выброс произошёл, важны его направление и магнитное поле. До Земли он может идти от многих часов до нескольких суток.</p></details>
+<details><summary>Как снимать на телефон?</summary><p>Отключите вспышку, поставьте телефон на устойчивую опору, включите ночной режим и начните с короткой выдержки. Сравните несколько кадров. Камера может передать цвет ярче, чем глаз.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><a class="logo" href="#top"><svg class="mark"><use href="#aur"/></svg>ПОЛЮС</a><button class="text-btn" data-open="sources">Данные и источники</button><span>NOAA · GOES · OVATION</span></footer>
+<dialog id="places" aria-labelledby="places-title"><div class="dialog-title"><h2 id="places-title">Место наблюдения</h2><button data-close class="round" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div><p class="intro">Выберите город или посёлок. Время, темнота и точка на карте изменятся вместе.</p><div class="place-list" id="cities"></div></dialog>
+<dialog id="alerts" aria-labelledby="alerts-title"><div class="dialog-title"><h2 id="alerts-title">Сигнал о вспышке</h2><button data-close class="round" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+<p class="demo-label">Демонстрация</p><p class="intro">Посмотрите, как будет выглядеть уведомление. Подписки, фоновых проверок и отправки на устройство нет.</p>
+<fieldset id="threshold"><legend>Минимальный класс вспышки</legend><div class="threshold-options"><label><input type="radio" name="limit" value="C">C1.0</label><label><input type="radio" name="limit" value="M" checked>M1.0</label><label><input type="radio" name="limit" value="X">X1.0</label></div></fieldset>
+<p class="muted" id="alert-count"></p>
+<button class="pill accent" id="try-alert"><svg><use href="#bell"/></svg>Показать пример</button>
+<div id="test-alert" hidden role="status"></div></dialog>
+<dialog id="sources" aria-labelledby="sources-title"><div class="dialog-title"><h2 id="sources-title">Откуда данные</h2><button data-close class="round" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+<p>При открытии страницы и по кнопке «Обновить» браузер запрашивает три набора NOAA. Координаты выбранного города не отправляются. Если свежего файла нет, показываем архив с датой. Он не описывает сегодняшнюю обстановку.</p>
+<div id="source-details"></div>
+<p><a href="https://www.spaceweather.gov/products/planetary-k-index" target="_blank" rel="noopener noreferrer">Планетарный индекс Kp</a> идёт с шагом три часа. В карточке указано, что перед нами: наблюдение, оценка или прогноз. Значения не локальные. На графике цвет соответствует освещению в середине интервала.</p>
+<p><a href="https://www.spaceweather.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener noreferrer">Модель OVATION</a> обычно даёт прогноз на 30–90 минут. Показано поле Aurora в ближайшем узле сетки 1° × 1°. Это значение модели, не персональная вероятность увидеть сияние. Цвет усиливается нелинейно, чтобы различать слабые участки.</p>
+<p><a href="https://www.spaceweather.gov/phenomena/solar-flares-radio-blackouts" target="_blank" rel="noopener noreferrer">GOES XRS</a>: классы C, M, X описывают рост пикового потока рентгеновского излучения. Каждый следующий класс начинается с десятикратно большего потока. <a href="https://www.spaceweather.gov/phenomena/coronal-mass-ejections" target="_blank" rel="noopener noreferrer">Выброс плазмы</a> учитывают отдельно.</p>
+<p>Темнота рассчитывается по <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" target="_blank" rel="noopener noreferrer">формулам NOAA GML</a>, шаг поиска 5 минут, без учёта рельефа, облачности и засветки. Из доступных тёмных интервалов отмечаем самый высокий Kp, при равенстве берём ближайший.</p>
+<p><a href="https://www.spaceweather.gov/content/tips-viewing-aurora" target="_blank" rel="noopener noreferrer">Советы наблюдателям</a> · <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Natural Earth 1:50m</a> · <a href="https://sdo.gsfc.nasa.gov/data/" target="_blank" rel="noopener noreferrer">Courtesy of NASA/SDO and the AIA science team</a>. Снимок Солнца в линии 304 Å, не связанный с конкретной вспышкой. Все 12 панорам созданы с помощью ИИ по мотивам реальных мест. Это не прямой эфир. У каждого пейзажа есть ссылка на описание местности.</p>
+<p>Местное время рассчитывается в браузере. Для Йеллоунайфа учтён <a href="https://www.gov.nt.ca/en/newsroom/northwest-territories-ends-seasonal-time-change" target="_blank" rel="noopener noreferrer">переход на постоянное UTC−6</a>.</p>
+<p>Шрифты: <a href="media/OFL-Manrope.txt" target="_blank" rel="noopener">Manrope</a> и <a href="media/OFL-Unbounded.txt" target="_blank" rel="noopener">Unbounded</a>.</p></dialog>
+<dialog id="destination" aria-labelledby="land-where"><div class="dialog-title"><h2 id="land-where">О панораме</h2><button data-close class="round" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+<img id="land-cover" alt=""><h3 id="land-what"></h3><p id="land-story"></p>
+<a id="land-source" target="_blank" rel="noopener noreferrer"></a>
+<h3>Как поймать кадр</h3>
+<p>Ведите пейзаж пальцем или мышью. Совместите ориентир с центральной рамкой, выберите тёмное время на шкале и нажмите «Снять кадр». Можно снимать и без задания.</p>
+<p>Стрелки вправо и влево поворачивают камеру, вверх и вниз меняют время. Плюс и минус управляют зумом, пробел снимает. Клавиши работают, когда в фокусе панорама.</p>
+<p class="fine">Все зимние виды созданы с помощью ИИ по мотивам реальных мест. Это художественные реконструкции, не веб-камеры и не точные виды с заданных координат. Азимут условный. По местному времени и координатам рассчитана высота Солнца. Свет и форма сияния смоделированы для игры, а не предсказаны. При отсутствии тёмных часов фотоигра переносит вас в декабрь. Данные NOAA находятся под камерой.</p>
+<button id="recenter" data-close class="pill accent">Вернуть начальный вид</button></dialog>
+<dialog id="album" aria-labelledby="album-title"><div class="dialog-title"><h2 id="album-title">Мой альбом</h2><button data-close class="round" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+<p id="album-stat"></p><button class="pill accent" id="contact" hidden>Открытка из снимков</button><div id="collection"></div><p class="muted" id="album-privacy">Ракурсы хранятся в этом браузере. Для каждого места сохраняется последний удачный кадр. Любой снимок можно скачать в PNG.</p></dialog>
+<dialog id="card-dialog" aria-labelledby="card-title"><div class="dialog-title"><h2 id="card-title">Карточка прогноза</h2><button data-close class="round" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+<p class="muted" id="card-caption"></p><img id="card-image" alt="Карточка прогноза"><a class="pill accent" id="card-save" download>Скачать PNG</a><p class="muted">На телефоне можно сохранить картинку долгим нажатием.</p></dialog>
+<div id="message" role="status" hidden></div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6cd31862a5aa128',t:'MTc5Nzc1NDQ2Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6cd31862a5aa128',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>

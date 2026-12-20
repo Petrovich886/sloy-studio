@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ПАРА В ДЕЛЕ — чистка и ремонт кроссовок</title>
+<meta name="description" content="Мастерская кроссовок. Сравните результат чистки, подберите уход для своей пары и время приёма.">
+<meta name="theme-color" content="#062fee"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/clean.webp" as="image"><link rel="preload" href="assets/dirty.webp" as="image">
+<link rel="stylesheet" href="style.css"><script defer src="services.js"></script><script defer src="app.js"></script>
+</head>
+<body id="top">
+<header class="wrap bar">
+<a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="42" height="42">ПАРА В ДЕЛЕ</a>
+<nav><a href="#work">Как чистим</a><a href="#order">Услуги и цены</a><a href="#faq">Вопросы</a></nav>
+<a class="cta dark" href="#visit">Выбрать время</a></header>
+<main>
+<section class="hero"><div class="wrap stage">
+<div class="copy">
+<p class="tag">Мастерская кроссовок</p>
+<h1>ЕЩЁ<br><em>ПОХОДЯТ.</em></h1>
+<p class="intro">Чистим, возвращаем цвет и&nbsp;ремонтируем подошву. Любимую пару рано списывать.</p>
+<a class="cta lime" href="#order">Рассчитать уход</a></div>
+<div class="hero-img">
+<div class="compare" id="compare">
+<img class="photo after" src="assets/clean.webp" alt="Белый кроссовок после чистки" width="1536" height="1024" fetchpriority="high">
+<img class="photo before" src="assets/dirty.webp" alt="Та же пара со следами дороги до чистки" width="1536" height="1024" fetchpriority="high">
+<div class="rule" aria-hidden="true"><span><i></i><i></i><i></i></span></div>
+<input type="range" min="0" max="100" step="1" value="44" id="split" aria-label="Доля кадра до чистки">
+</div>
+<div class="toggle"><button id="was" type="button">До</button><button type="button" class="guide" id="restore">Двигайте разделитель</button><button id="now" type="button">После</button></div>
+</div></div></section>
+<div class="band"><div class="wrap"><span>Чистка от 1 800 ₽</span><b>✳</b><span>Ремонт от 750 ₽</span><b>✳</b><span>Одна пара за 2–5 дней</span></div></div>
+<section class="wrap block" id="work"><div class="eyebrow"><span>За кулисами</span><span>Сетка / замша / кожа</span></div>
+<h2>За каждой парой<br>свой уход.</h2>
+<div class="process"><article><strong>Сетка</strong><p>Дорожную пыль сначала вытягиваем насухо. Пену втираем вручную, без сильного нажима на волокна.</p></article><article><strong>Замша</strong><p>Проверяем, как держится краситель. После чистки поднимаем ворс и при необходимости тонируем выцветшие участки.</p></article><article><strong>Кожа</strong><p>Убираем налёт с поверхности, питаем кожу. Если стёрся цвет, подбираем его отдельно, а не скрываем плотным слоем краски.</p></article></div>
+</section>
+<section class="workshop" id="order"><div class="wrap block">
+<div class="eyebrow"><span>Прайс мастерской</span><span>Расчёт за одну пару</span></div>
+<h2>Что случилось?</h2>
+<div class="estimator"><div class="controls">
+<fieldset><legend>Материал верха</legend><div class="options" id="materials"></div></fieldset>
+<fieldset id="jobsField"><legend>Работы</legend><div id="jobs"></div></fieldset>
+<p id="update" role="status"></p></div>
+<aside class="ticket" id="ticket" aria-live="polite">
+<div class="ticket-label">Ваша пара <span id="ticket-material"></span></div>
+<div id="items"></div><strong id="total"></strong><p id="days"></p>
+<a class="cta dark" href="#visit">К приёму пары</a>
+<p class="fine">Предварительная цена. Точную стоимость можно назвать после осмотра.</p></aside>
+</div></div></section>
+<section class="wrap block" id="visit">
+<div class="eyebrow"><span>Приём в мастерской</span><span>Демо</span></div>
+<h2>Когда занесёте?</h2>
+<div id="chosen"></div><div class="visit-grid">
+<form id="booking"><fieldset><legend>День</legend><div class="days options" id="dates"></div></fieldset>
+<fieldset><legend>Время приёма</legend><div class="options" id="times"></div></fieldset>
+<p id="appointment" role="status"></p><button id="confirm" class="cta dark" type="submit" disabled>Сохранить демозапись</button></form>
+<div class="callout"><h3>Место встречи</h3><p>Условная мастерская на Беговой.<br>Приём с 10:00 до 19:00.</p><p>Приносите оба кроссовка со шнурками и стельками. Стирать их заранее не нужно.</p><p class="fine">Запись сохраняется только в этом браузере. Никому не отправляем данные и не принимаем оплату.</p></div></div>
+<div id="receipt" tabindex="-1" hidden></div></section>
+<section class="wrap faq" id="faq"><h2>До старта</h2>
+<details><summary>Как выбрать материал, если их несколько?</summary><p>Для замши с сеткой или кожи с текстилем выберите «Смешанный». Мастер осмотрит материалы отдельно. Сложные работы с цветом согласуются при осмотре.</p></details>
+<details><summary>Любое пятно получится убрать?</summary><p>Не всегда. Въевшийся краситель и следы реагентов могут остаться. Перед началом мастер объяснит, что можно сделать безопасно для вашей пары.</p></details>
+<details><summary>Если подошва отходит только на носке?</summary><p>Попробуйте локальную подклейку. Если подошва крошится или деформирована, одного клея может быть недостаточно.</p></details></section>
+</main><footer><div class="wrap foot"><a class="brand" href="#top"><img src="assets/mark.svg" width="42" height="42" alt="">ПАРА В ДЕЛЕ</a><p>Концепт для портфолио. Мастерская вымышленная, сравнение до и после иллюстративное.</p></div></footer>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6cd31a60ab7a128',t:'MTc5Nzc1NDQ3MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6cd31a60ab7a128',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
