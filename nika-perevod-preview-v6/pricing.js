@@ -1,0 +1,75 @@
+"use strict";
+const rates=[["apostille-zags","Апостиль ЗАГС (Москва и МО)","6 500 ₽ за документ","7–10 рабочих дней",6500,"apostille"],["apostille-min","Апостиль Минюст","6 500 ₽ за документ","7–10 рабочих дней",6500,"apostille"],["diploma","Апостиль документов об образовании","7 500 ₽ за документ","3–5 рабочих дней после подтверждения Минобразования",7500,"apostille"],["certificate","Справка о несудимости (без апостиля)","2 900 ₽","15 рабочих дней",2900,"certificate"],["certificate-a","Справка о несудимости (с апостилем)","5 500 ₽","15 рабочих дней + ещё 5",5500,"certificate"],["certificate-ready","Проставление апостиля на готовую справку","4 500 ₽","уточняется при заказе",4500,"certificate"],["translation","Перевод без заверения","550–1 600 ₽ за страницу по языковой группе","1–3 рабочих дня; от 500 страниц — индивидуально",null,"translation"],["bureau-seal","Перевод с печатью бюро","Перевод по языковому тарифу + 500 ₽; срочная печать + 750 ₽","1–3 рабочих дня; от 1 000 страниц — индивидуально",null,"translation"],["passport-one","Паспорт, одна страница с нотариальным заверением","1 400 ₽; срочно 2 100 ₽","При подаче до 12:00 — к 17:00 того же дня; иначе следующий рабочий день",1400,"translation"],["passport-all","Паспорт, все страницы с нотариальным заверением","2 000 ₽; срочно 3 000 ₽","При подаче до 12:00 — к 17:00 того же дня; иначе следующий рабочий день",2000,"translation"],["other","Прочие документы","цена и срок — после оценки","передайте скан, фото или документ лично в офисе",null,"other"],["legalization","Консульская легализация","ориентировочно от 18 000 ₽","6–8 недель, итог после оценки",null,"legalization"],["italy","Консульская легализация Италии — под ключ","6 500 ₽ — включая пошлину","точный срок зависит от записи в консульстве",6500,"italy"],["duplicate","Дубликаты ЗАГС","3 500 ₽ (включая пошлину)","срок уточняется при заказе",3500,"duplicate"],["urgent","Срочный перевод паспорта","2 100 ₽ за одну страницу; 3 000 ₽ за все","Примерно 2 часа при оформлении до 15:00; к 17:00 того же дня",null,"translation"],["courier-moscow","Курьер по Москве","1 500 ₽","по оформлению",1500,"other"],["courier-mo","Курьер по Московской области","1 500 ₽ + тариф за МКАД (рассчитывается отдельно)","по оформлению",null,"other"],["delivery","СДЭК, DHL, EMS, Почта России","тариф зависит от веса, адреса и скорости","назовём при оформлении",null,"other"]], rateBy=new Map(rates.map(r=>[r[0],r])), money=x=>new Intl.NumberFormat('ru-RU').format(x)+' ₽';
+const qtyIds=new Set(['apostille-zags','apostille-min','diploma']), translatedIds=new Set(['translation','bureau-seal','notarial']);
+const R6={"version":"2026-12-30.r6","groups":[["Основные европейские языки","английский, немецкий, французский, испанский, итальянский"],["Языки стран СНГ","украинский, белорусский, казахский, армянский, грузинский и другие"],["Восточные и азиатские языки","китайский, японский, корейский, арабский, турецкий, фарси, вьетнамский"],["Редкие языки","тайский, монгольский, хинди, индонезийский и т. п."]],"note":"Бюро не ограничивается самыми распространёнными языками — мы стараемся закрывать потребности клиентов по разным направлениям, при необходимости привлекая узких специалистов для малораспространённых пар","bands":[["Базовые европейские","EN, DE, FR, ES, IT",["Английский","Немецкий","Французский","Испанский","Итальянский"],600,800],["Языки СНГ","UA, BY, KZ, AM, GE",["Украинский","Белорусский","Казахский","Армянский","Грузинский"],550,700],["Азиатские и иероглифические","CN, JP, KR",["Китайский","Японский","Корейский"],1200,1500],["Ближний Восток и другие сложные","AR, HE, VI",["Арабский","Иврит","Вьетнамский"],1300,1600]],"individual":["Турецкий","Фарси","Тайский","Монгольский","Хинди","Индонезийский","Другой"],"passport":{"one":[1400,2100],"all":[2000,3000]},"stamp":{"none":[0,0],"bureau":[500,750],"notary":[1000,1500]},"specialtyPercent":15,"urgentPercent":[30,50],"example":{"pages":5,"perPage":600,"standard":4000,"urgent":6000}};
+const diplomaQuote=['diploma-translation','Перевод диплома','цена и срок — после оценки','передайте скан, фото или документ лично в офисе',null,'translation'];
+rateBy.set('diploma-translation',diplomaQuote);translatedIds.add('diploma-translation');
+function compute(o){
+ const id=o.id,r=rateBy.get(id),mult=qtyIds.has(id),pass=['passport-one','passport-all','urgent','passport-rf','passport-foreign'].includes(id),tr=translatedIds.has(id);
+ const selectedStamp=id==='notarial'?'notary':id==='bureau-seal'?'bureau':o.seal;
+ const pg=Number(o.pages),n=Number(o.quantity),sr=o.urgency==='express',sl=o.from,tl=o.to,spec=o.subject==='special';
+ let total='По запросу',unit='Индивидуальный расчёт',valid=true,details='',label=r?r[1]:id==='passport-rf'?'Паспорт РФ':id==='passport-foreign'?'Загранпаспорт':'Перевод с нотариальным заверением';
+const r6Example=o.example==='1';
+ if(mult&&(!Number.isInteger(n)||n<1||n>999)){valid=false;total='Укажите 1–999';unit='Количество документов';}
+ else if(pass){
+   if(id==='passport-rf'||id==='passport-foreign'){details='Для паспорта РФ и загранпаспорта стоимость зависит от языка перевода и уточняется отдельно.';}
+   else{const exp=id==='urgent'||o.passUrgency==='express',size=id==='passport-all'||(id==='urgent'&&o.passSize==='all')?'all':'one';
+   total=money(R6.passport[size][+exp]);unit=size==='one'?'Одна страница паспорта':'Все страницы паспорта';
+   details=(exp?'Срочный тариф. ':'Обычный тариф. ')+'Нотариальное заверение уже включено. '+(rateBy.get(exp?'urgent':size==='all'?'passport-all':'passport-one')[3]+'. ')+'Для загранпаспорта и паспорта РФ действуют индивидуальные условия.';}}
+ else if(tr){
+ const band=R6.bands.find(v=>v[2].includes(sl==='Русский'?tl:sl)),stampFee=R6.stamp[selectedStamp][+sr],threshold=id==='bureau-seal'?1000:id==='translation'?500:Infinity;
+ if((sl===tl&&sl!=='Другой')||!Number.isInteger(pg)||pg<1||pg>99999){valid=false;total='Уточните данные';unit='Проверьте языки и количество страниц';details='Выберите разные языки и целое число страниц от 1 до 99 999.';}
+ else if(id==='diploma-translation'||(![sl,tl].includes('Русский'))||!band||pg>=threshold){details=(pg>=threshold?'Объём требует индивидуального расчёта. ':'')+'Бюро уточнит цену и срок для выбранного документа и языковой пары.';}
+ else if(r6Example){total=money(sr?6000:4000);unit='Пример из прайса · не предложение цены';details='5 × 600 ₽ = 3 000 ₽ за перевод. '+(sr?'Срочность +50%: 1 500 ₽; нотариальное заверение: 1 500 ₽.':'Нотариальное заверение: 1 000 ₽.')+' В этом примере надбавка за тематику не применяется.';}
+ else if(sr&&spec){details='Тематическая надбавка +15%; срочность +30–50% к переводу. Порядок совместного применения уточняется. '+(stampFee?'Заверение отдельно: '+money(stampFee)+'. ':'')+'Окончательный расчёт после оценки документа.';}
+ else {const factor=spec?1+R6.specialtyPercent/100:1;const lo=Math.round(pg*band[3]*factor*(sr?1+R6.urgentPercent[0]/100:1)+stampFee),hi=Math.round(pg*band[4]*factor*(sr?1+R6.urgentPercent[1]/100:1)+stampFee);
+ total=money(lo)+' – '+money(hi);unit='Предварительная стоимость документа';details=pg+' стр. × '+money(band[3])+'–'+money(band[4])+(spec?'; тематика +15%':'')+(sr?'; срочность +30–50%':'')+(stampFee?'; '+(selectedStamp==='notary'?'нотариальное заверение':'печать бюро')+' '+money(stampFee):'; без заверения')+'. '+(sr?'Срочный заказ: 24–48 часов.':'Обычный срок: 1–3 рабочих дня.');}}
+ else if(r){details=r[3]+'.';if(r[4]!==null){total=money(r[4]*(mult?n:1));unit=mult?money(r[4])+' / документ':'Цена позиции по прайсу';if(id==='italy')details+=' Включая пошлину; окончательные условия уточняются по документу.';}else unit=r[2];}
+return {id,valid,unit,total,details,mult,pass,tr,label,service:r?r[5]:'translation',quantity:mult?n:null,language:tr?sl+' → '+tl:null,pages:tr?pg:null};}
+
+const by=id=>document.getElementById(id);
+const allLang=['Русский',...R6.bands.flatMap(x=>x[2]),...R6.individual];
+const enums={id:[...rateBy.keys(),'notarial','passport-rf','passport-foreign'],from:allLang,to:allLang,urgency:['normal','express'],subject:['general','special'],seal:['none','bureau','notary'],passUrgency:['normal','express'],passSize:['one','all'],example:['0','1']};
+const defaults={id:'translation',from:'Английский',to:'Русский',pages:'1',quantity:'1',urgency:'normal',subject:'general',seal:'none',passUrgency:'normal',passSize:'one',example:'0'};
+const safeNumber=(v,max)=>/^[0-9]{1,5}$/.test(v)&&Number(v)>=1&&Number(v)<=max;
+const keys=Object.keys(defaults);
+function sanitize(input){const o={...defaults};for(const k of keys){const v=input[k];if(v===undefined)continue;if(enums[k]&&enums[k].includes(v))o[k]=v;else if(k==='pages'&&safeNumber(v,99999)||k==='quantity'&&safeNumber(v,999))o[k]=v;else return null;}if(o.example==='1'&&!(o.id==='notarial'&&o.from==='Английский'&&o.to==='Русский'&&o.pages==='5'&&o.subject==='general'))o.example='0';return o}
+function readParams(){const params=new URLSearchParams(location.search);if(!params.has('id'))return null;let raw={};for(const k of keys){if(params.getAll(k).length>1)return null;if(params.has(k))raw[k]=params.get(k);}return sanitize(raw)}
+function safeQuery(state){const o=sanitize(state);return o?new URLSearchParams(o).toString():''}
+function pathFor(page,state){const q=safeQuery(state);return q?page+'?'+q:page}
+function serializeState(){return {id:by('calcService').value,from:by('from').value,to:by('to').value,pages:by('pages').value,quantity:by('quantity').value,urgency:by('urgency').value,subject:by('r6Subject').value,seal:by('r6Seal').value,passUrgency:by('r6PassUrgency').value,passSize:by('r6PassSize').value,example:r6Example?'1':'0'}}
+let r6Example=false,estimate=null;
+const fieldIds={id:'calcService',from:'from',to:'to',pages:'pages',quantity:'quantity',urgency:'urgency',subject:'r6Subject',seal:'r6Seal',passUrgency:'r6PassUrgency',passSize:'r6PassSize'};
+function fillState(v){for(const [k,id] of Object.entries(fieldIds))by(id).value=v[k];r6Example=v.example==='1'}
+function calc(writeURL=false){const o=serializeState(),r=compute(o);estimate=r.valid?r:null;
+by('quantityWrap').hidden=!r.mult;by('translationWrap').hidden=!r.tr;by('passportWrap').hidden=!r.pass;by('r6PassportSpeed').hidden=!r.pass||['urgent','passport-rf','passport-foreign'].includes(o.id);by('r6PassportExtent').hidden=o.id!=='urgent';by('r6SealWrap').hidden=['bureau-seal','notarial'].includes(o.id);by('r6ExampleNote').hidden=!r6Example;
+by('sum').textContent=r.total;by('unit').textContent=r.unit;by('calcDetails').textContent=r.details;by('baseEstimate').hidden=true;by('baseEstimateValue').textContent='';by('calcToRequest').disabled=!r.valid;
+if(writeURL){const query=safeQuery(o);if(query){const u=new URL(location.href);u.search=query;history.replaceState(null,'',u.href)};}
+}
+function showCalc(){by('calculator').scrollIntoView({block:'start',behavior:'instant'});by('calcService').focus({preventScroll:true});}
+if(by('calcService')){
+ const opt=document.createElement('option');opt.value='diploma-translation';opt.textContent='Перевод диплома (по оценке)';by('calcService').append(opt);
+ fillState(readParams()||defaults);Object.values(fieldIds).forEach(id=>by(id).addEventListener('input',()=>{if(id!=='urgency')r6Example=false;calc(true)}));
+ function example(express){fillState({...defaults,id:'notarial',pages:'5',urgency:express?'express':'normal',example:'1'});calc(true);showCalc()}
+ by('r6Standard').onclick=()=>example(false);by('r6Express').onclick=()=>example(true);by('r6ExitExample').onclick=()=>{r6Example=false;calc(true)};
+ document.querySelectorAll('[data-rate]').forEach(el=>el.onclick=()=>{r6Example=false;by('calcService').value=el.dataset.rate;calc(true);showCalc()});
+ by('calcToRequest').onclick=()=>{const o=serializeState();if(estimate&&sanitize(o))location.href=pathFor('request.html',o)};calc();
+}
+let requestEstimate=null;
+function clearDraft(){by('draftBox').hidden=true;by('draftSummary').textContent=''}
+function setEstimate(e){requestEstimate=e;const el=by('requestEstimate');el.hidden=!e;el.textContent=e?'Ориентир: '+e.label+(e.quantity?' × '+e.quantity:'')+(e.language?', '+e.language:'')+(e.pages?', '+e.pages+' стр.':'')+' — '+e.total+'. '+e.details:'';}
+function initRequest(){const f=by('leadForm');f.reset();clearDraft();const o=readParams();const e=o?compute(o):null;if(e&&e.valid){by('serviceChoice').value=e.service;setEstimate(e);by('editEstimate').href=pathFor('prices.html',o)}else{setEstimate(null);by('editEstimate').href='prices.html'}by('fileStatus').textContent='Файл не выбран.';fileOK=true;}
+let fileOK=true;
+if(by('leadForm')){
+ initRequest();
+ by('serviceChoice').addEventListener('change',()=>{setEstimate(null);clearDraft();by('editEstimate').href='prices.html';{const u=new URL(location.href);u.search='';history.replaceState(null,'',u.href)}});
+ by('sampleFile').addEventListener('change',()=>{const f=by('sampleFile').files[0];fileOK=true;let text='Файл не выбран.';if(f){const ext=f.name.split('.').pop().toLowerCase();if(!['pdf','jpg','jpeg','png','docx','txt'].includes(ext)||f.size<=0||f.size>10*1024*1024){fileOK=false;text='Допустим тестовый PDF, JPG, PNG, DOCX или TXT до 10 МБ.';by('sampleFile').value='';}else{text='Тестовый файл выбран. Его содержимое не читается и не отправляется.'}}by('fileStatus').textContent=text;clearDraft()});
+ function contactOK(v){v=v.trim();if(/^(?:@|https:\/\/t\.me\/)?[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(v))return true;return /^\+?[\d\s()\-]+$/.test(v)&&v.replace(/\D/g,'').length>=7&&v.replace(/\D/g,'').length<=15}
+ ['customerName','contactValue','customerEmail','brief','consent'].forEach(id=>by(id).addEventListener('input',()=>{if(id==='contactValue')by(id).setCustomValidity('');clearDraft()}));
+ function submitPreview(e){e?.preventDefault();const f=by('leadForm'),c=by('contactValue');c.setCustomValidity(contactOK(c.value)?'':'Укажите тестовый телефон или Telegram (например @test_demo).');if(!f.checkValidity()||!fileOK){f.reportValidity();return;}by('draftBox').hidden=false;by('draftTitle').textContent='Проверка формы пройдена';by('draftSummary').textContent='Форма заполнена корректно. '+(requestEstimate?requestEstimate.details:'Срок уточняется после оценки документа.')+' Реальная заявка не отправлена.';}
+ by('leadForm').addEventListener('submit',submitPreview);by('submitDraft').addEventListener('click',submitPreview);
+ window.addEventListener('pagehide',()=>{by('leadForm').reset();clearDraft()});window.addEventListener('pageshow',e=>{if(e.persisted)initRequest()});
+}
+if(by('mapLoad')){
+ by('mapLoad').addEventListener('click',()=>{const f=document.createElement('iframe');f.src=by('mapLoad').dataset.src;f.title='Яндекс Карты — пример расположения';f.loading='lazy';f.referrerPolicy='no-referrer';f.allow="geolocation 'none'";f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');by('mapMount').replaceChildren(f);by('mapLoad').hidden=true;by('mapStatus').textContent='Карта подключена. Если она не загружается, воспользуйтесь ссылкой ниже.';});
+}
